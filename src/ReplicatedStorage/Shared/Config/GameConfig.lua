@@ -1,6 +1,6 @@
 local GameConfig = {}
 
-GameConfig.DataStoreName = "JujutsuRPG_PlayerData_v1"
+GameConfig.DataStoreName = "EclipseRPG_PlayerData_v1"
 GameConfig.DataSchemaVersion = 3
 
 GameConfig.Economy = {
@@ -23,7 +23,7 @@ GameConfig.Combat = {
 }
 
 GameConfig.TrainingEnemy = {
-    Name = "Maldição de Treino",
+    Name = "Espectro de Treinamento",
     MaximumHealth = 100,
     ExperienceReward = 45,
     YenReward = 35,
