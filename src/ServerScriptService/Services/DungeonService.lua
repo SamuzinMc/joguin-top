@@ -69,10 +69,10 @@ function DungeonService:Init(serviceDependencies, remoteTable, worldData)
     remotes = remoteTable
     world = worldData
 
-    rootFolder = Workspace:FindFirstChild("JujutsuRPG_DungeonSessions")
+    rootFolder = Workspace:FindFirstChild("EclipseRPG_DungeonSessions")
     if not rootFolder then
         rootFolder = Instance.new("Folder")
-        rootFolder.Name = "JujutsuRPG_DungeonSessions"
+        rootFolder.Name = "EclipseRPG_DungeonSessions"
         rootFolder.Parent = Workspace
     end
 
@@ -220,7 +220,7 @@ function DungeonService:SpawnNextWave(player, session)
 
         dependencies.EnemyService:Spawn({
             EnemyId = isBossWave and "DungeonBoss" or "DungeonCurse",
-            DisplayName = isBossWave and ("Chefe: " .. session.Dungeon.DisplayName) or "Maldição da Dungeon",
+            DisplayName = isBossWave and ("Chefe: " .. session.Dungeon.DisplayName) or "Espectro da Ruptura",
             Health = (isBossWave and session.Dungeon.BossHealth or session.Dungeon.EnemyHealth)
                 * session.Difficulty.HealthMultiplier,
             Damage = session.Dungeon.EnemyDamage * session.Difficulty.DamageMultiplier,
