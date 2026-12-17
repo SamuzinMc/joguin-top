@@ -1,7 +1,7 @@
 local GameConfig = {}
 
 GameConfig.DataStoreName = "EclipseRPG_PlayerData_v1"
-GameConfig.DataSchemaVersion = 3
+GameConfig.DataSchemaVersion = 4
 
 GameConfig.Economy = {
     StartingYen = 250,
