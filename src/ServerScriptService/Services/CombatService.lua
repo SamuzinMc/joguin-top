@@ -1,4 +1,5 @@
 local Players = game:GetService("Players")
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GameConfig = require(ReplicatedStorage.Shared.Config.GameConfig)
@@ -19,19 +20,15 @@ local function findNearestTarget(attackerCharacter, maximumRange)
     local nearestHumanoid
     local nearestDistance = maximumRange
 
-    for _, descendant in workspace:GetDescendants() do
-        if descendant:IsA("Humanoid") and descendant.Health > 0 then
-            local model = descendant.Parent
-            local targetRoot = getRoot(model)
-            if model ~= attackerCharacter and targetRoot then
-                local targetPlayer = Players:GetPlayerFromCharacter(model)
-                if not targetPlayer then
-                    local distance = (targetRoot.Position - attackerRoot.Position).Magnitude
-                    if distance <= nearestDistance then
-                        nearestDistance = distance
-                        nearestHumanoid = descendant
-                    end
-                end
+    for _, model in CollectionService:GetTagged("JujutsuTrainingEnemy") do
+        local humanoid = model:FindFirstChildOfClass("Humanoid")
+        local targetRoot = getRoot(model)
+
+        if humanoid and humanoid.Health > 0 and targetRoot then
+            local distance = (targetRoot.Position - attackerRoot.Position).Magnitude
+            if distance <= nearestDistance then
+                nearestDistance = distance
+                nearestHumanoid = humanoid
             end
         end
     end
@@ -42,7 +39,9 @@ end
 function CombatService:HandleBasicAttack(player)
     local now = os.clock()
     local previous = lastAttackAt[player] or 0
-    if now - previous < math.max(GameConfig.Combat.BasicAttackCooldown, GameConfig.Combat.RequestRateLimit) then
+    local cooldown = math.max(GameConfig.Combat.BasicAttackCooldown, GameConfig.Combat.RequestRateLimit)
+
+    if now - previous < cooldown then
         return
     end
 
