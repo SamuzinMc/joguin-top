@@ -21,6 +21,14 @@ CharacterConfig.Characters = {
             { Name = "Onda Etérea", Damage = 28, Range = 20, Radius = 5, Cooldown = 8, Color = Color3.fromRGB(170, 120, 220) },
             { Name = "Ruptura do Véu", Damage = 45, Range = 22, Radius = 8, Cooldown = 16, Color = Color3.fromRGB(220, 190, 255) },
         },
+        Ultimate = {
+            Name = "Centro Absoluto do Véu",
+            Damage = 72,
+            Range = 26,
+            Radius = 15,
+            Cooldown = 55,
+            Color = Color3.fromRGB(225, 190, 255),
+        },
     },
     Ren = {
         DisplayName = "Ren, Punho Ressonante",
@@ -31,6 +39,14 @@ CharacterConfig.Characters = {
             { Name = "Sequência Sísmica", Damage = 34, Range = 16, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(235, 120, 100) },
             { Name = "Ressonância Negra", Damage = 48, Range = 17, Radius = 4, Cooldown = 9, Color = Color3.fromRGB(55, 35, 75) },
             { Name = "Colisão de Núcleo", Damage = 82, Range = 20, Radius = 8, Cooldown = 18, Color = Color3.fromRGB(245, 95, 90) },
+        },
+        Ultimate = {
+            Name = "Ressonância Final",
+            Damage = 132,
+            Range = 24,
+            Radius = 14,
+            Cooldown = 58,
+            Color = Color3.fromRGB(255, 110, 105),
         },
     },
     Mika = {
@@ -43,6 +59,14 @@ CharacterConfig.Characters = {
             { Name = "Trama Cortante", Damage = 44, Range = 24, Radius = 6, Cooldown = 9, Color = Color3.fromRGB(200, 100, 175) },
             { Name = "Teia de Mil Ecos", Damage = 88, Range = 30, Radius = 10, Cooldown = 20, Color = Color3.fromRGB(245, 170, 220) },
         },
+        Ultimate = {
+            Name = "Mil Fios do Horizonte",
+            Damage = 142,
+            Range = 34,
+            Radius = 17,
+            Cooldown = 58,
+            Color = Color3.fromRGB(245, 170, 220),
+        },
     },
     Nami = {
         DisplayName = "Nami, Condutora das Marés",
@@ -53,6 +77,14 @@ CharacterConfig.Characters = {
             { Name = "Correnteza", Damage = 38, Range = 23, Radius = 6, Cooldown = 7, Color = Color3.fromRGB(110, 175, 230) },
             { Name = "Espiral Azul", Damage = 50, Range = 25, Radius = 7, Cooldown = 10, Color = Color3.fromRGB(130, 195, 245) },
             { Name = "Maré Ascendente", Damage = 96, Range = 28, Radius = 12, Cooldown = 22, Color = Color3.fromRGB(160, 220, 255) },
+        },
+        Ultimate = {
+            Name = "Dilúvio da Lua Azul",
+            Damage = 155,
+            Range = 32,
+            Radius = 18,
+            Cooldown = 60,
+            Color = Color3.fromRGB(160, 220, 255),
         },
     },
     Kairo = {
@@ -65,6 +97,14 @@ CharacterConfig.Characters = {
             { Name = "Manto Sombrio", Damage = 44, Range = 18, Radius = 6, Cooldown = 8, Color = Color3.fromRGB(90, 80, 135) },
             { Name = "Círculo do Eclipse", Damage = 100, Range = 25, Radius = 11, Cooldown = 22, Color = Color3.fromRGB(55, 45, 90) },
         },
+        Ultimate = {
+            Name = "Procissão do Eclipse",
+            Damage = 160,
+            Range = 30,
+            Radius = 18,
+            Cooldown = 60,
+            Color = Color3.fromRGB(90, 80, 145),
+        },
     },
     Sora = {
         DisplayName = "Sora, Dançarina do Vendaval",
@@ -75,6 +115,14 @@ CharacterConfig.Characters = {
             { Name = "Salto de Corrente", Damage = 44, Range = 20, Radius = 4, Cooldown = 7, Color = Color3.fromRGB(145, 210, 230) },
             { Name = "Turbilhão", Damage = 56, Range = 25, Radius = 8, Cooldown = 11, Color = Color3.fromRGB(165, 220, 240) },
             { Name = "Ciclone Celeste", Damage = 104, Range = 30, Radius = 12, Cooldown = 23, Color = Color3.fromRGB(190, 235, 250) },
+        },
+        Ultimate = {
+            Name = "Olho do Vendaval",
+            Damage = 168,
+            Range = 34,
+            Radius = 20,
+            Cooldown = 60,
+            Color = Color3.fromRGB(190, 235, 250),
         },
     },
     Daichi = {
@@ -87,6 +135,14 @@ CharacterConfig.Characters = {
             { Name = "Abalo de Rocha", Damage = 54, Range = 18, Radius = 7, Cooldown = 10, Color = Color3.fromRGB(165, 165, 180) },
             { Name = "Colosso Mineral", Damage = 102, Range = 22, Radius = 10, Cooldown = 22, Color = Color3.fromRGB(190, 190, 205) },
         },
+        Ultimate = {
+            Name = "Montanha Desperta",
+            Damage = 165,
+            Range = 28,
+            Radius = 17,
+            Cooldown = 60,
+            Color = Color3.fromRGB(190, 190, 205),
+        },
     },
     Akari = {
         DisplayName = "Akari, Chama da Aurora",
@@ -97,6 +153,14 @@ CharacterConfig.Characters = {
             { Name = "Arco Flamejante", Damage = 48, Range = 24, Radius = 7, Cooldown = 8, Color = Color3.fromRGB(255, 115, 45) },
             { Name = "Chuva de Brasas", Damage = 62, Range = 27, Radius = 9, Cooldown = 12, Color = Color3.fromRGB(255, 165, 75) },
             { Name = "Sol Interior", Damage = 112, Range = 30, Radius = 13, Cooldown = 24, Color = Color3.fromRGB(255, 195, 95) },
+        },
+        Ultimate = {
+            Name = "Aurora em Chamas",
+            Damage = 180,
+            Range = 34,
+            Radius = 20,
+            Cooldown = 60,
+            Color = Color3.fromRGB(255, 195, 95),
         },
     },
     Toma = {
@@ -109,6 +173,14 @@ CharacterConfig.Characters = {
             { Name = "Cúpula Reativa", Damage = 58, Range = 24, Radius = 8, Cooldown = 12, Color = Color3.fromRGB(165, 195, 245) },
             { Name = "Labirinto Prismático", Damage = 108, Range = 28, Radius = 12, Cooldown = 24, Color = Color3.fromRGB(195, 220, 255) },
         },
+        Ultimate = {
+            Name = "Labirinto Inquebrável",
+            Damage = 178,
+            Range = 32,
+            Radius = 19,
+            Cooldown = 60,
+            Color = Color3.fromRGB(195, 220, 255),
+        },
     },
     Yori = {
         DisplayName = "Yori, Guardião dos Ecos",
@@ -119,6 +191,14 @@ CharacterConfig.Characters = {
             { Name = "Pulso Harmônico", Damage = 38, Range = 23, Radius = 6, Cooldown = 7, Color = Color3.fromRGB(165, 140, 220) },
             { Name = "Onda de Frequência", Damage = 52, Range = 25, Radius = 7, Cooldown = 10, Color = Color3.fromRGB(185, 160, 235) },
             { Name = "Sinfonia do Vazio", Damage = 96, Range = 28, Radius = 12, Cooldown = 22, Color = Color3.fromRGB(210, 190, 255) },
+        },
+        Ultimate = {
+            Name = "Réquiem do Vazio",
+            Damage = 156,
+            Range = 31,
+            Radius = 18,
+            Cooldown = 60,
+            Color = Color3.fromRGB(210, 190, 255),
         },
     },
     Rei = {
@@ -131,6 +211,14 @@ CharacterConfig.Characters = {
             { Name = "Prisão de Cristal", Damage = 74, Range = 22, Radius = 8, Cooldown = 13, Color = Color3.fromRGB(185, 235, 255) },
             { Name = "Trono Glacial", Damage = 136, Range = 30, Radius = 13, Cooldown = 27, Color = Color3.fromRGB(210, 245, 255) },
         },
+        Ultimate = {
+            Name = "Zero Absoluto",
+            Damage = 220,
+            Range = 34,
+            Radius = 20,
+            Cooldown = 65,
+            Color = Color3.fromRGB(210, 245, 255),
+        },
     },
     Hana = {
         DisplayName = "Hana, Oráculo das Raízes",
@@ -141,6 +229,14 @@ CharacterConfig.Characters = {
             { Name = "Broto Luminar", Damage = 56, Range = 23, Radius = 6, Cooldown = 8, Color = Color3.fromRGB(95, 165, 110) },
             { Name = "Onda de Seiva", Damage = 72, Range = 25, Radius = 9, Cooldown = 13, Color = Color3.fromRGB(115, 185, 130) },
             { Name = "Santuário Verdejante", Damage = 132, Range = 29, Radius = 13, Cooldown = 27, Color = Color3.fromRGB(145, 210, 155) },
+        },
+        Ultimate = {
+            Name = "Jardim Primordial",
+            Damage = 215,
+            Range = 33,
+            Radius = 20,
+            Cooldown = 65,
+            Color = Color3.fromRGB(145, 210, 155),
         },
     },
     Kuro = {
@@ -153,6 +249,14 @@ CharacterConfig.Characters = {
             { Name = "Chuva de Fragmentos", Damage = 78, Range = 27, Radius = 9, Cooldown = 14, Color = Color3.fromRGB(115, 105, 185) },
             { Name = "Noite Sem Estrelas", Damage = 142, Range = 31, Radius = 14, Cooldown = 28, Color = Color3.fromRGB(145, 130, 220) },
         },
+        Ultimate = {
+            Name = "Céu Sem Constelações",
+            Damage = 230,
+            Range = 35,
+            Radius = 21,
+            Cooldown = 65,
+            Color = Color3.fromRGB(145, 130, 220),
+        },
     },
     Sena = {
         DisplayName = "Sena, Cartógrafa Gravitacional",
@@ -163,6 +267,14 @@ CharacterConfig.Characters = {
             { Name = "Órbita Invertida", Damage = 60, Range = 22, Radius = 5, Cooldown = 8, Color = Color3.fromRGB(185, 160, 235) },
             { Name = "Campo de Pressão", Damage = 80, Range = 23, Radius = 8, Cooldown = 13, Color = Color3.fromRGB(200, 180, 245) },
             { Name = "Colapso Celeste", Damage = 150, Range = 28, Radius = 13, Cooldown = 28, Color = Color3.fromRGB(220, 205, 255) },
+        },
+        Ultimate = {
+            Name = "Singularidade Final",
+            Damage = 242,
+            Range = 32,
+            Radius = 20,
+            Cooldown = 65,
+            Color = Color3.fromRGB(220, 205, 255),
         },
     },
     Ryo = {
@@ -175,6 +287,14 @@ CharacterConfig.Characters = {
             { Name = "Tempestade Curta", Damage = 84, Range = 26, Radius = 9, Cooldown = 13, Color = Color3.fromRGB(255, 235, 130) },
             { Name = "Coração da Tempestade", Damage = 148, Range = 32, Radius = 13, Cooldown = 27, Color = Color3.fromRGB(255, 245, 165) },
         },
+        Ultimate = {
+            Name = "Coroa da Tempestade",
+            Damage = 240,
+            Range = 35,
+            Radius = 20,
+            Cooldown = 65,
+            Color = Color3.fromRGB(255, 245, 165),
+        },
     },
     Vesper = {
         DisplayName = "Vesper, Arauto do Eclipse",
@@ -185,6 +305,14 @@ CharacterConfig.Characters = {
             { Name = "Contraluz", Damage = 68, Range = 27, Radius = 7, Cooldown = 9, Color = Color3.fromRGB(160, 100, 220) },
             { Name = "Horizonte Partido", Damage = 92, Range = 28, Radius = 9, Cooldown = 14, Color = Color3.fromRGB(185, 125, 245) },
             { Name = "Eclipse Absoluto", Damage = 172, Range = 34, Radius = 14, Cooldown = 30, Color = Color3.fromRGB(215, 175, 255) },
+        },
+        Ultimate = {
+            Name = "Eclipse Eterno",
+            Damage = 280,
+            Range = 38,
+            Radius = 24,
+            Cooldown = 70,
+            Color = Color3.fromRGB(215, 175, 255),
         },
     },
     Orion = {
@@ -197,6 +325,14 @@ CharacterConfig.Characters = {
             { Name = "Chuva Celeste", Damage = 95, Range = 30, Radius = 10, Cooldown = 15, Color = Color3.fromRGB(155, 200, 255) },
             { Name = "Coroa das Estrelas", Damage = 178, Range = 35, Radius = 15, Cooldown = 31, Color = Color3.fromRGB(190, 225, 255) },
         },
+        Ultimate = {
+            Name = "Constelação do Fim",
+            Damage = 290,
+            Range = 40,
+            Radius = 24,
+            Cooldown = 70,
+            Color = Color3.fromRGB(190, 225, 255),
+        },
     },
     Astra = {
         DisplayName = "Astra, Sentinela do Alvorecer",
@@ -208,6 +344,14 @@ CharacterConfig.Characters = {
             { Name = "Aurora Ascendente", Damage = 92, Range = 30, Radius = 10, Cooldown = 15, Color = Color3.fromRGB(255, 240, 185) },
             { Name = "Alvorada Infinita", Damage = 170, Range = 34, Radius = 14, Cooldown = 30, Color = Color3.fromRGB(255, 250, 210) },
         },
+        Ultimate = {
+            Name = "Alvorada Radiante",
+            Damage = 278,
+            Range = 38,
+            Radius = 24,
+            Cooldown = 70,
+            Color = Color3.fromRGB(255, 250, 210),
+        },
     },
     Emi = {
         DisplayName = "Emi, Curandeira do Véu",
@@ -218,6 +362,14 @@ CharacterConfig.Characters = {
             { Name = "Barreira Serena", Damage = 32, Range = 18, Radius = 5, Cooldown = 8, Color = Color3.fromRGB(125, 220, 175) },
             { Name = "Onda Vital", Damage = 42, Range = 22, Radius = 7, Cooldown = 11, Color = Color3.fromRGB(150, 235, 190) },
             { Name = "Renovação Radiante", Damage = 82, Range = 25, Radius = 11, Cooldown = 21, Color = Color3.fromRGB(180, 250, 210) },
+        },
+        Ultimate = {
+            Name = "Renascimento do Véu",
+            Damage = 148,
+            Range = 30,
+            Radius = 18,
+            Cooldown = 60,
+            Color = Color3.fromRGB(180, 250, 210),
         },
     },
 }
