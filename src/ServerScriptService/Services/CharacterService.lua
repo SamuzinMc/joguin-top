@@ -5,10 +5,26 @@ local CharacterConfig = require(ReplicatedStorage.Shared.Config.CharacterConfig)
 local CharacterService = {}
 local PlayerDataService
 local CharacterChangedRemote
+local UIMessageRemote
 
 function CharacterService:Init(dataService, remotes)
     PlayerDataService = dataService
     CharacterChangedRemote = remotes.CharacterChanged
+    UIMessageRemote = remotes.UIMessage
+
+    remotes.CharacterEquipRequest.OnServerEvent:Connect(function(player, characterId)
+        if type(characterId) ~= "string" or #characterId > 40 then
+            return
+        end
+
+        local success, message = self:Equip(player, characterId)
+        if UIMessageRemote then
+            UIMessageRemote:FireClient(player, {
+                Message = message,
+                Kind = success and "Success" or "Warning",
+            })
+        end
+    end)
 end
 
 function CharacterService:GetEquippedId(player)
@@ -22,15 +38,11 @@ end
 
 function CharacterService:GetOwned(player)
     local data = PlayerDataService:Get(player)
-    if not data then
-        return {}
-    end
-    return data.OwnedCharacters
+    return data and data.OwnedCharacters or {}
 end
 
 function CharacterService:Owns(player, characterId)
-    local owned = self:GetOwned(player)
-    return table.find(owned, characterId) ~= nil
+    return table.find(self:GetOwned(player), characterId) ~= nil
 end
 
 function CharacterService:AddCharacter(player, characterId)
@@ -62,14 +74,16 @@ function CharacterService:Equip(player, characterId)
     data.EquippedCharacter = characterId
     PlayerDataService:Publish(player)
 
+    local character = CharacterConfig.Get(characterId)
     if CharacterChangedRemote then
         CharacterChangedRemote:FireClient(player, {
             Id = characterId,
-            DisplayName = CharacterConfig.Get(characterId).DisplayName,
+            DisplayName = character.DisplayName,
+            Skills = character.Skills,
         })
     end
 
-    return true, "Personagem equipado."
+    return true, "Personagem equipado: " .. character.DisplayName
 end
 
 function CharacterService:GetOwnedDetails(player)
