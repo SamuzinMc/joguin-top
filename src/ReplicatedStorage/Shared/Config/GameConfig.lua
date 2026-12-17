@@ -1,7 +1,7 @@
 local GameConfig = {}
 
 GameConfig.DataStoreName = "JujutsuRPG_PlayerData_v1"
-GameConfig.DataSchemaVersion = 2
+GameConfig.DataSchemaVersion = 3
 
 GameConfig.Economy = {
     StartingYen = 250,
