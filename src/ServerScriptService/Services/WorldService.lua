@@ -349,7 +349,7 @@ local function buildMap()
         Enum.Material.Cobblestone
     )
 
-    makeBuilding(
+    local academy = makeBuilding(
         folder,
         "JujutsuAcademy",
         Vector3.new(-112, 0, -103),
@@ -371,7 +371,7 @@ local function buildMap()
         Color3.fromRGB(55, 48, 59)
     )
 
-    makeBuilding(
+    local market = makeBuilding(
         folder,
         "YenMarket",
         Vector3.new(112, 0, -95),
@@ -382,7 +382,7 @@ local function buildMap()
         Color3.fromRGB(55, 39, 56)
     )
 
-    makeBuilding(
+    local archive = makeBuilding(
         folder,
         "TechniqueArchive",
         Vector3.new(177, 0, -48),
@@ -392,6 +392,26 @@ local function buildMap()
         Color3.fromRGB(75, 81, 105),
         Color3.fromRGB(43, 48, 70)
     )
+
+    local function addMenuPrompt(building, promptName, actionText, objectText)
+        local door = building:FindFirstChild("EntranceDoor")
+        if not door then
+            return nil
+        end
+        local prompt = Instance.new("ProximityPrompt")
+        prompt.Name = promptName
+        prompt.ActionText = actionText
+        prompt.ObjectText = objectText
+        prompt.HoldDuration = 0.15
+        prompt.MaxActivationDistance = 12
+        prompt.RequiresLineOfSight = false
+        prompt.Parent = door
+        return prompt
+    end
+
+    local academyPrompt = addMenuPrompt(academy, "AcademyMenuPrompt", "Abrir", "Missões da Academia")
+    local shopPrompt = addMenuPrompt(market, "ShopMenuPrompt", "Abrir", "Mercado de Yens")
+    local archivePrompt = addMenuPrompt(archive, "ArchiveMenuPrompt", "Abrir", "Arquivo de Personagens")
 
     addTextSign(folder, "AcademySign", Vector3.new(-112, 13, -119), "ESCOLA JUJUTSU\nÁREA DE TREINAMENTO", 28, 8)
     addTextSign(folder, "MarketSign", Vector3.new(112, 11, -111), "MERCADO\nYENS E PERSONAGENS", 20, 6, Color3.fromRGB(255, 215, 150))
@@ -539,6 +559,9 @@ local function buildMap()
         Folder = folder,
         LobbySpawn = LOBBY_SPAWN,
         DungeonPrompt = dungeonPrompt,
+        AcademyPrompt = academyPrompt,
+        ShopPrompt = shopPrompt,
+        ArchivePrompt = archivePrompt,
         DungeonPortalPosition = DUNGEON_PORTAL_POSITION,
         PvPPrompt = pvpPrompt,
         PvpQueuePosition = PVP_QUEUE_POSITION,
