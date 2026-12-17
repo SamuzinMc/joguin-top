@@ -4,118 +4,129 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local GameConfig = require(ReplicatedStorage.Shared.Config.GameConfig)
-local store = DataStoreService:GetDataStore(GameConfig.DataStoreName)
+local Store = DataStoreService:GetDataStore(GameConfig.DataStoreName)
 
 local PlayerDataService = {}
-local profiles = {}
-local saving = {}
-local dataUpdatedRemote
+local Profiles = {}
+local Saving = {}
+local UpdateRemote
 
-local DEFAULT_DATA = {
-    SchemaVersion = GameConfig.DataSchemaVersion,
-    Level = GameConfig.Progression.StartingLevel,
+local DEFAULTS = {
+    SchemaVersion = 3,
+    Level = 1,
     Experience = 0,
-    Yen = GameConfig.Economy.StartingYen,
-    OwnedCharacters = { "Starter" },
-    EquippedCharacter = "Starter",
+    Yen = 250,
+    OwnedCharacters = { "Adept" },
+    EquippedCharacter = "Adept",
     Inventory = {},
+    Materials = {},
     CompletedQuests = {},
-    QuestProgress = {},
-    PvPWins = 0,
-    PvPLosses = 0,
-    PvPRating = 1000,
+    SummonPity = 0,
+    PvpWins = 0,
+    PvpLosses = 0,
+    PvpRating = 1000,
 }
 
-local function cloneDefault()
-    local copy = {}
-    for key, value in pairs(DEFAULT_DATA) do
-        copy[key] = type(value) == "table" and table.clone(value) or value
+local function deepCopy(value)
+    if type(value) ~= "table" then
+        return value
     end
-    return copy
+    local result = {}
+    for key, child in pairs(value) do
+        result[key] = deepCopy(child)
+    end
+    return result
 end
 
-local function normalize(data)
-    data = type(data) == "table" and data or cloneDefault()
-    data.SchemaVersion = GameConfig.DataSchemaVersion
+local function mergeDefaults(loaded)
+    local data = deepCopy(DEFAULTS)
+    if type(loaded) == "table" then
+        for key, value in pairs(loaded) do
+            if type(value) == "table" and type(data[key]) == "table" then
+                for childKey, childValue in pairs(value) do
+                    data[key][childKey] = deepCopy(childValue)
+                end
+            elseif data[key] ~= nil then
+                data[key] = value
+            end
+        end
+    end
+
+    data.SchemaVersion = 3
     data.Level = math.clamp(math.floor(tonumber(data.Level) or 1), 1, GameConfig.Progression.MaximumLevel)
     data.Experience = math.max(0, math.floor(tonumber(data.Experience) or 0))
-    data.Yen = math.clamp(math.floor(tonumber(data.Yen) or GameConfig.Economy.StartingYen), 0, GameConfig.Economy.MaximumYen)
-    data.OwnedCharacters = type(data.OwnedCharacters) == "table" and data.OwnedCharacters or { "Starter" }
-    data.Inventory = type(data.Inventory) == "table" and data.Inventory or {}
-    data.CompletedQuests = type(data.CompletedQuests) == "table" and data.CompletedQuests or {}
-    data.QuestProgress = type(data.QuestProgress) == "table" and data.QuestProgress or {}
-    data.PvPWins = math.max(0, math.floor(tonumber(data.PvPWins) or 0))
-    data.PvPLosses = math.max(0, math.floor(tonumber(data.PvPLosses) or 0))
-    data.PvPRating = math.clamp(math.floor(tonumber(data.PvPRating) or 1000), 0, 5000)
-    data.EquippedCharacter = type(data.EquippedCharacter) == "string" and data.EquippedCharacter or "Starter"
-
-    if not table.find(data.OwnedCharacters, "Starter") then
-        table.insert(data.OwnedCharacters, "Starter")
-    end
+    data.Yen = math.clamp(math.floor(tonumber(data.Yen) or 250), 0, GameConfig.Economy.MaximumYen)
+    data.SummonPity = math.max(0, math.floor(tonumber(data.SummonPity) or 0))
+    data.PvpWins = math.max(0, math.floor(tonumber(data.PvpWins) or 0))
+    data.PvpLosses = math.max(0, math.floor(tonumber(data.PvpLosses) or 0))
+    data.PvpRating = math.clamp(math.floor(tonumber(data.PvpRating) or 1000), 0, 5000)
     return data
 end
 
-local function getKey(player)
-    return "Player_" .. player.UserId
+local function keyFor(player)
+    return "Player_" .. tostring(player.UserId)
 end
 
-function PlayerDataService:SetDataUpdatedRemote(remote)
-    dataUpdatedRemote = remote
+function PlayerDataService:SetUpdateRemote(remote)
+    UpdateRemote = remote
 end
 
 function PlayerDataService:Get(player)
-    return profiles[player]
+    return Profiles[player]
+end
+
+function PlayerDataService:WaitForProfile(player, timeout)
+    local deadline = os.clock() + (timeout or 15)
+    while player.Parent and not Profiles[player] and os.clock() < deadline do
+        task.wait(0.1)
+    end
+    return Profiles[player]
 end
 
 function PlayerDataService:GetPublicData(player)
-    local data = profiles[player]
+    local data = Profiles[player]
     if not data then
         return nil
     end
-
     return {
         Level = data.Level,
         Experience = data.Experience,
         Yen = data.Yen,
         EquippedCharacter = data.EquippedCharacter,
-        PvPWins = data.PvPWins,
-        PvPLosses = data.PvPLosses,
-        PvPRating = data.PvPRating,
+        SummonPity = data.SummonPity,
+        PvpWins = data.PvpWins,
+        PvpLosses = data.PvpLosses,
+        PvpRating = data.PvpRating,
     }
 end
 
 function PlayerDataService:Publish(player)
-    local publicData = self:GetPublicData(player)
-    if not publicData then
+    local public = self:GetPublicData(player)
+    if not public then
         return
     end
-
-    player:SetAttribute("Level", publicData.Level)
-    player:SetAttribute("Experience", publicData.Experience)
-    player:SetAttribute("Yen", publicData.Yen)
-    player:SetAttribute("EquippedCharacter", publicData.EquippedCharacter)
-
-    if dataUpdatedRemote then
-        dataUpdatedRemote:FireClient(player, publicData)
+    player:SetAttribute("Level", public.Level)
+    player:SetAttribute("Experience", public.Experience)
+    player:SetAttribute("Yen", public.Yen)
+    if UpdateRemote then
+        UpdateRemote:FireClient(player, public)
     end
 end
 
 function PlayerDataService:Load(player)
-    if profiles[player] then
-        return true
-    end
+    local loaded
+    local success = false
 
-    local success, result
     for attempt = 1, 3 do
-        success, result = pcall(function()
-            return store:GetAsync(getKey(player))
+        local ok, result = pcall(function()
+            return Store:GetAsync(keyFor(player))
         end)
-
-        if success then
+        if ok then
+            loaded = result
+            success = true
             break
         end
-
-        warn(("[PlayerData] Load attempt %d failed for %s: %s"):format(attempt, player.Name, tostring(result)))
+        warn(("[Data] Load %d/3 for %s failed: %s"):format(attempt, player.Name, tostring(result)))
         if attempt < 3 then
             task.wait(attempt * 2)
         end
@@ -123,77 +134,76 @@ function PlayerDataService:Load(player)
 
     if not success then
         if RunService:IsStudio() then
-            warn("[PlayerData] DataStore unavailable in Studio; this session will use temporary data.")
-            result = nil
+            warn("[Data] DataStore indisponivel no Studio; usando dados temporarios desta sessao.")
+            loaded = nil
         else
-            player:Kick("Não foi possível carregar seus dados. Tente entrar novamente.")
+            player:Kick("Nao foi possivel carregar seus dados. Tente novamente.")
             return false
         end
     end
 
-    profiles[player] = normalize(result)
+    if not player.Parent then
+        return false
+    end
+
+    Profiles[player] = mergeDefaults(loaded)
     self:Publish(player)
     return true
 end
 
 function PlayerDataService:Save(player)
-    local data = profiles[player]
+    local data = Profiles[player]
     if not data then
-        return false
+        return true
     end
 
-    while saving[player] do
+    local waitDeadline = os.clock() + 8
+    while Saving[player] and os.clock() < waitDeadline do
         task.wait(0.1)
     end
-    if not profiles[player] then
+    if Saving[player] then
+        warn("[Data] Save ignorado por timeout de bloqueio para " .. player.Name)
         return false
     end
 
-    saving[player] = true
-    local snapshot = table.clone(profiles[player])
-    snapshot.OwnedCharacters = table.clone(profiles[player].OwnedCharacters)
-    snapshot.Inventory = table.clone(profiles[player].Inventory)
-    snapshot.CompletedQuests = table.clone(profiles[player].CompletedQuests)
-    snapshot.QuestProgress = table.clone(profiles[player].QuestProgress)
+    Saving[player] = true
+    local snapshot = deepCopy(data)
+    local success = false
 
-    local success, err
     for attempt = 1, 3 do
-        success, err = pcall(function()
-            store:UpdateAsync(getKey(player), function()
+        local ok, err = pcall(function()
+            Store:UpdateAsync(keyFor(player), function()
                 return snapshot
             end)
         end)
-
-        if success then
+        if ok then
+            success = true
             break
         end
-
-        warn(("[PlayerData] Save attempt %d failed for %s: %s"):format(attempt, player.Name, tostring(err)))
+        warn(("[Data] Save %d/3 for %s failed: %s"):format(attempt, player.Name, tostring(err)))
         if attempt < 3 then
             task.wait(attempt * 2)
         end
     end
 
-    saving[player] = nil
+    Saving[player] = nil
     return success
-end
-
-function PlayerDataService:Remove(player)
-    self:Save(player)
-    profiles[player] = nil
-    saving[player] = nil
 end
 
 function PlayerDataService:Start()
     Players.PlayerAdded:Connect(function(player)
-        self:Load(player)
+        task.spawn(function()
+            self:Load(player)
+        end)
     end)
 
     Players.PlayerRemoving:Connect(function(player)
-        self:Remove(player)
+        self:Save(player)
+        Profiles[player] = nil
+        Saving[player] = nil
     end)
 
-    for _, player in ipairs(Players:GetPlayers()) do
+    for _, player in Players:GetPlayers() do
         task.spawn(function()
             self:Load(player)
         end)
@@ -202,7 +212,7 @@ function PlayerDataService:Start()
     task.spawn(function()
         while true do
             task.wait(60)
-            for player in pairs(profiles) do
+            for player in pairs(Profiles) do
                 task.spawn(function()
                     self:Save(player)
                 end)
@@ -212,14 +222,13 @@ function PlayerDataService:Start()
 
     game:BindToClose(function()
         local pending = 0
-        for player in pairs(profiles) do
+        for player in pairs(Profiles) do
             pending += 1
             task.spawn(function()
                 self:Save(player)
                 pending -= 1
             end)
         end
-
         local deadline = os.clock() + 25
         while pending > 0 and os.clock() < deadline do
             task.wait(0.1)
