@@ -109,6 +109,24 @@ function QuestService:Advance(player, eventType, dungeonId)
     end
 end
 
+
+function QuestService:IsDungeonUnlocked(player, dungeonId)
+    local data = PlayerDataService:Get(player)
+    if not data then
+        return false
+    end
+
+    -- Completed dungeons remain replayable.
+    for _, quest in ipairs(QuestConfig.MainQuests) do
+        if quest.DungeonId == dungeonId and data.CompletedQuests[quest.Id] == true then
+            return true
+        end
+    end
+
+    local active = self:GetActive(player)
+    return active ~= nil and active.Type == "DungeonClear" and active.DungeonId == dungeonId
+end
+
 function QuestService:OnEnemyDefeated(player)
     self:Advance(player, "EnemyKills")
 end
