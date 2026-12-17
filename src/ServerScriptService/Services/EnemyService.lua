@@ -68,6 +68,19 @@ function EnemyService:Init()
     end
 end
 
+function EnemyService:RemoveDungeonSession(sessionId)
+    if type(sessionId) ~= "string" then
+        return
+    end
+
+    for _, model in ipairs(CollectionService:GetTagged("JujutsuEnemy")) do
+        if model:GetAttribute("DungeonSessionId") == sessionId then
+            CollectionService:RemoveTag(model, "JujutsuEnemy")
+            model:Destroy()
+        end
+    end
+end
+
 function EnemyService:Spawn(options)
     options = options or {}
     if not enemyFolder then
