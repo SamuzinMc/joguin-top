@@ -347,18 +347,16 @@ function DungeonService:OnEnemyDefeated(player, sessionId)
     end
 end
 
-function DungeonService:RollDrops(player, dungeon, difficulty)
+function DungeonService:RollDrops(player, dungeon, difficultyId)
     local data = dependencies.PlayerDataService:Get(player)
     if not data then
         return {}
     end
 
     local drops = {}
-    local rng = Random.new()
     for _, drop in ipairs(dungeon.Drops) do
-        local chance = math.clamp(drop.Chance * difficulty.DropMultiplier, 0, 1)
-        if rng:NextNumber() <= chance then
-            local amount = math.max(1, math.floor(drop.Amount * difficulty.RewardMultiplier))
+        local amount = math.max(0, math.floor((drop.Amounts and drop.Amounts[difficultyId]) or 0))
+        if amount > 0 then
             data.Inventory[drop.Id] = (data.Inventory[drop.Id] or 0) + amount
             table.insert(drops, {
                 Id = drop.Id,
@@ -366,6 +364,7 @@ function DungeonService:RollDrops(player, dungeon, difficulty)
             })
         end
     end
+
     return drops
 end
 
@@ -383,7 +382,7 @@ function DungeonService:Complete(player, session)
     dependencies.EconomyService:Award(player, yen)
     dependencies.QuestService:OnDungeonCompleted(player, session.DungeonId)
 
-    local drops = self:RollDrops(player, session.Dungeon, session.Difficulty)
+    local drops = self:RollDrops(player, session.Dungeon, session.DifficultyId)
     dependencies.PlayerDataService:Publish(player)
 
     remotes.DungeonResult:FireClient(player, {
