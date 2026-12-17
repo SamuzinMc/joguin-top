@@ -1,6 +1,7 @@
 local Players = game:GetService("Players")
 local DataStoreService = game:GetService("DataStoreService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local GameConfig = require(ReplicatedStorage.Shared.Config.GameConfig)
 local store = DataStoreService:GetDataStore(GameConfig.DataStoreName)
@@ -8,13 +9,14 @@ local store = DataStoreService:GetDataStore(GameConfig.DataStoreName)
 local PlayerDataService = {}
 local profiles = {}
 local saving = {}
+local dataUpdatedRemote
 
 local DEFAULT_DATA = {
     SchemaVersion = GameConfig.DataSchemaVersion,
     Level = GameConfig.Progression.StartingLevel,
     Experience = 0,
     Yen = GameConfig.Economy.StartingYen,
-    OwnedCharacters = {},
+    OwnedCharacters = { "Starter" },
     EquippedCharacter = "Starter",
     Inventory = {},
     CompletedQuests = {},
@@ -23,11 +25,7 @@ local DEFAULT_DATA = {
 local function cloneDefault()
     local copy = {}
     for key, value in pairs(DEFAULT_DATA) do
-        if type(value) == "table" then
-            copy[key] = table.clone(value)
-        else
-            copy[key] = value
-        end
+        copy[key] = type(value) == "table" and table.clone(value) or value
     end
     return copy
 end
@@ -36,8 +34,41 @@ local function getKey(player)
     return "Player_" .. player.UserId
 end
 
+function PlayerDataService:SetDataUpdatedRemote(remote)
+    dataUpdatedRemote = remote
+end
+
 function PlayerDataService:Get(player)
     return profiles[player]
+end
+
+function PlayerDataService:GetPublicData(player)
+    local data = profiles[player]
+    if not data then
+        return nil
+    end
+
+    return {
+        Level = data.Level,
+        Experience = data.Experience,
+        Yen = data.Yen,
+        EquippedCharacter = data.EquippedCharacter,
+    }
+end
+
+function PlayerDataService:Publish(player)
+    local publicData = self:GetPublicData(player)
+    if not publicData then
+        return
+    end
+
+    player:SetAttribute("Level", publicData.Level)
+    player:SetAttribute("Experience", publicData.Experience)
+    player:SetAttribute("Yen", publicData.Yen)
+
+    if dataUpdatedRemote then
+        dataUpdatedRemote:FireClient(player, publicData)
+    end
 end
 
 function PlayerDataService:Load(player)
@@ -46,29 +77,39 @@ function PlayerDataService:Load(player)
         success, result = pcall(function()
             return store:GetAsync(getKey(player))
         end)
+
         if success then
             break
         end
+
         warn(("[PlayerData] Load attempt %d failed for %s: %s"):format(attempt, player.Name, tostring(result)))
-        task.wait(attempt * 2)
+        if attempt < 3 then
+            task.wait(attempt * 2)
+        end
     end
 
     if not success then
-        player:Kick("Não foi possível carregar seus dados. Tente entrar novamente.")
-        return false
+        if RunService:IsStudio() then
+            warn("[PlayerData] DataStore unavailable in Studio; using temporary session data.")
+            result = nil
+        else
+            player:Kick("Não foi possível carregar seus dados. Tente entrar novamente.")
+            return false
+        end
     end
 
     local data = type(result) == "table" and result or cloneDefault()
     data.SchemaVersion = GameConfig.DataSchemaVersion
-    data.Level = math.clamp(tonumber(data.Level) or 1, 1, GameConfig.Progression.MaximumLevel)
-    data.Experience = math.max(0, tonumber(data.Experience) or 0)
-    data.Yen = math.clamp(tonumber(data.Yen) or GameConfig.Economy.StartingYen, 0, GameConfig.Economy.MaximumYen)
-    data.OwnedCharacters = type(data.OwnedCharacters) == "table" and data.OwnedCharacters or {}
+    data.Level = math.clamp(math.floor(tonumber(data.Level) or 1), 1, GameConfig.Progression.MaximumLevel)
+    data.Experience = math.max(0, math.floor(tonumber(data.Experience) or 0))
+    data.Yen = math.clamp(math.floor(tonumber(data.Yen) or GameConfig.Economy.StartingYen), 0, GameConfig.Economy.MaximumYen)
+    data.OwnedCharacters = type(data.OwnedCharacters) == "table" and data.OwnedCharacters or { "Starter" }
     data.Inventory = type(data.Inventory) == "table" and data.Inventory or {}
     data.CompletedQuests = type(data.CompletedQuests) == "table" and data.CompletedQuests or {}
     data.EquippedCharacter = type(data.EquippedCharacter) == "string" and data.EquippedCharacter or "Starter"
 
     profiles[player] = data
+    self:Publish(player)
     return true
 end
 
@@ -88,11 +129,15 @@ function PlayerDataService:Save(player)
                 return snapshot
             end)
         end)
+
         if success then
             break
         end
+
         warn(("[PlayerData] Save attempt %d failed for %s: %s"):format(attempt, player.Name, tostring(err)))
-        task.wait(attempt * 2)
+        if attempt < 3 then
+            task.wait(attempt * 2)
+        end
     end
 
     saving[player] = nil
@@ -140,6 +185,7 @@ function PlayerDataService:Start()
                 pending -= 1
             end)
         end
+
         local deadline = os.clock() + 25
         while pending > 0 and os.clock() < deadline do
             task.wait(0.1)
