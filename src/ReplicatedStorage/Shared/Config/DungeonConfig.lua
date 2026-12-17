@@ -8,7 +8,6 @@ DungeonConfig.Difficulties = {
         RequiredLevel = 1,
         HealthMultiplier = 0.75,
         DamageMultiplier = 0.6,
-        DropMultiplier = 0.8,
         RewardMultiplier = 0.75,
     },
     Normal = {
@@ -16,7 +15,6 @@ DungeonConfig.Difficulties = {
         RequiredLevel = 1,
         HealthMultiplier = 1,
         DamageMultiplier = 1,
-        DropMultiplier = 1,
         RewardMultiplier = 1,
     },
     Dificil = {
@@ -24,7 +22,6 @@ DungeonConfig.Difficulties = {
         RequiredLevel = 8,
         HealthMultiplier = 1.55,
         DamageMultiplier = 1.25,
-        DropMultiplier = 1.2,
         RewardMultiplier = 1.5,
     },
     Extremo = {
@@ -32,7 +29,6 @@ DungeonConfig.Difficulties = {
         RequiredLevel = 20,
         HealthMultiplier = 2.25,
         DamageMultiplier = 1.7,
-        DropMultiplier = 1.45,
         RewardMultiplier = 2.15,
     },
     Pesadelo = {
@@ -40,7 +36,6 @@ DungeonConfig.Difficulties = {
         RequiredLevel = 35,
         HealthMultiplier = 3.2,
         DamageMultiplier = 2.35,
-        DropMultiplier = 1.7,
         RewardMultiplier = 3,
     },
 }
