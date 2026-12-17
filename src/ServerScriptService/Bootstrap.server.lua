@@ -128,6 +128,14 @@ remotes.GetGameState.OnServerInvoke = function(player)
         })
     end
 
+    local ultimate = equippedCharacter.Ultimate and {
+        Name = equippedCharacter.Ultimate.Name,
+        Cooldown = equippedCharacter.Ultimate.Cooldown,
+        Damage = equippedCharacter.Ultimate.Damage,
+        Range = equippedCharacter.Ultimate.Range,
+        Radius = equippedCharacter.Ultimate.Radius,
+    } or nil
+
     return {
         Data = PlayerDataService:GetPublicData(player),
         Characters = CharacterService:GetOwnedDetails(player),
@@ -136,6 +144,7 @@ remotes.GetGameState.OnServerInvoke = function(player)
             DisplayName = equippedCharacter.DisplayName,
             Rarity = equippedCharacter.Rarity,
             Skills = skills,
+            Ultimate = ultimate,
         },
         Quest = QuestService:GetPublicSummary(player),
         Dungeons = DungeonService:GetCatalog(player),
