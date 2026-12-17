@@ -20,7 +20,6 @@ GameConfig.Combat = {
 	BasicAttackRange = 12,
 	BasicAttackCooldown = 0.55,
 	RequestRateLimit = 0.2,
-	-- Expanded jutsu / Spirit Energy
 	SpiritEnergyMax = 100,
 	SpiritEnergyRegenPerSecond = 9,
 	BasicAttackEnergyGain = 7,
@@ -29,8 +28,14 @@ GameConfig.Combat = {
 
 GameConfig.Domain = {
 	Enabled = true,
-	-- Ultimate (slot 5) always opens the character domain when DomainConfig has an entry
 	OpenOnUltimate = true,
+	ClashEnabled = true,
+	ClashStrainLimit = 100,
+	ClashDominanceRatio = 1.12,
+	ClashShrinkPerSecond = 6,
+	ClashRecoverPerSecond = 4,
+	MinRadiusScale = 0.35,
+	ContestedDamageScale = 0.45,
 }
 
 GameConfig.TrainingEnemy = {
