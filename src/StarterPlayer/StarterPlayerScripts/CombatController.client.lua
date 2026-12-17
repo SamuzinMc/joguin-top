@@ -145,7 +145,7 @@ local levelLabel = makeLabel(statusPanel, "NÍVEL 1", UDim2.new(0.5, -12, 0, 22)
 local yenLabel = makeLabel(statusPanel, "¥ 250", UDim2.new(0.5, -12, 0, 22), UDim2.new(0.5, 0, 0, 36), 14, PALETTE.Gold, true)
 yenLabel.TextXAlignment = Enum.TextXAlignment.Right
 
-local characterLabel = makeLabel(statusPanel, "Aprendiz Jujutsu", UDim2.new(1, -24, 0, 19), UDim2.fromOffset(12, 58), 12, PALETTE.Muted, false)
+local characterLabel = makeLabel(statusPanel, "Aprendiz do Véu", UDim2.new(1, -24, 0, 19), UDim2.fromOffset(12, 58), 12, PALETTE.Muted, false)
 
 local healthBack = create("Frame", {
     Size = UDim2.new(1, -24, 0, 15),
@@ -522,20 +522,59 @@ local function buildDungeonsPanel()
         requestState()
     end
 
-    addModalLabel("Escolha uma missão. Entre pelo portal roxo no mapa; a entrada também pode ser iniciada aqui quando estiver próximo dele.", PALETTE.Muted, 52)
+    addModalLabel(
+        "CAMPANHA PRINCIPAL • Cada capítulo libera a próxima área. A entrada exige proximidade do portal roxo.",
+        PALETTE.Muted,
+        48
+    )
 
     for _, dungeon in ipairs((state and state.Dungeons) or {}) do
         addModalLabel(
-            dungeon.DisplayName .. "  •  " .. dungeon.Arc .. "  •  Nível " .. dungeon.RequiredLevel,
+            dungeon.DisplayName .. "  •  " .. dungeon.Arc .. "  •  Nível " .. tostring(dungeon.RequiredLevel),
             PALETTE.Purple,
-            30
+            34
+        )
+        addModalLabel(dungeon.Description or "", PALETTE.Muted, 42)
+        addModalLabel(
+            ("Recompensa base: %d EXP • ¥%d"):format(dungeon.RewardExperience or 0, dungeon.RewardYen or 0),
+            PALETTE.Gold,
+            26
         )
 
-        for _, difficulty in ipairs(dungeon.Difficulties or {}) do
-            addModalButton("Entrar • " .. difficulty.DisplayName, function()
-                DungeonRequest:FireServer(dungeon.Id, difficulty.Id)
-                modal.Visible = false
-            end, PALETTE.PanelLight)
+        local dropLines = {}
+        for _, drop in ipairs(dungeon.Drops or {}) do
+            table.insert(dropLines, ("%s • %d%%"):format(drop.Id, math.floor((drop.Chance or 0) * 100)))
+        end
+        if #dropLines > 0 then
+            addModalLabel("Drops possíveis: " .. table.concat(dropLines, "  |  "), PALETTE.Muted, 34)
+        end
+
+        if not dungeon.Unlocked then
+            addModalLabel(
+                "BLOQUEADA • Conclua a missão principal anterior para liberar este capítulo.",
+                PALETTE.Red,
+                34
+            )
+        else
+            addModalLabel("DIFICULDADE", PALETTE.Text, 24)
+            for _, difficulty in ipairs(dungeon.Difficulties or {}) do
+                local requirement = difficulty.RequiredLevel or 1
+                local reward = difficulty.RewardMultiplier or 1
+                local buttonText = ("%s • Nível %d • Recompensa x%.2f"):format(
+                    difficulty.DisplayName,
+                    requirement,
+                    reward
+                )
+
+                addModalButton(buttonText, function()
+                    if (state.Data and (state.Data.Level or 1) < requirement) then
+                        showToast(("Você precisa do nível %d para essa dificuldade."):format(requirement), "Warning")
+                        return
+                    end
+                    DungeonRequest:FireServer(dungeon.Id, difficulty.Id)
+                    modal.Visible = false
+                end, PALETTE.PanelLight)
+            end
         end
     end
 end
