@@ -1,4 +1,4 @@
-# Copilot Instructions for JujutsuRPG
+# Copilot Instructions for Eclipse RPG
 
 Read `AGENTS.md` before making changes.
 
@@ -8,6 +8,8 @@ Server authority is mandatory for damage, abilities, progression, Yen, drops, du
 
 Keep code modular: shared configuration, server services, and client controllers. Never place server-only logic in ReplicatedStorage or StarterPlayerScripts.
 
-Before claiming a change works, run available checks. Rojo build and static lint do not replace Roblox Studio multiplayer testing. Clearly list what still needs testing in Studio.
+Use original characters, moves, maps, and story arcs. Do not copy manga/anime characters, distinctive named techniques, dialogue, artwork, soundtrack, or ripped models.
 
-Avoid unlicensed anime images, models, music, manga panels, or logos. Character references must not be presented as official Roblox/licensed content.
+Character recruitment is a fixed-price selection using earned Yen. Do not add randomized character loot boxes or paid random rewards. Robux offers must be fixed Game Pass items whose IDs are configured and verified on the server.
+
+Before claiming a change works, run available checks. Rojo build and static lint do not replace Roblox Studio multiplayer testing. Clearly list what still needs testing in Studio.
