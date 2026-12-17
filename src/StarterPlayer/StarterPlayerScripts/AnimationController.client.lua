@@ -17,6 +17,7 @@ local PROCEDURAL_POSES = {
     [2] = CFrame.Angles(math.rad(-70), math.rad(-12), math.rad(18)),
     [3] = CFrame.Angles(math.rad(-28), math.rad(25), math.rad(112)),
     [4] = CFrame.Angles(math.rad(-88), math.rad(5), math.rad(38)),
+    [5] = CFrame.Angles(math.rad(-112), math.rad(-8), math.rad(95)),
 }
 
 local function getAnimationId(style, slot)
@@ -25,6 +26,10 @@ local function getAnimationId(style, slot)
 
     if style == "Basic" then
         return characterConfig.BasicAttack or AnimationConfig.Default.BasicAttack
+    end
+
+    if style == "Ultimate" then
+        return characterConfig.Ultimate or AnimationConfig.Default.Ultimate
     end
 
     local abilities = characterConfig.Abilities or AnimationConfig.Default.Abilities
@@ -127,8 +132,12 @@ combatFeedback.OnClientEvent:Connect(function(payload)
         return
     end
 
-    local style = payload.Style == "Ability" and "Ability" or "Basic"
-    local slot = style == "Ability" and math.clamp(math.floor(tonumber(payload.Slot) or 1), 1, 4) or nil
+    local style = payload.Style == "Ultimate" and "Ultimate"
+        or payload.Style == "Ability" and "Ability"
+        or "Basic"
+    local slot = style == "Ultimate" and 5
+        or style == "Ability" and math.clamp(math.floor(tonumber(payload.Slot) or 1), 1, 4)
+        or nil
     local animationId = getAnimationId(style, slot)
 
     if not playConfiguredAnimation(animationId) then
