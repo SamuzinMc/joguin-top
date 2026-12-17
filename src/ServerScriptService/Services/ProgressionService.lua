@@ -9,36 +9,31 @@ function ProgressionService:Init(dataService)
 end
 
 function ProgressionService:GetRequiredExperience(level)
-    local progression = GameConfig.Progression
-    return math.floor(progression.BaseExperience * (progression.ExperienceGrowth ^ math.max(0, level - 1)))
+    local config = GameConfig.Progression
+    return math.floor(config.BaseExperience * (config.ExperienceGrowth ^ math.max(0, level - 1)))
 end
 
 function ProgressionService:AwardExperience(player, amount)
-    if type(amount) ~= "number" or amount <= 0 or amount ~= amount then
-        return false, "Invalid experience amount"
+    if type(amount) ~= "number" or amount <= 0 or amount ~= amount or amount > 1_000_000 then
+        return false, "Quantidade de experiencia invalida."
     end
 
     local data = PlayerDataService:Get(player)
     if not data then
-        return false, "Player data is not loaded"
-    end
-
-    if data.Level >= GameConfig.Progression.MaximumLevel then
-        data.Experience = 0
-        PlayerDataService:Publish(player)
-        return true, data.Level
+        return false, "Dados ainda nao carregados."
     end
 
     data.Experience += math.floor(amount)
+    local levelsGained = 0
 
     while data.Level < GameConfig.Progression.MaximumLevel do
-        local required = self:GetRequiredExperience(data.Level)
-        if data.Experience < required then
+        local needed = self:GetRequiredExperience(data.Level)
+        if data.Experience < needed then
             break
         end
-
-        data.Experience -= required
+        data.Experience -= needed
         data.Level += 1
+        levelsGained += 1
     end
 
     if data.Level >= GameConfig.Progression.MaximumLevel then
@@ -46,7 +41,7 @@ function ProgressionService:AwardExperience(player, amount)
     end
 
     PlayerDataService:Publish(player)
-    return true, data.Level
+    return true, { Level = data.Level, LevelsGained = levelsGained }
 end
 
 return ProgressionService
