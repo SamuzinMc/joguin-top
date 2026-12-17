@@ -165,4 +165,4 @@ player.CharacterAdded:Connect(function()
     table.clear(animationTracks)
 end)
 
-print("[JujutsuRPG] Procedural character swing animations loaded.")
+print("[EclipseRPG] Procedural character swing animations loaded.")
