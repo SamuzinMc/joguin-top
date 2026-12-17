@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local GameConfig = require(ReplicatedStorage.Shared.Config.GameConfig)
+local CharacterConfig = require(ReplicatedStorage.Shared.Config.CharacterConfig)
 local Store = DataStoreService:GetDataStore(GameConfig.DataStoreName)
 
 local PlayerDataService = {}
@@ -12,25 +13,25 @@ local Saving = {}
 local UpdateRemote
 
 local DEFAULTS = {
-    SchemaVersion = 3,
-    Level = 1,
+    SchemaVersion = GameConfig.DataSchemaVersion,
+    Level = GameConfig.Progression.StartingLevel,
     Experience = 0,
-    Yen = 250,
-    OwnedCharacters = { "Adept" },
-    EquippedCharacter = "Adept",
+    Yen = GameConfig.Economy.StartingYen,
+    OwnedCharacters = { "Starter" },
+    EquippedCharacter = "Starter",
     Inventory = {},
-    Materials = {},
+    QuestProgress = {},
     CompletedQuests = {},
-    SummonPity = 0,
-    PvpWins = 0,
-    PvpLosses = 0,
-    PvpRating = 1000,
+    PvPWins = 0,
+    PvPLosses = 0,
+    PvPRating = 1000,
 }
 
 local function deepCopy(value)
     if type(value) ~= "table" then
         return value
     end
+
     local result = {}
     for key, child in pairs(value) do
         result[key] = deepCopy(child)
@@ -40,6 +41,7 @@ end
 
 local function mergeDefaults(loaded)
     local data = deepCopy(DEFAULTS)
+
     if type(loaded) == "table" then
         for key, value in pairs(loaded) do
             if type(value) == "table" and type(data[key]) == "table" then
@@ -52,14 +54,34 @@ local function mergeDefaults(loaded)
         end
     end
 
-    data.SchemaVersion = 3
+    data.SchemaVersion = GameConfig.DataSchemaVersion
     data.Level = math.clamp(math.floor(tonumber(data.Level) or 1), 1, GameConfig.Progression.MaximumLevel)
     data.Experience = math.max(0, math.floor(tonumber(data.Experience) or 0))
-    data.Yen = math.clamp(math.floor(tonumber(data.Yen) or 250), 0, GameConfig.Economy.MaximumYen)
-    data.SummonPity = math.max(0, math.floor(tonumber(data.SummonPity) or 0))
-    data.PvpWins = math.max(0, math.floor(tonumber(data.PvpWins) or 0))
-    data.PvpLosses = math.max(0, math.floor(tonumber(data.PvpLosses) or 0))
-    data.PvpRating = math.clamp(math.floor(tonumber(data.PvpRating) or 1000), 0, 5000)
+    data.Yen = math.clamp(math.floor(tonumber(data.Yen) or GameConfig.Economy.StartingYen), 0, GameConfig.Economy.MaximumYen)
+    data.PvPWins = math.max(0, math.floor(tonumber(data.PvPWins) or 0))
+    data.PvPLosses = math.max(0, math.floor(tonumber(data.PvPLosses) or 0))
+    data.PvPRating = math.clamp(math.floor(tonumber(data.PvPRating) or 1000), 0, 5000)
+
+    if type(data.OwnedCharacters) ~= "table" then
+        data.OwnedCharacters = { "Starter" }
+    end
+    if not table.find(data.OwnedCharacters, "Starter") then
+        table.insert(data.OwnedCharacters, "Starter")
+    end
+    if not CharacterConfig.Get(data.EquippedCharacter) or not table.find(data.OwnedCharacters, data.EquippedCharacter) then
+        data.EquippedCharacter = "Starter"
+    end
+
+    if type(data.Inventory) ~= "table" then
+        data.Inventory = {}
+    end
+    if type(data.QuestProgress) ~= "table" then
+        data.QuestProgress = {}
+    end
+    if type(data.CompletedQuests) ~= "table" then
+        data.CompletedQuests = {}
+    end
+
     return data
 end
 
@@ -67,8 +89,13 @@ local function keyFor(player)
     return "Player_" .. tostring(player.UserId)
 end
 
-function PlayerDataService:SetUpdateRemote(remote)
+function PlayerDataService:SetDataUpdatedRemote(remote)
     UpdateRemote = remote
+end
+
+-- Backward-compatible alias for older local scripts.
+function PlayerDataService:SetUpdateRemote(remote)
+    self:SetDataUpdatedRemote(remote)
 end
 
 function PlayerDataService:Get(player)
@@ -88,15 +115,15 @@ function PlayerDataService:GetPublicData(player)
     if not data then
         return nil
     end
+
     return {
         Level = data.Level,
         Experience = data.Experience,
         Yen = data.Yen,
         EquippedCharacter = data.EquippedCharacter,
-        SummonPity = data.SummonPity,
-        PvpWins = data.PvpWins,
-        PvpLosses = data.PvpLosses,
-        PvpRating = data.PvpRating,
+        PvPWins = data.PvPWins,
+        PvPLosses = data.PvPLosses,
+        PvPRating = data.PvPRating,
     }
 end
 
@@ -105,9 +132,12 @@ function PlayerDataService:Publish(player)
     if not public then
         return
     end
+
     player:SetAttribute("Level", public.Level)
     player:SetAttribute("Experience", public.Experience)
     player:SetAttribute("Yen", public.Yen)
+    player:SetAttribute("EquippedCharacter", public.EquippedCharacter)
+
     if UpdateRemote then
         UpdateRemote:FireClient(player, public)
     end
@@ -121,11 +151,13 @@ function PlayerDataService:Load(player)
         local ok, result = pcall(function()
             return Store:GetAsync(keyFor(player))
         end)
+
         if ok then
             loaded = result
             success = true
             break
         end
+
         warn(("[Data] Load %d/3 for %s failed: %s"):format(attempt, player.Name, tostring(result)))
         if attempt < 3 then
             task.wait(attempt * 2)
@@ -176,10 +208,12 @@ function PlayerDataService:Save(player)
                 return snapshot
             end)
         end)
+
         if ok then
             success = true
             break
         end
+
         warn(("[Data] Save %d/3 for %s failed: %s"):format(attempt, player.Name, tostring(err)))
         if attempt < 3 then
             task.wait(attempt * 2)
@@ -203,7 +237,7 @@ function PlayerDataService:Start()
         Saving[player] = nil
     end)
 
-    for _, player in Players:GetPlayers() do
+    for _, player in ipairs(Players:GetPlayers()) do
         task.spawn(function()
             self:Load(player)
         end)
@@ -229,6 +263,7 @@ function PlayerDataService:Start()
                 pending -= 1
             end)
         end
+
         local deadline = os.clock() + 25
         while pending > 0 and os.clock() < deadline do
             task.wait(0.1)
