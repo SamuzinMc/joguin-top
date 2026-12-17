@@ -1,19 +1,49 @@
 local Players = game:GetService("Players")
 local ContextActionService = game:GetService("ContextActionService")
+local MarketplaceService = game:GetService("MarketplaceService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
-local attackRemote = remotes:WaitForChild("AttackRequest")
-local dataUpdatedRemote = remotes:WaitForChild("PlayerDataUpdated")
-local getPlayerData = remotes:WaitForChild("GetPlayerData")
 
-local ACTION_NAME = "JujutsuBasicAttack"
-local currentData = {
-    Level = 1,
-    Experience = 0,
-    Yen = 0,
+local AttackRequest = remotes:WaitForChild("AttackRequest")
+local AbilityRequest = remotes:WaitForChild("AbilityRequest")
+local AbilityResult = remotes:WaitForChild("AbilityResult")
+local PlayerDataUpdated = remotes:WaitForChild("PlayerDataUpdated")
+local CharacterChanged = remotes:WaitForChild("CharacterChanged")
+local CharacterEquipRequest = remotes:WaitForChild("CharacterEquipRequest")
+local GachaRequest = remotes:WaitForChild("GachaRequest")
+local GachaResult = remotes:WaitForChild("GachaResult")
+local ShopPurchaseRequest = remotes:WaitForChild("ShopPurchaseRequest")
+local DungeonRequest = remotes:WaitForChild("DungeonRequest")
+local DungeonResult = remotes:WaitForChild("DungeonResult")
+local DungeonStatus = remotes:WaitForChild("DungeonStatus")
+local DuelQueueRequest = remotes:WaitForChild("DuelQueueRequest")
+local DuelStatus = remotes:WaitForChild("DuelStatus")
+local QuestUpdated = remotes:WaitForChild("QuestUpdated")
+local UIMessage = remotes:WaitForChild("UIMessage")
+local GetGameState = remotes:WaitForChild("GetGameState")
+
+local PALETTE = {
+    Background = Color3.fromRGB(18, 16, 27),
+    Panel = Color3.fromRGB(27, 23, 39),
+    PanelLight = Color3.fromRGB(42, 35, 57),
+    Stroke = Color3.fromRGB(118, 91, 151),
+    Purple = Color3.fromRGB(173, 125, 235),
+    PurpleDark = Color3.fromRGB(102, 69, 154),
+    Text = Color3.fromRGB(244, 238, 250),
+    Muted = Color3.fromRGB(185, 173, 201),
+    Gold = Color3.fromRGB(255, 205, 115),
+    Red = Color3.fromRGB(222, 83, 106),
+    Green = Color3.fromRGB(108, 205, 151),
 }
+
+local state = nil
+local currentPanel = nil
+local activeDungeon = false
+local queuedForDuel = false
 
 local function create(className, properties, parent)
     local object = Instance.new(className)
@@ -24,114 +54,406 @@ local function create(className, properties, parent)
     return object
 end
 
+local function addCorner(parent, radius)
+    create("UICorner", {
+        CornerRadius = UDim.new(0, radius or 10),
+    }, parent)
+end
+
+local function addStroke(parent, color, transparency)
+    create("UIStroke", {
+        Color = color or PALETTE.Stroke,
+        Transparency = transparency or 0.25,
+        Thickness = 1,
+    }, parent)
+end
+
+local function makeLabel(parent, text, size, position, textSize, color, bold)
+    return create("TextLabel", {
+        Size = size,
+        Position = position,
+        BackgroundTransparency = 1,
+        Text = text,
+        TextColor3 = color or PALETTE.Text,
+        Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham,
+        TextSize = textSize or 14,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Center,
+        TextWrapped = true,
+    }, parent)
+end
+
+local function makeButton(parent, text, size, callback, color)
+    local button = create("TextButton", {
+        Size = size or UDim2.new(1, 0, 0, 42),
+        BackgroundColor3 = color or PALETTE.PanelLight,
+        BorderSizePixel = 0,
+        AutoButtonColor = true,
+        Text = text,
+        TextColor3 = PALETTE.Text,
+        Font = Enum.Font.GothamBold,
+        TextSize = 13,
+        TextWrapped = true,
+    }, parent)
+    addCorner(button, 8)
+    addStroke(button, PALETTE.Stroke, 0.55)
+    button.Activated:Connect(callback)
+    return button
+end
+
 local screenGui = create("ScreenGui", {
     Name = "JujutsuRPG_HUD",
     ResetOnSpawn = false,
     IgnoreGuiInset = false,
+    DisplayOrder = 20,
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 }, player:WaitForChild("PlayerGui"))
 
-local panel = create("Frame", {
-    Name = "PlayerPanel",
-    Size = UDim2.fromOffset(310, 126),
-    Position = UDim2.fromOffset(20, 20),
-    BackgroundColor3 = Color3.fromRGB(19, 18, 29),
+local rootScale = create("UIScale", {
+    Scale = 1,
+}, screenGui)
+
+local function updateScale()
+    local camera = workspace.CurrentCamera
+    if not camera then
+        return
+    end
+    local width = camera.ViewportSize.X
+    rootScale.Scale = math.clamp(width / 1250, 0.72, 1)
+end
+
+updateScale()
+if workspace.CurrentCamera then
+    workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateScale)
+end
+
+-- Main player HUD.
+local statusPanel = create("Frame", {
+    Name = "PlayerStatus",
+    Size = UDim2.fromOffset(310, 154),
+    Position = UDim2.fromOffset(18, 18),
+    BackgroundColor3 = PALETTE.Background,
     BackgroundTransparency = 0.08,
     BorderSizePixel = 0,
 }, screenGui)
-create("UICorner", { CornerRadius = UDim.new(0, 12) }, panel)
-create("UIStroke", { Color = Color3.fromRGB(120, 87, 160), Transparency = 0.25, Thickness = 1.5 }, panel)
+addCorner(statusPanel, 14)
+addStroke(statusPanel)
 
-local title = create("TextLabel", {
-    Name = "Title",
-    Size = UDim2.new(1, -24, 0, 25),
-    Position = UDim2.fromOffset(12, 8),
-    BackgroundTransparency = 1,
-    Text = "JUJUTSU RPG",
-    TextColor3 = Color3.fromRGB(218, 190, 255),
-    Font = Enum.Font.GothamBlack,
-    TextSize = 17,
-    TextXAlignment = Enum.TextXAlignment.Left,
-}, panel)
+makeLabel(statusPanel, "JUJUTSU RPG", UDim2.new(1, -24, 0, 25), UDim2.fromOffset(12, 8), 17, PALETTE.Purple, true)
+local levelLabel = makeLabel(statusPanel, "NÍVEL 1", UDim2.new(0.5, -12, 0, 22), UDim2.fromOffset(12, 36), 14, PALETTE.Text, true)
+local yenLabel = makeLabel(statusPanel, "¥ 250", UDim2.new(0.5, -12, 0, 22), UDim2.new(0.5, 0, 0, 36), 14, PALETTE.Gold, true)
+yenLabel.TextXAlignment = Enum.TextXAlignment.Right
 
-local levelLabel = create("TextLabel", {
-    Name = "Level",
-    Size = UDim2.new(0.5, -12, 0, 22),
-    Position = UDim2.fromOffset(12, 38),
-    BackgroundTransparency = 1,
-    Text = "NÍVEL 1",
-    TextColor3 = Color3.fromRGB(255, 255, 255),
-    Font = Enum.Font.GothamBold,
-    TextSize = 14,
-    TextXAlignment = Enum.TextXAlignment.Left,
-}, panel)
-
-local yenLabel = create("TextLabel", {
-    Name = "Yen",
-    Size = UDim2.new(0.5, -12, 0, 22),
-    Position = UDim2.new(0.5, 0, 0, 38),
-    BackgroundTransparency = 1,
-    Text = "¥ 0",
-    TextColor3 = Color3.fromRGB(255, 213, 125),
-    Font = Enum.Font.GothamBold,
-    TextSize = 14,
-    TextXAlignment = Enum.TextXAlignment.Right,
-}, panel)
+local characterLabel = makeLabel(statusPanel, "Aprendiz Jujutsu", UDim2.new(1, -24, 0, 19), UDim2.fromOffset(12, 58), 12, PALETTE.Muted, false)
 
 local healthBack = create("Frame", {
-    Name = "HealthBack",
     Size = UDim2.new(1, -24, 0, 15),
-    Position = UDim2.fromOffset(12, 68),
-    BackgroundColor3 = Color3.fromRGB(65, 38, 48),
+    Position = UDim2.fromOffset(12, 82),
+    BackgroundColor3 = Color3.fromRGB(67, 37, 51),
     BorderSizePixel = 0,
-}, panel)
-create("UICorner", { CornerRadius = UDim.new(1, 0) }, healthBack)
+}, statusPanel)
+addCorner(healthBack, 8)
 
 local healthFill = create("Frame", {
-    Name = "HealthFill",
     Size = UDim2.fromScale(1, 1),
-    BackgroundColor3 = Color3.fromRGB(222, 76, 100),
+    BackgroundColor3 = PALETTE.Red,
     BorderSizePixel = 0,
 }, healthBack)
-create("UICorner", { CornerRadius = UDim.new(1, 0) }, healthFill)
+addCorner(healthFill, 8)
 
 local healthText = create("TextLabel", {
     Size = UDim2.fromScale(1, 1),
     BackgroundTransparency = 1,
     Text = "VIDA",
-    TextColor3 = Color3.fromRGB(255, 255, 255),
+    TextColor3 = PALETTE.Text,
     Font = Enum.Font.GothamBold,
     TextSize = 10,
     ZIndex = 2,
 }, healthBack)
 
 local xpBack = create("Frame", {
-    Name = "ExperienceBack",
     Size = UDim2.new(1, -24, 0, 12),
-    Position = UDim2.fromOffset(12, 94),
-    BackgroundColor3 = Color3.fromRGB(47, 42, 64),
+    Position = UDim2.fromOffset(12, 105),
+    BackgroundColor3 = Color3.fromRGB(48, 40, 64),
     BorderSizePixel = 0,
-}, panel)
-create("UICorner", { CornerRadius = UDim.new(1, 0) }, xpBack)
+}, statusPanel)
+addCorner(xpBack, 8)
 
 local xpFill = create("Frame", {
-    Name = "ExperienceFill",
     Size = UDim2.fromScale(0, 1),
-    BackgroundColor3 = Color3.fromRGB(148, 105, 230),
+    BackgroundColor3 = PALETTE.Purple,
     BorderSizePixel = 0,
 }, xpBack)
-create("UICorner", { CornerRadius = UDim.new(1, 0) }, xpFill)
+addCorner(xpFill, 8)
 
-local xpText = create("TextLabel", {
-    Name = "ExperienceText",
-    Size = UDim2.new(1, -24, 0, 15),
-    Position = UDim2.fromOffset(12, 108),
+local xpText = makeLabel(statusPanel, "EXP 0 / 100", UDim2.new(1, -24, 0, 17), UDim2.fromOffset(12, 121), 10, PALETTE.Muted, false)
+
+-- Minimap.
+local minimapPanel = create("Frame", {
+    Name = "Minimap",
+    Size = UDim2.fromOffset(190, 190),
+    Position = UDim2.new(1, -18, 0, 18),
+    AnchorPoint = Vector2.new(1, 0),
+    BackgroundColor3 = PALETTE.Background,
+    BackgroundTransparency = 0.08,
+    BorderSizePixel = 0,
+}, screenGui)
+addCorner(minimapPanel, 14)
+addStroke(minimapPanel)
+
+makeLabel(minimapPanel, "MAPA", UDim2.new(1, -20, 0, 22), UDim2.fromOffset(10, 5), 12, PALETTE.Purple, true)
+
+local mapCanvas = create("Frame", {
+    Name = "MapCanvas",
+    Size = UDim2.new(1, -20, 1, -38),
+    Position = UDim2.fromOffset(10, 29),
+    BackgroundColor3 = Color3.fromRGB(48, 55, 58),
+    BorderSizePixel = 0,
+    ClipsDescendants = true,
+}, minimapPanel)
+addCorner(mapCanvas, 9)
+
+create("Frame", {
+    Size = UDim2.new(0, 12, 1, 0),
+    Position = UDim2.new(0.5, -6, 0, 0),
+    BackgroundColor3 = Color3.fromRGB(91, 94, 102),
+    BorderSizePixel = 0,
+}, mapCanvas)
+
+create("Frame", {
+    Size = UDim2.new(1, 0, 0, 10),
+    Position = UDim2.new(0, 0, 0.5, -5),
+    BackgroundColor3 = Color3.fromRGB(91, 94, 102),
+    BorderSizePixel = 0,
+}, mapCanvas)
+
+local function mapDot(name, position, color, size)
+    local dot = create("Frame", {
+        Name = name,
+        Size = UDim2.fromOffset(size or 8, size or 8),
+        Position = position,
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        BackgroundColor3 = color,
+        BorderSizePixel = 0,
+        ZIndex = 4,
+    }, mapCanvas)
+    addCorner(dot, 20)
+    return dot
+end
+
+mapDot("AcademyMarker", UDim2.fromScale(0.29, 0.34), Color3.fromRGB(255, 211, 140), 7)
+mapDot("DungeonMarker", UDim2.fromScale(0.81, 0.77), Color3.fromRGB(186, 123, 255), 9)
+mapDot("ArenaMarker", UDim2.fromScale(0.19, 0.78), Color3.fromRGB(255, 110, 130), 9)
+local playerMarker = mapDot("PlayerMarker", UDim2.fromScale(0.5, 0.5), Color3.fromRGB(111, 226, 177), 10)
+
+-- Mission tracker.
+local missionPanel = create("Frame", {
+    Name = "MissionTracker",
+    Size = UDim2.fromOffset(285, 82),
+    Position = UDim2.new(1, -18, 0, 222),
+    AnchorPoint = Vector2.new(1, 0),
+    BackgroundColor3 = PALETTE.Background,
+    BackgroundTransparency = 0.1,
+    BorderSizePixel = 0,
+}, screenGui)
+addCorner(missionPanel, 12)
+addStroke(missionPanel, Color3.fromRGB(111, 86, 144), 0.45)
+
+makeLabel(missionPanel, "MISSÃO PRINCIPAL", UDim2.new(1, -20, 0, 19), UDim2.fromOffset(10, 7), 11, PALETTE.Purple, true)
+local missionTitle = makeLabel(missionPanel, "Carregando missão...", UDim2.new(1, -20, 0, 23), UDim2.fromOffset(10, 28), 12, PALETTE.Text, true)
+local missionProgress = makeLabel(missionPanel, "0 / 3", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(10, 54), 10, PALETTE.Muted, false)
+
+-- Ability bar.
+local abilityBar = create("Frame", {
+    Name = "AbilityBar",
+    Size = UDim2.fromOffset(500, 62),
+    Position = UDim2.new(0.5, 0, 1, -139),
+    AnchorPoint = Vector2.new(0.5, 0),
     BackgroundTransparency = 1,
-    Text = "EXP 0 / 100",
-    TextColor3 = Color3.fromRGB(204, 190, 225),
-    Font = Enum.Font.Gotham,
-    TextSize = 10,
-    TextXAlignment = Enum.TextXAlignment.Left,
-}, panel)
+}, screenGui)
+
+local abilityLayout = create("UIListLayout", {
+    FillDirection = Enum.FillDirection.Horizontal,
+    HorizontalAlignment = Enum.HorizontalAlignment.Center,
+    VerticalAlignment = Enum.VerticalAlignment.Center,
+    Padding = UDim.new(0, 7),
+}, abilityBar)
+
+local abilityButtons = {}
+for slot = 1, 4 do
+    local button = makeButton(abilityBar, slot .. ": Habilidade", UDim2.fromOffset(118, 54), function()
+        AbilityRequest:FireServer(slot)
+    end, PALETTE.Panel)
+    button.TextSize = 11
+    abilityButtons[slot] = button
+end
+
+-- Navigation bar.
+local navBar = create("ScrollingFrame", {
+    Name = "Navigation",
+    Size = UDim2.new(1, -36, 0, 48),
+    Position = UDim2.new(0, 18, 1, -66),
+    BackgroundColor3 = PALETTE.Background,
+    BackgroundTransparency = 0.06,
+    BorderSizePixel = 0,
+    ScrollBarThickness = 3,
+    ScrollingDirection = Enum.ScrollingDirection.X,
+    CanvasSize = UDim2.fromOffset(0, 0),
+    AutomaticCanvasSize = Enum.AutomaticSize.X,
+}, screenGui)
+addCorner(navBar, 12)
+addStroke(navBar)
+
+local navPadding = create("UIPadding", {
+    PaddingLeft = UDim.new(0, 7),
+    PaddingRight = UDim.new(0, 7),
+    PaddingTop = UDim.new(0, 6),
+    PaddingBottom = UDim.new(0, 6),
+}, navBar)
+
+create("UIListLayout", {
+    FillDirection = Enum.FillDirection.Horizontal,
+    VerticalAlignment = Enum.VerticalAlignment.Center,
+    Padding = UDim.new(0, 7),
+}, navBar)
+
+-- Main modal panel.
+local modal = create("Frame", {
+    Name = "MenuPanel",
+    Size = UDim2.fromOffset(470, 440),
+    Position = UDim2.fromScale(0.5, 0.5),
+    AnchorPoint = Vector2.new(0.5, 0.5),
+    BackgroundColor3 = PALETTE.Background,
+    BorderSizePixel = 0,
+    Visible = false,
+}, screenGui)
+addCorner(modal, 15)
+addStroke(modal, PALETTE.Purple, 0.2)
+
+local modalTitle = makeLabel(modal, "MENU", UDim2.new(1, -70, 0, 34), UDim2.fromOffset(18, 10), 18, PALETTE.Purple, true)
+local closeButton = makeButton(modal, "X", UDim2.fromOffset(34, 30), function()
+    modal.Visible = false
+    currentPanel = nil
+end, Color3.fromRGB(89, 44, 62))
+closeButton.Position = UDim2.new(1, -48, 0, 10)
+closeButton.Size = UDim2.fromOffset(34, 30)
+
+local modalContent = create("ScrollingFrame", {
+    Name = "Content",
+    Size = UDim2.new(1, -28, 1, -60),
+    Position = UDim2.fromOffset(14, 51),
+    BackgroundTransparency = 1,
+    BorderSizePixel = 0,
+    ScrollBarThickness = 4,
+    CanvasSize = UDim2.fromOffset(0, 0),
+    AutomaticCanvasSize = Enum.AutomaticSize.Y,
+}, modal)
+
+create("UIListLayout", {
+    FillDirection = Enum.FillDirection.Vertical,
+    Padding = UDim.new(0, 7),
+    SortOrder = Enum.SortOrder.LayoutOrder,
+}, modalContent)
+
+create("UIPadding", {
+    PaddingBottom = UDim.new(0, 8),
+}, modalContent)
+
+-- Toast notifications.
+local toast = create("TextLabel", {
+    Name = "Toast",
+    Size = UDim2.fromOffset(430, 44),
+    Position = UDim2.new(0.5, 0, 0, 20),
+    AnchorPoint = Vector2.new(0.5, 0),
+    BackgroundColor3 = PALETTE.Panel,
+    BackgroundTransparency = 0.05,
+    BorderSizePixel = 0,
+    Text = "",
+    TextColor3 = PALETTE.Text,
+    Font = Enum.Font.GothamBold,
+    TextSize = 13,
+    TextWrapped = true,
+    Visible = false,
+    ZIndex = 30,
+}, screenGui)
+addCorner(toast, 10)
+addStroke(toast, PALETTE.Purple, 0.2)
+
+local toastId = 0
+local function showToast(message, kind)
+    toastId += 1
+    local thisToast = toastId
+    toast.Text = tostring(message or "")
+    toast.BackgroundColor3 = kind == "Error" and Color3.fromRGB(93, 34, 51)
+        or kind == "Success" and Color3.fromRGB(35, 83, 69)
+        or PALETTE.Panel
+    toast.Visible = true
+    toast.TextTransparency = 0
+
+    task.delay(3.2, function()
+        if toastId == thisToast then
+            local tween = TweenService:Create(toast, TweenInfo.new(0.25), {
+                TextTransparency = 1,
+                BackgroundTransparency = 1,
+            })
+            tween:Play()
+            tween.Completed:Wait()
+            if toastId == thisToast then
+                toast.Visible = false
+                toast.BackgroundTransparency = 0.05
+            end
+        end
+    end)
+end
+
+local function clearModalRows()
+    for _, child in ipairs(modalContent:GetChildren()) do
+        if child:IsA("GuiObject") and not child:IsA("UIListLayout") and not child:IsA("UIPadding") then
+            child:Destroy()
+        end
+    end
+end
+
+local function addModalLabel(text, color, height)
+    local label = create("TextLabel", {
+        Size = UDim2.new(1, -4, 0, height or 36),
+        BackgroundColor3 = PALETTE.Panel,
+        BorderSizePixel = 0,
+        Text = text,
+        TextColor3 = color or PALETTE.Text,
+        Font = Enum.Font.Gotham,
+        TextSize = 13,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Center,
+        TextWrapped = true,
+        AutomaticSize = Enum.AutomaticSize.Y,
+    }, modalContent)
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    create("UIPadding", {
+        PaddingLeft = UDim.new(0, 12),
+        PaddingRight = UDim.new(0, 12),
+        PaddingTop = UDim.new(0, 7),
+        PaddingBottom = UDim.new(0, 7),
+    }, label)
+    addCorner(label, 8)
+    return label
+end
+
+local function addModalButton(text, callback, color)
+    local button = makeButton(modalContent, text, UDim2.new(1, -4, 0, 42), callback, color)
+    return button
+end
+
+local function requestState()
+    local success, result = pcall(function()
+        return GetGameState:InvokeServer()
+    end)
+
+    if success and type(result) == "table" then
+        state = result
+    end
+    return state
+end
 
 local function requiredExperience(level)
     return math.floor(100 * (1.22 ^ math.max(0, level - 1)))
@@ -142,17 +464,312 @@ local function updateHud(data)
         return
     end
 
-    currentData.Level = tonumber(data.Level) or currentData.Level
-    currentData.Experience = tonumber(data.Experience) or currentData.Experience
-    currentData.Yen = tonumber(data.Yen) or currentData.Yen
+    levelLabel.Text = "NÍVEL " .. tostring(data.Level or 1)
+    yenLabel.Text = "¥ " .. tostring(data.Yen or 0)
 
-    local required = requiredExperience(currentData.Level)
-    levelLabel.Text = "NÍVEL " .. tostring(currentData.Level)
-    yenLabel.Text = "¥ " .. tostring(currentData.Yen)
-    xpText.Text = ("EXP %d / %d"):format(currentData.Experience, required)
-    xpFill.Size = UDim2.fromScale(math.clamp(currentData.Experience / math.max(1, required), 0, 1), 1)
+    local level = tonumber(data.Level) or 1
+    local experience = tonumber(data.Experience) or 0
+    local required = requiredExperience(level)
+    xpText.Text = ("EXP %d / %d"):format(experience, required)
+
+    TweenService:Create(xpFill, TweenInfo.new(0.2), {
+        Size = UDim2.fromScale(math.clamp(experience / math.max(1, required), 0, 1), 1),
+    }):Play()
 end
 
+local function updateCharacterHud()
+    if not state or not state.EquippedCharacter then
+        return
+    end
+
+    characterLabel.Text = state.EquippedCharacter.DisplayName or "Aprendiz Jujutsu"
+    for slot = 1, 4 do
+        local skill = state.EquippedCharacter.Skills and state.EquippedCharacter.Skills[slot]
+        abilityButtons[slot].Text = skill and (slot .. "  " .. skill.Name) or (slot .. "  Habilidade")
+    end
+end
+
+local function updateMissionHud()
+    local quest = state and state.Quest and state.Quest.Active
+    if not quest then
+        missionTitle.Text = "Carregando missão..."
+        missionProgress.Text = ""
+        return
+    end
+
+    missionTitle.Text = quest.Title
+    missionProgress.Text = ("%d / %d  •  %s"):format(quest.Progress or 0, quest.Target or 1, quest.Description or "")
+end
+
+local function updateState()
+    if not state then
+        requestState()
+    end
+    if not state then
+        return
+    end
+
+    updateHud(state.Data)
+    updateCharacterHud()
+    updateMissionHud()
+end
+
+local function buildDungeonsPanel()
+    if not state then
+        requestState()
+    end
+
+    addModalLabel("Escolha uma missão. Entre pelo portal roxo no mapa; a entrada também pode ser iniciada aqui quando estiver próximo dele.", PALETTE.Muted, 52)
+
+    for _, dungeon in ipairs((state and state.Dungeons) or {}) do
+        addModalLabel(
+            dungeon.DisplayName .. "  •  " .. dungeon.Arc .. "  •  Nível " .. dungeon.RequiredLevel,
+            PALETTE.Purple,
+            30
+        )
+
+        for _, difficulty in ipairs(dungeon.Difficulties or {}) do
+            addModalButton("Entrar • " .. difficulty.DisplayName, function()
+                DungeonRequest:FireServer(dungeon.Id, difficulty.Id)
+                modal.Visible = false
+            end, PALETTE.PanelLight)
+        end
+    end
+end
+
+local function buildCharactersPanel()
+    if not state then
+        requestState()
+    end
+
+    local equipped = state and state.EquippedCharacter
+    if equipped then
+        addModalLabel("Equipado: " .. equipped.DisplayName .. " (" .. equipped.Rarity .. ")", PALETTE.Gold, 34)
+        for _, skill in ipairs(equipped.Skills or {}) do
+            addModalLabel(skill.Slot .. ". " .. skill.Name .. "  •  " .. skill.Cooldown .. "s", PALETTE.Muted, 28)
+        end
+    end
+
+    addModalLabel("SEUS PERSONAGENS", PALETTE.Purple, 28)
+    for _, character in ipairs((state and state.Characters) or {}) do
+        local status = character.Equipped and " • EQUIPADO" or ""
+        addModalButton(character.DisplayName .. " • " .. character.Rarity .. status, function()
+            CharacterEquipRequest:FireServer(character.Id)
+            task.delay(0.3, function()
+                requestState()
+                updateState()
+                if currentPanel == "Characters" then
+                    clearModalRows()
+                    buildCharactersPanel()
+                end
+            end)
+        end, character.Equipped and Color3.fromRGB(68, 53, 91) or PALETTE.PanelLight)
+    end
+end
+
+local function buildGachaPanel()
+    if not state then
+        requestState()
+    end
+
+    local gacha = state and state.Gacha
+    if not gacha then
+        addModalLabel("Invocação indisponível no momento.", PALETTE.Muted)
+        return
+    end
+
+    addModalLabel(
+        ("Invocação: ¥%d • Garantia Lendária: %d • Garantia Especial: %d"):format(
+            gacha.Price,
+            gacha.PityLegendary,
+            gacha.PitySpecial
+        ),
+        PALETTE.Gold,
+        46
+    )
+
+    addModalButton("INVOCAR PERSONAGEM — ¥" .. gacha.Price, function()
+        GachaRequest:FireServer()
+    end, PALETTE.PurpleDark)
+
+    addModalLabel("PROBABILIDADES POR PERSONAGEM", PALETTE.Purple, 30)
+    for _, entry in ipairs(gacha.Odds or {}) do
+        addModalLabel(
+            ("%s • %s • %.3f%%"):format(entry.DisplayName, entry.Rarity, entry.Percent),
+            PALETTE.Muted,
+            26
+        )
+    end
+
+    addModalLabel("O Gacha usa somente Yens obtidos jogando. Não existem giros pagos com Robux.", PALETTE.Green, 42)
+end
+
+local function buildShopPanel()
+    if not state then
+        requestState()
+    end
+
+    local shop = state and state.Shop
+    if not shop then
+        addModalLabel("Loja indisponível.", PALETTE.Muted)
+        return
+    end
+
+    addModalLabel("LOJA ROTATIVA • O estoque muda diariamente.", PALETTE.Purple, 32)
+    for _, item in ipairs(shop.RotationItems or {}) do
+        local status = item.Owned and " • JÁ POSSUI" or (" • ¥" .. item.Price)
+        addModalButton(item.DisplayName .. " • " .. item.Rarity .. status, function()
+            if not item.Owned then
+                ShopPurchaseRequest:FireServer(item.Id)
+                task.delay(0.3, function()
+                    requestState()
+                    updateState()
+                    if currentPanel == "Shop" then
+                        clearModalRows()
+                        buildShopPanel()
+                    end
+                end)
+            end
+        end, item.Owned and Color3.fromRGB(46, 71, 60) or PALETTE.PanelLight)
+    end
+
+    addModalLabel("PERSONAGENS PERMANENTES • ROBUX", PALETTE.Gold, 32)
+    for _, pass in ipairs(shop.PermanentPasses or {}) do
+        local suffix
+        if pass.Owned then
+            suffix = " • POSSUÍDO"
+        elseif pass.Configured then
+            suffix = " • ABRIR COMPRA"
+        else
+            suffix = " • ID AINDA NÃO CONFIGURADO"
+        end
+
+        addModalButton(pass.DisplayName .. suffix, function()
+            if pass.Owned then
+                return
+            end
+
+            if not pass.Configured or pass.Id <= 0 then
+                showToast("Esse Game Pass ainda precisa ser criado no Creator Dashboard e configurado no ShopConfig.", "Warning")
+                return
+            end
+
+            MarketplaceService:PromptGamePassPurchase(player, pass.Id)
+        end, pass.Owned and Color3.fromRGB(46, 71, 60) or PALETTE.PanelLight)
+    end
+
+    addModalLabel("Itens permanentes são compras diretas. Nenhum item aleatório é vendido por Robux.", PALETTE.Green, 42)
+end
+
+local function buildQuestsPanel()
+    if not state then
+        requestState()
+    end
+
+    local quest = state and state.Quest
+    local active = quest and quest.Active
+    if not active then
+        addModalLabel("Missões ainda estão carregando.", PALETTE.Muted)
+        return
+    end
+
+    addModalLabel("CAMPANHA PRINCIPAL", PALETTE.Purple, 30)
+    addModalLabel(active.Title, PALETTE.Gold, 36)
+    addModalLabel(active.Description, PALETTE.Text, 54)
+    addModalLabel(("Progresso: %d / %d"):format(active.Progress or 0, active.Target or 1), PALETTE.Muted, 30)
+
+    if active.RewardYen then
+        addModalLabel(("Recompensa: ¥%d e %d EXP"):format(active.RewardYen, active.RewardExperience), PALETTE.Green, 32)
+    end
+
+    addModalLabel(
+        ("Missões concluídas: %d / %d"):format(quest.CompletedCount or 0, quest.Total or 0),
+        PALETTE.Muted,
+        30
+    )
+end
+
+local function buildPvPPanel()
+    addModalLabel("Duelo 1v1 • Entre na fila pelo portal vermelho da arena. Dois jogadores são necessários.", PALETTE.Muted, 58)
+    addModalButton(queuedForDuel and "SAIR DA FILA 1v1" or "ENTRAR NA FILA 1v1", function()
+        DuelQueueRequest:FireServer()
+    end, PALETTE.PurpleDark)
+    addModalLabel("Duelos são opcionais. Só é possível causar dano a outro jogador durante uma partida pareada.", PALETTE.Green, 48)
+end
+
+local panelBuilders = {
+    Dungeons = buildDungeonsPanel,
+    Characters = buildCharactersPanel,
+    Gacha = buildGachaPanel,
+    Shop = buildShopPanel,
+    Quests = buildQuestsPanel,
+    PvP = buildPvPPanel,
+}
+
+local function openPanel(panelName)
+    currentPanel = panelName
+    modalTitle.Text = panelName == "PvP" and "ARENA PvP" or string.upper(panelName)
+    modal.Visible = true
+    requestState()
+    updateState()
+    clearModalRows()
+
+    local builder = panelBuilders[panelName]
+    if builder then
+        builder()
+    end
+end
+
+local navItems = {
+    { "Dungeons", "DUNGEONS" },
+    { "Characters", "PERSONAGENS" },
+    { "Gacha", "GACHA" },
+    { "Shop", "LOJA" },
+    { "Quests", "MISSÕES" },
+    { "PvP", "PvP 1v1" },
+}
+
+for _, item in ipairs(navItems) do
+    makeButton(navBar, item[2], UDim2.fromOffset(100, 34), function()
+        openPanel(item[1])
+    end, PALETTE.PanelLight)
+end
+
+-- Basic attack and keyboard ability shortcuts.
+local function onBasicAttack(_, inputState)
+    if inputState == Enum.UserInputState.Begin then
+        AttackRequest:FireServer()
+    end
+    return Enum.ContextActionResult.Sink
+end
+
+ContextActionService:BindAction(
+    "JujutsuBasicAttack",
+    onBasicAttack,
+    true,
+    Enum.KeyCode.F,
+    Enum.UserInputType.MouseButton1
+)
+ContextActionService:SetTitle("JujutsuBasicAttack", "ATACAR")
+ContextActionService:SetPosition("JujutsuBasicAttack", UDim2.fromScale(0.83, 0.83))
+
+local abilityKeys = {
+    Enum.KeyCode.One,
+    Enum.KeyCode.Two,
+    Enum.KeyCode.Three,
+    Enum.KeyCode.Four,
+}
+
+for slot = 1, 4 do
+    ContextActionService:BindAction("JujutsuAbility" .. slot, function(_, inputState)
+        if inputState == Enum.UserInputState.Begin then
+            AbilityRequest:FireServer(slot)
+        end
+        return Enum.ContextActionResult.Sink
+    end, false, abilityKeys[slot])
+end
+
+-- Character health tracking.
 local function bindCharacter(character)
     local humanoid = character:WaitForChild("Humanoid", 10)
     if not humanoid then
@@ -161,43 +778,133 @@ local function bindCharacter(character)
 
     local function updateHealth()
         local ratio = humanoid.MaxHealth > 0 and humanoid.Health / humanoid.MaxHealth or 0
-        healthFill.Size = UDim2.fromScale(math.clamp(ratio, 0, 1), 1)
+        TweenService:Create(healthFill, TweenInfo.new(0.12), {
+            Size = UDim2.fromScale(math.clamp(ratio, 0, 1), 1),
+        }):Play()
         healthText.Text = ("VIDA %d / %d"):format(math.floor(humanoid.Health), math.floor(humanoid.MaxHealth))
     end
 
     humanoid.HealthChanged:Connect(updateHealth)
+    humanoid:GetPropertyChangedSignal("MaxHealth"):Connect(updateHealth)
     updateHealth()
 end
-
-local function onAttack(_, inputState)
-    if inputState == Enum.UserInputState.Begin then
-        attackRemote:FireServer()
-    end
-    return Enum.ContextActionResult.Sink
-end
-
-ContextActionService:BindAction(
-    ACTION_NAME,
-    onAttack,
-    true,
-    Enum.KeyCode.F,
-    Enum.UserInputType.MouseButton1
-)
-ContextActionService:SetTitle(ACTION_NAME, "ATACAR")
-ContextActionService:SetPosition(ACTION_NAME, UDim2.fromScale(0.82, 0.72))
-
-dataUpdatedRemote.OnClientEvent:Connect(updateHud)
 
 player.CharacterAdded:Connect(bindCharacter)
 if player.Character then
     task.spawn(bindCharacter, player.Character)
 end
 
-local success, data = pcall(function()
-    return getPlayerData:InvokeServer()
-end)
-if success and data then
-    updateHud(data)
-end
+-- Minimap position updates; map bounds match the server-generated hub.
+local minimapAccumulator = 0
+RunService.Heartbeat:Connect(function(deltaTime)
+    minimapAccumulator += deltaTime
+    if minimapAccumulator < 0.15 then
+        return
+    end
+    minimapAccumulator = 0
 
-print("[JujutsuRPG] HUD and combat controls loaded.")
+    local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+    if not root then
+        return
+    end
+
+    local x = math.clamp((root.Position.X + 250) / 500, 0.03, 0.97)
+    local y = math.clamp((root.Position.Z + 190) / 380, 0.03, 0.97)
+    playerMarker.Position = UDim2.fromScale(x, y)
+end)
+
+PlayerDataUpdated.OnClientEvent:Connect(function(data)
+    if state then
+        state.Data = data
+    end
+    updateHud(data)
+end)
+
+CharacterChanged.OnClientEvent:Connect(function()
+    requestState()
+    updateState()
+    showToast("Personagem equipado.", "Success")
+end)
+
+GachaResult.OnClientEvent:Connect(function(result)
+    showToast(result.Message or "Invocação concluída.", result.Success and "Success" or "Warning")
+    requestState()
+    updateState()
+    if currentPanel == "Gacha" then
+        clearModalRows()
+        buildGachaPanel()
+    elseif currentPanel == "Characters" then
+        clearModalRows()
+        buildCharactersPanel()
+    end
+end)
+
+DungeonStatus.OnClientEvent:Connect(function(result)
+    activeDungeon = result.Active == true
+    if activeDungeon then
+        showToast((result.Label or "Dungeon") .. " • " .. (result.DungeonName or ""), "Info")
+    end
+end)
+
+DungeonResult.OnClientEvent:Connect(function(result)
+    local dropText = ""
+    for _, drop in ipairs(result.Drops or {}) do
+        dropText ..= (" • %s x%d"):format(drop.Id, drop.Amount)
+    end
+    showToast(
+        ("Dungeon concluída! +%d EXP • +¥%d%s"):format(result.Experience or 0, result.Yen or 0, dropText),
+        "Success"
+    )
+    requestState()
+    updateState()
+end)
+
+DuelStatus.OnClientEvent:Connect(function(result)
+    queuedForDuel = result.Queued == true
+    if result.Active then
+        showToast("Duelo iniciado contra " .. tostring(result.Opponent), "Success")
+    elseif result.Queued then
+        showToast("Você entrou na fila PvP.", "Info")
+    elseif result.Winner then
+        showToast("Duelo finalizado. Vencedor: " .. tostring(result.Winner), "Info")
+    else
+        showToast("Status da fila PvP atualizado.", "Info")
+    end
+
+    if currentPanel == "PvP" then
+        clearModalRows()
+        buildPvPPanel()
+    end
+end)
+
+QuestUpdated.OnClientEvent:Connect(function(summary, message)
+    if message then
+        showToast(message, "Success")
+    end
+    requestState()
+    updateState()
+end)
+
+UIMessage.OnClientEvent:Connect(function(payload)
+    if type(payload) == "table" then
+        showToast(payload.Message, payload.Kind)
+    end
+end)
+
+AbilityResult.OnClientEvent:Connect(function(result)
+    if result and result.HitCount and result.HitCount > 0 then
+        showToast(result.Name .. " • " .. result.HitCount .. " alvo(s)", "Info")
+    end
+end)
+
+task.spawn(function()
+    for _ = 1, 10 do
+        if requestState() then
+            updateState()
+            break
+        end
+        task.wait(1)
+    end
+end)
+
+print("[JujutsuRPG] HUD, minimap, menus and combat inputs loaded.")
