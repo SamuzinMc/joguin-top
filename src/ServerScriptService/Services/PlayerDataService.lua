@@ -20,6 +20,8 @@ local DEFAULT_DATA = {
     EquippedCharacter = "Starter",
     Inventory = {},
     CompletedQuests = {},
+    QuestProgress = {},
+    GachaPity = 0,
 }
 
 local function cloneDefault()
@@ -28,6 +30,25 @@ local function cloneDefault()
         copy[key] = type(value) == "table" and table.clone(value) or value
     end
     return copy
+end
+
+local function normalize(data)
+    data = type(data) == "table" and data or cloneDefault()
+    data.SchemaVersion = GameConfig.DataSchemaVersion
+    data.Level = math.clamp(math.floor(tonumber(data.Level) or 1), 1, GameConfig.Progression.MaximumLevel)
+    data.Experience = math.max(0, math.floor(tonumber(data.Experience) or 0))
+    data.Yen = math.clamp(math.floor(tonumber(data.Yen) or GameConfig.Economy.StartingYen), 0, GameConfig.Economy.MaximumYen)
+    data.OwnedCharacters = type(data.OwnedCharacters) == "table" and data.OwnedCharacters or { "Starter" }
+    data.Inventory = type(data.Inventory) == "table" and data.Inventory or {}
+    data.CompletedQuests = type(data.CompletedQuests) == "table" and data.CompletedQuests or {}
+    data.QuestProgress = type(data.QuestProgress) == "table" and data.QuestProgress or {}
+    data.GachaPity = math.clamp(math.floor(tonumber(data.GachaPity) or 0), 0, 1000)
+    data.EquippedCharacter = type(data.EquippedCharacter) == "string" and data.EquippedCharacter or "Starter"
+
+    if not table.find(data.OwnedCharacters, "Starter") then
+        table.insert(data.OwnedCharacters, "Starter")
+    end
+    return data
 end
 
 local function getKey(player)
@@ -72,6 +93,10 @@ function PlayerDataService:Publish(player)
 end
 
 function PlayerDataService:Load(player)
+    if profiles[player] then
+        return true
+    end
+
     local success, result
     for attempt = 1, 3 do
         success, result = pcall(function()
@@ -90,7 +115,7 @@ function PlayerDataService:Load(player)
 
     if not success then
         if RunService:IsStudio() then
-            warn("[PlayerData] DataStore unavailable in Studio; using temporary session data.")
+            warn("[PlayerData] DataStore unavailable in Studio; this session will use temporary data.")
             result = nil
         else
             player:Kick("Não foi possível carregar seus dados. Tente entrar novamente.")
@@ -98,31 +123,32 @@ function PlayerDataService:Load(player)
         end
     end
 
-    local data = type(result) == "table" and result or cloneDefault()
-    data.SchemaVersion = GameConfig.DataSchemaVersion
-    data.Level = math.clamp(math.floor(tonumber(data.Level) or 1), 1, GameConfig.Progression.MaximumLevel)
-    data.Experience = math.max(0, math.floor(tonumber(data.Experience) or 0))
-    data.Yen = math.clamp(math.floor(tonumber(data.Yen) or GameConfig.Economy.StartingYen), 0, GameConfig.Economy.MaximumYen)
-    data.OwnedCharacters = type(data.OwnedCharacters) == "table" and data.OwnedCharacters or { "Starter" }
-    data.Inventory = type(data.Inventory) == "table" and data.Inventory or {}
-    data.CompletedQuests = type(data.CompletedQuests) == "table" and data.CompletedQuests or {}
-    data.EquippedCharacter = type(data.EquippedCharacter) == "string" and data.EquippedCharacter or "Starter"
-
-    profiles[player] = data
+    profiles[player] = normalize(result)
     self:Publish(player)
     return true
 end
 
 function PlayerDataService:Save(player)
     local data = profiles[player]
-    if not data or saving[player] then
+    if not data then
+        return false
+    end
+
+    while saving[player] do
+        task.wait(0.1)
+    end
+    if not profiles[player] then
         return false
     end
 
     saving[player] = true
-    local snapshot = table.clone(data)
-    local success, err
+    local snapshot = table.clone(profiles[player])
+    snapshot.OwnedCharacters = table.clone(profiles[player].OwnedCharacters)
+    snapshot.Inventory = table.clone(profiles[player].Inventory)
+    snapshot.CompletedQuests = table.clone(profiles[player].CompletedQuests)
+    snapshot.QuestProgress = table.clone(profiles[player].QuestProgress)
 
+    local success, err
     for attempt = 1, 3 do
         success, err = pcall(function()
             store:UpdateAsync(getKey(player), function()
@@ -159,7 +185,7 @@ function PlayerDataService:Start()
         self:Remove(player)
     end)
 
-    for _, player in Players:GetPlayers() do
+    for _, player in ipairs(Players:GetPlayers()) do
         task.spawn(function()
             self:Load(player)
         end)
