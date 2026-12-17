@@ -1,7 +1,7 @@
 # Skill: Roblox Luau Game Development
 
 ## When to use
-Use for every gameplay, UI, world-generation, persistence, multiplayer, monetization, or Rojo change in JujutsuRPG.
+Use for every gameplay, UI, world-generation, persistence, multiplayer, monetization, or Rojo change in Eclipse RPG.
 
 ## Process
 1. Read `AGENTS.md` and inspect the current module tree.
@@ -22,22 +22,23 @@ Use for every gameplay, UI, world-generation, persistence, multiplayer, monetiza
 - Use server-created hit results and cosmetic-only client effects.
 
 ## Data
-- Use a single versioned profile key per player where practical.
+- Use versioned player profiles.
 - Use DataStoreService on the server and UpdateAsync.
 - Guard requests, validate the loaded schema, and support temporary Studio data only when DataStore access fails.
 - Never silently reset a failed live profile load.
 
-## Economy and random rewards
-- All Yen, XP, pity counters, inventory changes, and drops are server-owned.
-- Gacha consumes gameplay-earned Yen only, displays its possible outcomes, and has no Robux-funded tickets or luck modifiers.
-- Permanent Robux powers are fixed, clearly described Game Pass items. Verify ownership with MarketplaceService.
+## Economy and recruitment
+- All Yen, XP, inventory changes, and drops are server-owned.
+- Character recruitment is deterministic: users select a character and see its fixed Yen price before purchase.
+- Do not add gambling-style randomized character rolls or paid random items.
+- Permanent Robux offers are fixed, clearly described Game Pass items. Verify ownership with MarketplaceService.
 - Do not grant paid items based solely on a client purchase-finished event.
 
 ## Dungeons and NPCs
 - Validate entry range, level, difficulty, and active session.
 - Give each player/session isolated encounter state.
 - Tie rewards to server-observed enemy deaths and completion.
-- Cap enemy counts and clean up session geometry on completion or leave.
+- Cap enemy counts and clean up session geometry and NPCs on completion or leave.
 - Keep drop tables and difficulty multipliers in configuration.
 
 ## UI and accessibility
@@ -47,5 +48,5 @@ Use for every gameplay, UI, world-generation, persistence, multiplayer, monetiza
 - Avoid using UI as the source of truth for game state.
 
 ## Assets
-- Use placeholder geometry and configurable asset IDs until the team provides owned/licensed animations, sounds, and models.
+- Use placeholder geometry and configurable asset IDs until the team provides owned/licensed models, animations, and sounds.
 - Never claim a placeholder is a finished asset.
