@@ -60,10 +60,10 @@ local function findTarget(enemyRoot, ownerUserId)
 end
 
 function EnemyService:Init()
-    enemyFolder = Workspace:FindFirstChild("JujutsuRPG_Enemies")
+    enemyFolder = Workspace:FindFirstChild("EclipseRPG_Enemies")
     if not enemyFolder then
         enemyFolder = Instance.new("Folder")
-        enemyFolder.Name = "JujutsuRPG_Enemies"
+        enemyFolder.Name = "EclipseRPG_Enemies"
         enemyFolder.Parent = Workspace
     end
 end
@@ -73,9 +73,9 @@ function EnemyService:RemoveDungeonSession(sessionId)
         return
     end
 
-    for _, model in ipairs(CollectionService:GetTagged("JujutsuEnemy")) do
+    for _, model in ipairs(CollectionService:GetTagged("EclipseEnemy")) do
         if model:GetAttribute("DungeonSessionId") == sessionId then
-            CollectionService:RemoveTag(model, "JujutsuEnemy")
+            CollectionService:RemoveTag(model, "EclipseEnemy")
             model:Destroy()
         end
     end
@@ -88,7 +88,7 @@ function EnemyService:Spawn(options)
     end
 
     local model = Instance.new("Model")
-    model.Name = options.DisplayName or "Maldição"
+    model.Name = options.DisplayName or "Espectro"
     model:SetAttribute("EnemyId", options.EnemyId or "TrainingCurse")
     model:SetAttribute("OwnerUserId", options.OwnerUserId or 0)
     model:SetAttribute("DungeonSessionId", options.DungeonSessionId or "")
@@ -120,7 +120,7 @@ function EnemyService:Spawn(options)
 
     model.PrimaryPart = root
     model.Parent = enemyFolder
-    CollectionService:AddTag(model, "JujutsuEnemy")
+    CollectionService:AddTag(model, "EclipseEnemy")
 
     local billboard = Instance.new("BillboardGui")
     billboard.Name = "EnemyHealth"
@@ -157,7 +157,7 @@ function EnemyService:Spawn(options)
     end)
 
     humanoid.Died:Connect(function()
-        CollectionService:RemoveTag(model, "JujutsuEnemy")
+        CollectionService:RemoveTag(model, "EclipseEnemy")
         model:SetAttribute("Defeated", true)
         if type(options.OnDied) == "function" then
             local ok, err = pcall(options.OnDied, model)
