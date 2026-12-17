@@ -40,30 +40,89 @@ local function notify(player, message, kind)
     end
 end
 
-local function makeArena(folder, baseX)
-    makePart(folder, "DungeonFloor", Vector3.new(112, 2, 100), CFrame.new(baseX, -1, 0), Color3.fromRGB(53, 48, 67), Enum.Material.Basalt)
-    makePart(folder, "BackWall", Vector3.new(112, 22, 3), CFrame.new(baseX, 10, -51), Color3.fromRGB(38, 34, 48), Enum.Material.Slate)
-    makePart(folder, "FrontWall", Vector3.new(112, 22, 3), CFrame.new(baseX, 10, 51), Color3.fromRGB(38, 34, 48), Enum.Material.Slate)
-    makePart(folder, "LeftWall", Vector3.new(3, 22, 100), CFrame.new(baseX - 56, 10, 0), Color3.fromRGB(38, 34, 48), Enum.Material.Slate)
-    makePart(folder, "RightWall", Vector3.new(3, 22, 100), CFrame.new(baseX + 56, 10, 0), Color3.fromRGB(38, 34, 48), Enum.Material.Slate)
+local function makeArena(folder, baseX, dungeonId)
+    local themes = {
+        DetentionCenter = { Floor = Color3.fromRGB(63, 56, 69), Accent = Color3.fromRGB(157, 91, 190), Wall = Color3.fromRGB(39, 34, 49) },
+        NightMarket = { Floor = Color3.fromRGB(70, 48, 59), Accent = Color3.fromRGB(242, 142, 103), Wall = Color3.fromRGB(49, 31, 43) },
+        EchoStation = { Floor = Color3.fromRGB(50, 64, 77), Accent = Color3.fromRGB(96, 190, 211), Wall = Color3.fromRGB(32, 46, 59) },
+        SunkenArchive = { Floor = Color3.fromRGB(47, 65, 78), Accent = Color3.fromRGB(115, 181, 218), Wall = Color3.fromRGB(29, 43, 60) },
+        EclipseCitadel = { Floor = Color3.fromRGB(53, 43, 69), Accent = Color3.fromRGB(204, 94, 144), Wall = Color3.fromRGB(34, 27, 48) },
+    }
+    local theme = themes[dungeonId] or themes.DetentioCenter or themes.DetetentionCenter
+
+    makePart(folder, "DungeonFloor", Vector3.new(112, 2, 100), CFrame.new(baseX, -1, 0), theme.Floor, Enum.Material.Basalt)
+    makePart(folder, "BackWall", Vector3.new(112, 22, 3), CFrame.new(baseX, 10, -51), theme.Wall, Enum.Material.Slate)
+    makePart(folder, "FrontWall", Vector3.new(112, 22, 3), CFrame.new(baseX, 10, 51), theme.Wall, Enum.Material.Slate)
+    makePart(folder, "LeftWall", Vector3.new(3, 22, 100), CFrame.new(baseX - 56, 10, 0), theme.Wall, Enum.Material.Slate)
+    makePart(folder, "RightWall", Vector3.new(3, 22, 100), CFrame.new(baseX + 56, 10, 0), theme.Wall, Enum.Material.Slate)
 
     local altar = makePart(
         folder,
         "CursedAltar",
         Vector3.new(18, 2, 18),
         CFrame.new(baseX, 0.1, -32),
-        Color3.fromRGB(94, 67, 119),
+        theme.Accent,
         Enum.Material.Neon
     )
     altar.Transparency = 0.25
 
     local light = Instance.new("PointLight")
-    light.Color = Color3.fromRGB(154, 93, 215)
-    light.Brightness = 1.8
-    light.Range = 32
+    light.Color = theme.Accent
+    light.Brightness = 2
+    light.Range = 34
     light.Parent = altar
-end
 
+    -- Each chapter receives its own landmark silhouette and lighting palette.
+    if dungeonId == "NightMarket" then
+        for side = -1, 1, 2 do
+            for index = 1, 4 do
+                local x = baseX + side * (34 + index * 5)
+                local stall = makePart(folder, "MarketStall", Vector3.new(9, 7, 8), CFrame.new(x, 3.5, -28 + index * 14), Color3.fromRGB(87, 52, 66), Enum.Material.WoodPlanks)
+                local canopy = makePart(folder, "MarketCanopy", Vector3.new(10, 1, 9), CFrame.new(x, 7.5, -28 + index * 14), theme.Accent, Enum.Material.Fabric)
+                canopy.CanCollide = false
+                local glow = Instance.new("PointLight")
+                glow.Color = theme.Accent
+                glow.Range = 13
+                glow.Brightness = 0.8
+                glow.Parent = canopy
+                stall:SetAttribute("Decorative", true)
+            end
+        end
+    elseif dungeonId == "EchoStation" then
+        for side = -1, 1, 2 do
+            for index = 1, 5 do
+                local x = baseX + side * 48
+                makePart(folder, "StationColumn", Vector3.new(4, 17, 4), CFrame.new(x, 8.5, -39 + index * 16), Color3.fromRGB(55, 73, 85), Enum.Material.Metal)
+                makePart(folder, "StationLight", Vector3.new(1, 12, 1), CFrame.new(x - side * 2.6, 8, -39 + index * 16), theme.Accent, Enum.Material.Neon)
+            end
+        end
+        makePart(folder, "PlatformLine", Vector3.new(2, 0.4, 84), CFrame.new(baseX, 0.25, 0), theme.Accent, Enum.Material.Neon).Transparency = 0.25
+    elseif dungeonId == "SunkenArchive" then
+        for index = 1, 6 do
+            local x = baseX - 45 + index * 18
+            makePart(folder, "ArchivePillar", Vector3.new(5, 16, 5), CFrame.new(x, 8, -43), Color3.fromRGB(68, 83, 105), Enum.Material.Marble)
+            makePart(folder, "ArchivePillar", Vector3.new(5, 16, 5), CFrame.new(x, 8, 43), Color3.fromRGB(68, 83, 105), Enum.Material.Marble)
+            local crystal = makePart(folder, "ArchiveCrystal", Vector3.new(2, 5, 2), CFrame.new(x, 10, -43), theme.Accent, Enum.Material.Neon)
+            crystal.CanCollide = false
+        end
+    elseif dungeonId == "EclipseCitadel" then
+        for index = 1, 8 do
+            local angle = math.pi * 2 * index / 8
+            local position = Vector3.new(baseX + math.cos(angle) * 43, 8, math.sin(angle) * 36)
+            local spire = makePart(folder, "EclipseSpire", Vector3.new(4, 16, 4), CFrame.new(position) * CFrame.Angles(0, angle, math.rad(9)), Color3.fromRGB(61, 44, 75), Enum.Material.Slate)
+            spire.Shape = Enum.PartType.Cylinder
+            local beacon = makePart(folder, "EclipseBeacon", Vector3.new(1.4, 7, 1.4), CFrame.new(position + Vector3.new(0, 8, 0)), theme.Accent, Enum.Material.Neon)
+            beacon.CanCollide = false
+        end
+    else
+        for side = -1, 1, 2 do
+            makePart(folder, "DetentionFence", Vector3.new(2, 12, 64), CFrame.new(baseX + side * 49, 6, 0), Color3.fromRGB(69, 58, 79), Enum.Material.Metal)
+            for index = 1, 8 do
+                makePart(folder, "FencePost", Vector3.new(0.5, 12, 0.5), CFrame.new(baseX + side * 49, 6, -31 + index * 8), theme.Accent, Enum.Material.Neon).CanCollide = false
+            end
+        end
+    end
+end
 function DungeonService:Init(serviceDependencies, remoteTable, worldData)
     dependencies = serviceDependencies
     remotes = remoteTable
@@ -106,6 +165,8 @@ function DungeonService:GetCatalog(player)
             table.insert(difficulties, {
                 Id = difficultyId,
                 DisplayName = difficulty.DisplayName,
+                RequiredLevel = difficulty.RequiredLevel,
+                RewardMultiplier = difficulty.RewardMultiplier,
             })
         end
 
@@ -119,6 +180,9 @@ function DungeonService:GetCatalog(player)
             Arc = dungeon.Arc,
             Description = dungeon.Description,
             RequiredLevel = dungeon.RequiredLevel,
+            RewardExperience = dungeon.ExperienceReward,
+            RewardYen = dungeon.YenReward,
+            Drops = dungeon.Drops,
             Unlocked = player == nil or dependencies.QuestService:IsDungeonUnlocked(player, id),
             Difficulties = difficulties,
         })
@@ -177,7 +241,7 @@ function DungeonService:Start(player, dungeonId, difficultyId, requirePortalDist
     folder.Name = "Dungeon_" .. sessionId
     folder:SetAttribute("OwnerUserId", player.UserId)
     folder.Parent = rootFolder
-    makeArena(folder, baseX)
+    makeArena(folder, baseX, dungeonId)
 
     local session = {
         Id = sessionId,
