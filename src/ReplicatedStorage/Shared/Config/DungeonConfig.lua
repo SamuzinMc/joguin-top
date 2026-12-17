@@ -1,7 +1,7 @@
 local DungeonConfig = {}
 
 -- Difficulty scales are shared by enemy health, enemy damage, drop chance and rewards.
--- All drop chances are evaluated by the server after a dungeon boss is defeated.
+-- Material quantities are guaranteed on completion and increase with difficulty.
 DungeonConfig.Difficulties = {
     Facil = {
         DisplayName = "Fácil",
@@ -59,8 +59,8 @@ DungeonConfig.Dungeons = {
         ExperienceReward = 150,
         YenReward = 120,
         Drops = {
-            { Id = "FragmentoDeVéu", Chance = 0.7, Amount = 2 },
-            { Id = "NucleoPrismatico", Chance = 0.12, Amount = 1 },
+            { Id = "FragmentoDeVéu", Amounts = { Facil = 1, Normal = 2, Dificil = 3, Extremo = 4, Pesadelo = 5 } },
+            { Id = "NucleoPrismatico", Amounts = { Facil = 0, Normal = 0, Dificil = 1, Extremo = 1, Pesadelo = 2 } },
         },
     },
     NightMarket = {
@@ -76,8 +76,8 @@ DungeonConfig.Dungeons = {
         ExperienceReward = 240,
         YenReward = 190,
         Drops = {
-            { Id = "FragmentoDeVéu", Chance = 0.75, Amount = 3 },
-            { Id = "NucleoPrismatico", Chance = 0.2, Amount = 1 },
+            { Id = "FragmentoDeVéu", Amounts = { Facil = 1, Normal = 2, Dificil = 3, Extremo = 4, Pesadelo = 5 } },
+            { Id = "NucleoPrismatico", Amounts = { Facil = 0, Normal = 1, Dificil = 1, Extremo = 2, Pesadelo = 2 } },
         },
     },
     EchoStation = {
@@ -93,8 +93,8 @@ DungeonConfig.Dungeons = {
         ExperienceReward = 360,
         YenReward = 290,
         Drops = {
-            { Id = "NucleoPrismatico", Chance = 0.36, Amount = 2 },
-            { Id = "SeloAntigo", Chance = 0.14, Amount = 1 },
+            { Id = "NucleoPrismatico", Amounts = { Facil = 1, Normal = 2, Dificil = 3, Extremo = 4, Pesadelo = 5 } },
+            { Id = "SeloAntigo", Amounts = { Facil = 0, Normal = 0, Dificil = 1, Extremo = 1, Pesadelo = 2 } },
         },
     },
     SunkenArchive = {
@@ -110,8 +110,8 @@ DungeonConfig.Dungeons = {
         ExperienceReward = 560,
         YenReward = 450,
         Drops = {
-            { Id = "NucleoPrismatico", Chance = 0.45, Amount = 2 },
-            { Id = "SeloAntigo", Chance = 0.2, Amount = 1 },
+            { Id = "NucleoPrismatico", Amounts = { Facil = 1, Normal = 2, Dificil = 3, Extremo = 4, Pesadelo = 5 } },
+            { Id = "SeloAntigo", Amounts = { Facil = 0, Normal = 1, Dificil = 1, Extremo = 2, Pesadelo = 3 } },
         },
     },
     EclipseCitadel = {
@@ -127,8 +127,8 @@ DungeonConfig.Dungeons = {
         ExperienceReward = 900,
         YenReward = 760,
         Drops = {
-            { Id = "SeloAntigo", Chance = 0.35, Amount = 2 },
-            { Id = "ReliquiaEclipse", Chance = 0.12, Amount = 1 },
+            { Id = "SeloAntigo", Amounts = { Facil = 1, Normal = 2, Dificil = 3, Extremo = 4, Pesadelo = 5 } },
+            { Id = "ReliquiaEclipse", Amounts = { Facil = 0, Normal = 0, Dificil = 1, Extremo = 1, Pesadelo = 2 } },
         },
     },
 }
