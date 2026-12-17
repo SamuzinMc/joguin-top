@@ -25,8 +25,8 @@ local remotes = {
     PlayerDataUpdated = getOrCreateRemote("PlayerDataUpdated", "RemoteEvent"),
     CharacterChanged = getOrCreateRemote("CharacterChanged", "RemoteEvent"),
     CharacterEquipRequest = getOrCreateRemote("CharacterEquipRequest", "RemoteEvent"),
-    GachaRequest = getOrCreateRemote("GachaRequest", "RemoteEvent"),
-    GachaResult = getOrCreateRemote("GachaResult", "RemoteEvent"),
+    CharacterRecruitRequest = getOrCreateRemote("CharacterRecruitRequest", "RemoteEvent"),
+    CharacterRecruitResult = getOrCreateRemote("CharacterRecruitResult", "RemoteEvent"),
     ShopPurchaseRequest = getOrCreateRemote("ShopPurchaseRequest", "RemoteEvent"),
     DungeonRequest = getOrCreateRemote("DungeonRequest", "RemoteEvent"),
     DungeonResult = getOrCreateRemote("DungeonResult", "RemoteEvent"),
@@ -49,7 +49,7 @@ local EnemyService = require(servicesFolder:WaitForChild("EnemyService"))
 local CombatService = require(servicesFolder:WaitForChild("CombatService"))
 local DungeonService = require(servicesFolder:WaitForChild("DungeonService"))
 local PvPService = require(servicesFolder:WaitForChild("PvPService"))
-local GachaService = require(servicesFolder:WaitForChild("GachaService"))
+local RecruitmentService = require(servicesFolder:WaitForChild("RecruitmentService"))
 local ShopService = require(servicesFolder:WaitForChild("ShopService"))
 
 local WorldService = require(servicesFolder:WaitForChild("WorldService"))
@@ -70,7 +70,7 @@ local worldData = WorldService:Start({
     QuestService = QuestService,
 })
 
-PvPService:Init(remotes, worldData, ProgressionService, EconomyService)
+PvPService:Init(remotes, worldData, ProgressionService, EconomyService, PlayerDataService)
 DungeonService:Init({
     PlayerDataService = PlayerDataService,
     ProgressionService = ProgressionService,
@@ -79,7 +79,7 @@ DungeonService:Init({
     EnemyService = EnemyService,
 }, remotes, worldData)
 
-GachaService:Init(PlayerDataService, EconomyService, CharacterService, remotes)
+RecruitmentService:Init(PlayerDataService, EconomyService, CharacterService, remotes)
 ShopService:Init(PlayerDataService, EconomyService, CharacterService, remotes)
 CombatService:Init(remotes, CharacterService, PvPService)
 
@@ -112,7 +112,8 @@ remotes.GetGameState.OnServerInvoke = function(player)
         },
         Quest = QuestService:GetPublicSummary(player),
         Dungeons = DungeonService:GetCatalog(),
-        Gacha = GachaService:GetInfo(),
+        Recruitment = RecruitmentService:GetCatalog(player),
+        Inventory = data.Inventory,
         Shop = ShopService:GetShopInfo(player),
     }
 end
