@@ -657,7 +657,7 @@ local function buildInventoryPanel()
     end
 
     local itemNames = {
-        FragmentoDeVéu = "Fragmento do Véu",
+        ["FragmentoDeVéu"] = "Fragmento do Véu",
         NucleoPrismatico = "Núcleo Prismático",
         SeloAntigo = "Selo Antigo",
     }
