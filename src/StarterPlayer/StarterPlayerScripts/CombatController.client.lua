@@ -242,7 +242,9 @@ local function mapDot(name, position, color, size)
     return dot
 end
 
-mapDot("AcademyMarker", UDim2.fromScale(0.29, 0.34), Color3.fromRGB(255, 211, 140), 7)
+mapDot("AcademyMarker", UDim2.fromScale(0.276, 0.229), Color3.fromRGB(255, 211, 140), 7)
+mapDot("MarketMarker", UDim2.fromScale(0.724, 0.25), Color3.fromRGB(255, 205, 115), 7)
+mapDot("ArchiveMarker", UDim2.fromScale(0.854, 0.374), Color3.fromRGB(150, 190, 255), 7)
 mapDot("DungeonMarker", UDim2.fromScale(0.81, 0.77), Color3.fromRGB(186, 123, 255), 9)
 mapDot("ArenaMarker", UDim2.fromScale(0.19, 0.78), Color3.fromRGB(255, 110, 130), 9)
 local playerMarker = mapDot("PlayerMarker", UDim2.fromScale(0.5, 0.5), Color3.fromRGB(111, 226, 177), 10)
@@ -616,9 +618,9 @@ local function buildInventoryPanel()
     end
 
     local itemNames = {
-        FragmentoAmaldicoado = "Fragmento Amaldiçoado",
-        NucleoSombrio = "Núcleo Sombrio",
-        RelicarioAntigo = "Relicário Antigo",
+        FragmentoDeVéu = "Fragmento do Véu",
+        NucleoPrismatico = "Núcleo Prismático",
+        SeloAntigo = "Selo Antigo",
     }
 
     for _, itemId in ipairs(keys) do
@@ -638,6 +640,13 @@ local function buildShopPanel()
     end
 
     addModalLabel("LOJA ROTATIVA • O estoque muda diariamente.", PALETTE.Purple, 32)
+    if shop.RefreshAt then
+        local remaining = math.max(0, shop.RefreshAt - os.time())
+        local hours = math.floor(remaining / 3600)
+        local minutes = math.floor((remaining % 3600) / 60)
+        local seconds = remaining % 60
+        addModalLabel(("Próxima rotação em %02d:%02d:%02d"):format(hours, minutes, seconds), PALETTE.Muted, 26)
+    end
     for _, item in ipairs(shop.RotationItems or {}) do
         local status = item.Owned and " • JÁ POSSUI" or (" • ¥" .. item.Price)
         addModalButton(item.DisplayName .. " • " .. item.Rarity .. status, function()
