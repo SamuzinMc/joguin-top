@@ -20,6 +20,7 @@ end
 
 local remotes = {
     AttackRequest = getOrCreateRemote("AttackRequest", "RemoteEvent"),
+    CombatFeedback = getOrCreateRemote("CombatFeedback", "RemoteEvent"),
     AbilityRequest = getOrCreateRemote("AbilityRequest", "RemoteEvent"),
     AbilityResult = getOrCreateRemote("AbilityResult", "RemoteEvent"),
     PlayerDataUpdated = getOrCreateRemote("PlayerDataUpdated", "RemoteEvent"),
