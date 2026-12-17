@@ -98,7 +98,7 @@ function DungeonService:Init(serviceDependencies, remoteTable, worldData)
     end)
 end
 
-function DungeonService:GetCatalog()
+function DungeonService:GetCatalog(player)
     local catalog = {}
     for id, dungeon in pairs(DungeonConfig.Dungeons) do
         local difficulties = {}
@@ -119,6 +119,7 @@ function DungeonService:GetCatalog()
             Arc = dungeon.Arc,
             Description = dungeon.Description,
             RequiredLevel = dungeon.RequiredLevel,
+            Unlocked = player == nil or dependencies.QuestService:IsDungeonUnlocked(player, id),
             Difficulties = difficulties,
         })
     end
@@ -147,6 +148,16 @@ function DungeonService:Start(player, dungeonId, difficultyId, requirePortalDist
 
     if data.Level < dungeon.RequiredLevel then
         notify(player, ("Nível %d necessário para essa dungeon."):format(dungeon.RequiredLevel), "Warning")
+        return false
+    end
+
+    if data.Level < (difficulty.RequiredLevel or 1) then
+        notify(player, ("Nível %d necessário para a dificuldade %s."):format(difficulty.RequiredLevel, difficulty.DisplayName), "Warning")
+        return false
+    end
+
+    if not dependencies.QuestService:IsDungeonUnlocked(player, dungeonId) then
+        notify(player, "Conclua a missão principal anterior para liberar esta dungeon.", "Warning")
         return false
     end
 
