@@ -7,9 +7,9 @@ This project uses original characters, locations, ability names, and story arcs.
 ## Current Alpha systems
 
 - Procedurally generated 3D academy hub with dojo, market, archive, torii gate, pond, trees, lanterns, lighting, Dungeon portal, and PvP arena.
-- 19 original selectable characters including the starter, with four configured techniques each.
-- Server-authoritative basic attacks and four character-specific skill slots.
-- Procedural client-side swing animations with configurable animation asset IDs.
+- 19 original selectable characters including the starter, each with four configured techniques and one character-specific Ultimate.
+- Server-authoritative basic attacks, four character-specific techniques, and a fifth Ultimate slot with its own cooldown.
+- Procedural client-side swing and Ultimate animations with configurable animation asset IDs.
 - Training specter with health bar, respawn, XP and Yen rewards.
 - Level and experience progression.
 - Versioned player profile with Yen, owned characters, inventory, quests, fixed-price direct character recruitment, and PvP record.
@@ -65,7 +65,7 @@ Keep this terminal open. In Roblox Studio, open the Rojo plugin and connect to `
 ## Alpha controls
 
 - **F** or mouse click: basic attack.
-- **1, 2, 3, 4**: equipped character techniques.
+- **1, 2, 3, 4**: equipped character techniques; **5**: character Ultimate.
 - Mobile players receive an on-screen attack button; ability buttons are visible in the HUD.
 - Use the bottom navigation for Dungeons, Characters, Recruitment, Inventory, Shop, Quests, and PvP.
 - The purple portal opens the dungeon entry flow; the red portal is the 1v1 arena queue.
