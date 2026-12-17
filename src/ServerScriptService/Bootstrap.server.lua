@@ -138,7 +138,7 @@ remotes.GetGameState.OnServerInvoke = function(player)
             Skills = skills,
         },
         Quest = QuestService:GetPublicSummary(player),
-        Dungeons = DungeonService:GetCatalog(),
+        Dungeons = DungeonService:GetCatalog(player),
         Recruitment = RecruitmentService:GetCatalog(player),
         Inventory = data.Inventory,
         Shop = ShopService:GetShopInfo(player),
@@ -147,4 +147,4 @@ end
 
 PlayerDataService:Start()
 
-print("[EclipseRPG] Alpha server initialized: profile, progression, character roster, combat, quests, dungeons, PvP, gacha, shop and world.")
+print("[EclipseRPG] Alpha server initialized: profile, progression, original character roster, combat, campaign, dungeons, PvP, recruitment, shop and world.")
