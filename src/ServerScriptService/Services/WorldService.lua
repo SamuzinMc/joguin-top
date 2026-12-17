@@ -587,16 +587,16 @@ function WorldService:Start(services)
                 Color = Color3.fromRGB(75, 49, 100),
                 HeadColor = Color3.fromRGB(157, 105, 194),
                 Aggressive = false,
-                OnDied = function()
-                    for _, player in ipairs(Players:GetPlayers()) do
-                        local character = player.Character
-                        local root = character and character:FindFirstChild("HumanoidRootPart")
-                        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-                        if root and humanoid and humanoid.Health > 0 and (root.Position - Vector3.new(0, 4, -72)).Magnitude <= 30 then
-                            services.ProgressionService:AwardExperience(player, GameConfig.TrainingEnemy.ExperienceReward)
-                            services.EconomyService:Award(player, GameConfig.TrainingEnemy.YenReward)
-                            services.QuestService:OnEnemyDefeated(player)
-                        end
+                OnDied = function(defeatedModel)
+                    local lastDamagerUserId = defeatedModel and defeatedModel:GetAttribute("LastDamagerUserId")
+                    local lastDamager = type(lastDamagerUserId) == "number"
+                        and Players:GetPlayerByUserId(lastDamagerUserId)
+                        or nil
+
+                    if lastDamager and lastDamager.Parent == Players then
+                        services.ProgressionService:AwardExperience(lastDamager, GameConfig.TrainingEnemy.ExperienceReward)
+                        services.EconomyService:Award(lastDamager, GameConfig.TrainingEnemy.YenReward)
+                        services.QuestService:OnEnemyDefeated(lastDamager)
                     end
 
                     task.delay(GameConfig.TrainingEnemy.RespawnTime, function()
