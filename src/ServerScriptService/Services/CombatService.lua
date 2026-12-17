@@ -28,7 +28,7 @@ local function getNearestEnemy(player, maximumRange)
     local nearestHumanoid
     local nearestDistance = maximumRange
 
-    for _, model in ipairs(CollectionService:GetTagged("JujutsuEnemy")) do
+    for _, model in ipairs(CollectionService:GetTagged("EclipseEnemy")) do
         local ownerUserId = model:GetAttribute("OwnerUserId") or 0
         if ownerUserId == 0 or ownerUserId == player.UserId then
             local humanoid = model:FindFirstChildOfClass("Humanoid")
@@ -49,7 +49,7 @@ end
 
 local function createImpact(position, color, radius)
     local effect = Instance.new("Part")
-    effect.Name = "JujutsuImpactVFX"
+    effect.Name = "EclipseImpactVFX"
     effect.Shape = Enum.PartType.Ball
     effect.Size = Vector3.new(1, 1, 1)
     effect.CFrame = CFrame.new(position)
@@ -195,7 +195,7 @@ function CombatService:HandleAbility(player, slot)
         targetHumanoid:TakeDamage(skill.Damage)
         hitCount = 1
     else
-        for _, model in ipairs(CollectionService:GetTagged("JujutsuEnemy")) do
+        for _, model in ipairs(CollectionService:GetTagged("EclipseEnemy")) do
             local ownerUserId = model:GetAttribute("OwnerUserId") or 0
             local modelHumanoid = model:FindFirstChildOfClass("Humanoid")
             local modelRoot = getRoot(model)
