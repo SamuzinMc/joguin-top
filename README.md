@@ -12,8 +12,8 @@ This project uses original characters, locations, ability names, and story arcs.
 - Procedural client-side swing animations with configurable animation asset IDs.
 - Training specter with health bar, respawn, XP and Yen rewards.
 - Level and experience progression.
-- Versioned player profile with Yen, owned characters, inventory, quests, pity-free recruitment, and PvP record.
-- Three solo instanced dungeons with waves, bosses, three difficulties, reward multipliers, and material drops.
+- Versioned player profile with Yen, owned characters, inventory, quests, fixed-price direct character recruitment, and PvP record.
+- Five solo instanced dungeons with distinct generated arenas, waves, bosses, five difficulties, and guaranteed material bundles that scale with difficulty.
 - Main campaign quest chain.
 - Fixed-price character recruitment using earned Yen.
 - Daily rotating Yen shop.
@@ -62,7 +62,7 @@ If the global `rojo` command is intercepted by Aftman on Windows, run the Rokit-
 
 Keep this terminal open. In Roblox Studio, open the Rojo plugin and connect to `localhost:34872`.
 
-## Alpha 0.2 controls
+## Alpha controls
 
 - **F** or mouse click: basic attack.
 - **1, 2, 3, 4**: equipped character techniques.
@@ -112,7 +112,7 @@ From the repository root:
 ```powershell
 rojo build default.project.json --output build/EclipseRPG.rbxlx
 selene src
-stylua --check src
+stylua src
 ```
 
 A successful Rojo build and static lint do not replace live Roblox Studio testing. Use **Test → Start** with multiple clients to test PvP, remote validation, dungeon sessions, and saving.
