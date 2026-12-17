@@ -600,9 +600,9 @@ function WorldService:Start(services)
     end
 
     if services and services.EnemyService then
-        local function spawnTrainingCurse()
+        local function spawnTrainingSpecter()
             services.EnemyService:Spawn({
-                EnemyId = "TrainingCurse",
+                EnemyId = "TrainingSpecter",
                 DisplayName = "Espectro de Treinamento",
                 Health = GameConfig.TrainingEnemy.MaximumHealth,
                 Damage = 0,
@@ -624,17 +624,17 @@ function WorldService:Start(services)
 
                     task.delay(GameConfig.TrainingEnemy.RespawnTime, function()
                         if world.Folder.Parent then
-                            spawnTrainingCurse()
+                            spawnTrainingSpecter()
                         end
                     end)
                 end,
             })
         end
 
-        spawnTrainingCurse()
+        spawnTrainingSpecter()
     end
 
-    print("[JujutsuRPG] 3D hub, academy, market, dungeon gate, PvP arena and training enemy generated.")
+    print("[EclipseRPG] 3D hub, academy, market, dungeon gate, PvP arena and training enemy generated.")
     return world
 end
 
