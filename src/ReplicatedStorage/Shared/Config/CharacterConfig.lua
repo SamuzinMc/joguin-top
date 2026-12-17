@@ -13,7 +13,7 @@ CharacterConfig.Characters = {
     Starter = {
         DisplayName = "Aprendiz Jujutsu",
         Rarity = "Comum",
-        Weight = 0,
+
         Description = "Um estudante que está começando a controlar sua energia.",
         Skills = {
             { Name = "Impacto Amaldiçoado", Damage = 18, Range = 14, Radius = 0, Cooldown = 2.5, Color = Color3.fromRGB(143, 120, 190) },
@@ -25,7 +25,7 @@ CharacterConfig.Characters = {
     Yuji = {
         DisplayName = "Yuji Itadori",
         Rarity = "Raro",
-        Weight = 180,
+
         Description = "Combate físico veloz e impactos de energia amaldiçoada.",
         Skills = {
             { Name = "Punho Divergente", Damage = 26, Range = 14, Radius = 0, Cooldown = 3, Color = Color3.fromRGB(210, 85, 90) },
@@ -37,7 +37,7 @@ CharacterConfig.Characters = {
     Megumi = {
         DisplayName = "Megumi Fushiguro",
         Rarity = "Épico",
-        Weight = 105,
+
         Description = "Invocações sombrias e ataques de médio alcance.",
         Skills = {
             { Name = "Cães Divinos", Damage = 32, Range = 22, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(70, 70, 105) },
@@ -49,7 +49,7 @@ CharacterConfig.Characters = {
     Nobara = {
         DisplayName = "Nobara Kugisaki",
         Rarity = "Raro",
-        Weight = 170,
+
         Description = "Ataques precisos que alcançam alvos à distância.",
         Skills = {
             { Name = "Boneco de Palha", Damage = 28, Range = 26, Radius = 0, Cooldown = 4, Color = Color3.fromRGB(190, 120, 130) },
@@ -61,7 +61,7 @@ CharacterConfig.Characters = {
     Maki = {
         DisplayName = "Maki Zenin",
         Rarity = "Épico",
-        Weight = 100,
+
         Description = "Especialista em combate corpo a corpo.",
         Skills = {
             { Name = "Investida", Damage = 34, Range = 15, Radius = 2, Cooldown = 4, Color = Color3.fromRGB(80, 160, 115) },
@@ -73,7 +73,7 @@ CharacterConfig.Characters = {
     Inumaki = {
         DisplayName = "Toge Inumaki",
         Rarity = "Épico",
-        Weight = 95,
+
         Description = "Comandos de voz que atingem grupos de inimigos.",
         Skills = {
             { Name = "Pare", Damage = 30, Range = 22, Radius = 5, Cooldown = 5, Color = Color3.fromRGB(165, 130, 200) },
@@ -85,7 +85,7 @@ CharacterConfig.Characters = {
     Panda = {
         DisplayName = "Panda",
         Rarity = "Raro",
-        Weight = 145,
+
         Description = "Força e resistência para controlar o campo.",
         Skills = {
             { Name = "Soco Pesado", Damage = 32, Range = 13, Radius = 2, Cooldown = 4, Color = Color3.fromRGB(190, 190, 190) },
@@ -97,7 +97,7 @@ CharacterConfig.Characters = {
     Nanami = {
         DisplayName = "Kento Nanami",
         Rarity = "Lendário",
-        Weight = 55,
+
         Description = "Golpes calculados com grande precisão.",
         Skills = {
             { Name = "Proporção", Damage = 45, Range = 16, Radius = 0, Cooldown = 5, Color = Color3.fromRGB(210, 175, 100) },
@@ -109,7 +109,7 @@ CharacterConfig.Characters = {
     Todo = {
         DisplayName = "Aoi Todo",
         Rarity = "Épico",
-        Weight = 90,
+
         Description = "Movimentação imprevisível e ataques de impacto.",
         Skills = {
             { Name = "Boogie Woogie", Damage = 28, Range = 22, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(90, 140, 210) },
@@ -121,7 +121,7 @@ CharacterConfig.Characters = {
     Yuta = {
         DisplayName = "Yuta Okkotsu",
         Rarity = "Especial",
-        Weight = 24,
+
         Description = "Grande reserva de energia e técnicas versáteis.",
         Skills = {
             { Name = "Rajada de Energia", Damage = 48, Range = 25, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(160, 195, 255) },
@@ -133,7 +133,7 @@ CharacterConfig.Characters = {
     Gojo = {
         DisplayName = "Satoru Gojo",
         Rarity = "Especial",
-        Weight = 18,
+
         Description = "Controle espacial e ataques de energia concentrada.",
         Skills = {
             { Name = "Azul", Damage = 54, Range = 26, Radius = 6, Cooldown = 6, Color = Color3.fromRGB(75, 145, 255) },
@@ -145,7 +145,7 @@ CharacterConfig.Characters = {
     Sukuna = {
         DisplayName = "Ryomen Sukuna",
         Rarity = "Especial",
-        Weight = 16,
+
         Description = "Cortes de energia e uma técnica de área devastadora.",
         Skills = {
             { Name = "Desmantelar", Damage = 55, Range = 28, Radius = 2, Cooldown = 6, Color = Color3.fromRGB(200, 70, 80) },
@@ -157,7 +157,7 @@ CharacterConfig.Characters = {
     Mahito = {
         DisplayName = "Mahito",
         Rarity = "Lendário",
-        Weight = 42,
+
         Description = "Manipulação de forma e ataques de curto alcance.",
         Skills = {
             { Name = "Toque Mutável", Damage = 48, Range = 12, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(100, 160, 190) },
@@ -169,7 +169,7 @@ CharacterConfig.Characters = {
     Jogo = {
         DisplayName = "Jogo",
         Rarity = "Lendário",
-        Weight = 38,
+
         Description = "Técnicas de calor e explosões em área.",
         Skills = {
             { Name = "Brasa", Damage = 50, Range = 22, Radius = 4, Cooldown = 5, Color = Color3.fromRGB(255, 120, 50) },
@@ -181,7 +181,7 @@ CharacterConfig.Characters = {
     Choso = {
         DisplayName = "Choso",
         Rarity = "Épico",
-        Weight = 82,
+
         Description = "Ataques concentrados de médio e longo alcance.",
         Skills = {
             { Name = "Convergência", Damage = 40, Range = 25, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(175, 55, 75) },
@@ -193,7 +193,7 @@ CharacterConfig.Characters = {
     Toji = {
         DisplayName = "Toji Fushiguro",
         Rarity = "Especial",
-        Weight = 20,
+
         Description = "Velocidade, precisão e força física extraordinária.",
         Skills = {
             { Name = "Passo do Caçador", Damage = 48, Range = 18, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(120, 145, 130) },
@@ -205,7 +205,7 @@ CharacterConfig.Characters = {
     Geto = {
         DisplayName = "Suguru Geto",
         Rarity = "Lendário",
-        Weight = 40,
+
         Description = "Comanda energia e espíritos para pressionar vários alvos.",
         Skills = {
             { Name = "Espírito Guardião", Damage = 45, Range = 22, Radius = 4, Cooldown = 5, Color = Color3.fromRGB(90, 110, 150) },
@@ -217,7 +217,7 @@ CharacterConfig.Characters = {
     Hakari = {
         DisplayName = "Kinji Hakari",
         Rarity = "Especial",
-        Weight = 19,
+
         Description = "Um lutador de ritmo agressivo que cresce durante o confronto.",
         Skills = {
             { Name = "Sequência de Apostas", Damage = 52, Range = 15, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(210, 175, 100) },
@@ -229,7 +229,7 @@ CharacterConfig.Characters = {
     Yuki = {
         DisplayName = "Yuki Tsukumo",
         Rarity = "Especial",
-        Weight = 17,
+
         Description = "Combina mobilidade e golpes de grande impacto.",
         Skills = {
             { Name = "Massa Virtual", Damage = 58, Range = 16, Radius = 3, Cooldown = 6, Color = Color3.fromRGB(140, 185, 235) },
@@ -241,7 +241,7 @@ CharacterConfig.Characters = {
     Kenjaku = {
         DisplayName = "Kenjaku",
         Rarity = "Especial",
-        Weight = 15,
+
         Description = "Controla diferentes formas de energia e pressão de área.",
         Skills = {
             { Name = "Rajada Manipulada", Damage = 54, Range = 26, Radius = 4, Cooldown = 6, Color = Color3.fromRGB(115, 100, 160) },
@@ -253,7 +253,7 @@ CharacterConfig.Characters = {
     MeiMei = {
         DisplayName = "Mei Mei",
         Rarity = "Lendário",
-        Weight = 36,
+
         Description = "Ataques calculados e pressão de média distância.",
         Skills = {
             { Name = "Comando de Corvos", Damage = 44, Range = 25, Radius = 4, Cooldown = 5, Color = Color3.fromRGB(75, 80, 100) },
@@ -265,7 +265,7 @@ CharacterConfig.Characters = {
     Kamo = {
         DisplayName = "Noritoshi Kamo",
         Rarity = "Épico",
-        Weight = 70,
+
         Description = "Técnicas de sangue com foco em precisão.",
         Skills = {
             { Name = "Disparo Concentrado", Damage = 38, Range = 27, Radius = 1, Cooldown = 5, Color = Color3.fromRGB(155, 50, 75) },
@@ -277,7 +277,7 @@ CharacterConfig.Characters = {
     Miwa = {
         DisplayName = "Kasumi Miwa",
         Rarity = "Raro",
-        Weight = 135,
+
         Description = "Estilo defensivo e contra-ataques rápidos.",
         Skills = {
             { Name = "Corte Rápido", Damage = 27, Range = 13, Radius = 1, Cooldown = 4, Color = Color3.fromRGB(115, 160, 210) },
@@ -289,7 +289,7 @@ CharacterConfig.Characters = {
     Hanami = {
         DisplayName = "Hanami",
         Rarity = "Lendário",
-        Weight = 34,
+
         Description = "Energia natural, raízes e ataques de área.",
         Skills = {
             { Name = "Raízes", Damage = 44, Range = 20, Radius = 5, Cooldown = 5, Color = Color3.fromRGB(75, 145, 95) },
@@ -301,7 +301,7 @@ CharacterConfig.Characters = {
     Dagon = {
         DisplayName = "Dagon",
         Rarity = "Lendário",
-        Weight = 32,
+
         Description = "Pressão em área com energia de maré.",
         Skills = {
             { Name = "Onda Crescente", Damage = 46, Range = 23, Radius = 5, Cooldown = 6, Color = Color3.fromRGB(70, 145, 190) },
@@ -313,7 +313,7 @@ CharacterConfig.Characters = {
     Uraume = {
         DisplayName = "Uraume",
         Rarity = "Lendário",
-        Weight = 31,
+
         Description = "Controle de área e técnicas de gelo.",
         Skills = {
             { Name = "Lança de Gelo", Damage = 46, Range = 28, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(135, 215, 245) },
@@ -325,7 +325,7 @@ CharacterConfig.Characters = {
     Higuruma = {
         DisplayName = "Hiromi Higuruma",
         Rarity = "Especial",
-        Weight = 17,
+
         Description = "Técnicas de julgamento e controle do adversário.",
         Skills = {
             { Name = "Martelo", Damage = 52, Range = 16, Radius = 2, Cooldown = 6, Color = Color3.fromRGB(180, 150, 105) },
@@ -340,19 +340,8 @@ function CharacterConfig.Get(characterId)
     return CharacterConfig.Characters[characterId]
 end
 
-function CharacterConfig.GetGachaEntries()
-    local entries = {}
-    for id, character in pairs(CharacterConfig.Characters) do
-        if character.Weight and character.Weight > 0 then
-            table.insert(entries, {
-                Id = id,
-                DisplayName = character.DisplayName,
-                Rarity = character.Rarity,
-                Weight = character.Weight,
-            })
-        end
-    end
-    return entries
+function CharacterConfig.GetRoster()
+    return CharacterConfig.Characters
 end
 
 return CharacterConfig
