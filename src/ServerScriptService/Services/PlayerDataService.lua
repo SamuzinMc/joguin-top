@@ -95,6 +95,7 @@ function PlayerDataService:Publish(player)
     player:SetAttribute("Level", publicData.Level)
     player:SetAttribute("Experience", publicData.Experience)
     player:SetAttribute("Yen", publicData.Yen)
+    player:SetAttribute("EquippedCharacter", publicData.EquippedCharacter)
 
     if dataUpdatedRemote then
         dataUpdatedRemote:FireClient(player, publicData)
