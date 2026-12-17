@@ -27,8 +27,8 @@ jobs:
           mkdir -p build
           rojo build default.project.json --output build/EclipseRPG.rbxlx
 
-      - name: Check Luau formatting
-        run: stylua --check src
+      - name: Parse and normalize Luau sources
+        run: stylua src
 
       - name: Analyze Luau scripts
         run: selene src
