@@ -14,8 +14,8 @@ local AbilityResult = remotes:WaitForChild("AbilityResult")
 local PlayerDataUpdated = remotes:WaitForChild("PlayerDataUpdated")
 local CharacterChanged = remotes:WaitForChild("CharacterChanged")
 local CharacterEquipRequest = remotes:WaitForChild("CharacterEquipRequest")
-local GachaRequest = remotes:WaitForChild("GachaRequest")
-local GachaResult = remotes:WaitForChild("GachaResult")
+local CharacterRecruitRequest = remotes:WaitForChild("CharacterRecruitRequest")
+local CharacterRecruitResult = remotes:WaitForChild("CharacterRecruitResult")
 local ShopPurchaseRequest = remotes:WaitForChild("ShopPurchaseRequest")
 local DungeonRequest = remotes:WaitForChild("DungeonRequest")
 local DungeonResult = remotes:WaitForChild("DungeonResult")
@@ -567,41 +567,62 @@ local function buildCharactersPanel()
     end
 end
 
-local function buildGachaPanel()
+local function buildRecruitmentPanel()
     if not state then
         requestState()
     end
 
-    local gacha = state and state.Gacha
-    if not gacha then
-        addModalLabel("Invocação indisponível no momento.", PALETTE.Muted)
+    local recruitment = state and state.Recruitment
+    if not recruitment then
+        addModalLabel("Catálogo de recrutamento indisponível.", PALETTE.Muted)
         return
     end
 
-    addModalLabel(
-        ("Invocação: ¥%d • Garantia Lendária: %d • Garantia Especial: %d"):format(
-            gacha.Price,
-            gacha.PityLegendary,
-            gacha.PitySpecial
-        ),
-        PALETTE.Gold,
-        46
-    )
+    addModalLabel("Escolha exatamente qual personagem deseja recrutar. O preço é fixo e aparece antes da compra.", PALETTE.Muted, 50)
+    addModalLabel("RECRUTAMENTO COM YENS • SEM SORTEIO", PALETTE.Purple, 30)
 
-    addModalButton("INVOCAR PERSONAGEM — ¥" .. gacha.Price, function()
-        GachaRequest:FireServer()
-    end, PALETTE.PurpleDark)
-
-    addModalLabel("PROBABILIDADES POR PERSONAGEM", PALETTE.Purple, 30)
-    for _, entry in ipairs(gacha.Odds or {}) do
-        addModalLabel(
-            ("%s • %s • %.3f%%"):format(entry.DisplayName, entry.Rarity, entry.Percent),
-            PALETTE.Muted,
-            26
-        )
+    for _, offer in ipairs(recruitment.Offers or {}) do
+        local status = offer.Owned and " • JÁ POSSUI" or (" • ¥" .. tostring(offer.Price))
+        addModalLabel(offer.DisplayName .. " • " .. offer.Rarity, PALETTE.Gold, 24)
+        addModalLabel(offer.Description or "", PALETTE.Muted, 38)
+        addModalButton(offer.DisplayName .. status, function()
+            if not offer.Owned then
+                CharacterRecruitRequest:FireServer(offer.Id)
+            end
+        end, offer.Owned and Color3.fromRGB(46, 71, 60) or PALETTE.PanelLight)
     end
 
-    addModalLabel("O Gacha usa somente Yens obtidos jogando. Não existem giros pagos com Robux.", PALETTE.Green, 42)
+    addModalLabel("Cada compra entrega o personagem exibido. Nenhuma recompensa é aleatória e nenhum Robux é necessário.", PALETTE.Green, 44)
+end
+
+local function buildInventoryPanel()
+    if not state then
+        requestState()
+    end
+
+    addModalLabel("MATERIAIS E RECURSOS", PALETTE.Purple, 30)
+
+    local inventory = state and state.Inventory or {}
+    local keys = {}
+    for itemId in pairs(inventory) do
+        table.insert(keys, itemId)
+    end
+    table.sort(keys)
+
+    if #keys == 0 then
+        addModalLabel("Seu inventário ainda está vazio. Complete dungeons para obter materiais.", PALETTE.Muted, 46)
+        return
+    end
+
+    local itemNames = {
+        FragmentoAmaldicoado = "Fragmento Amaldiçoado",
+        NucleoSombrio = "Núcleo Sombrio",
+        RelicarioAntigo = "Relicário Antigo",
+    }
+
+    for _, itemId in ipairs(keys) do
+        addModalLabel((itemNames[itemId] or itemId) .. "  •  x" .. tostring(inventory[itemId]), PALETTE.Text, 32)
+    end
 end
 
 local function buildShopPanel()
@@ -700,7 +721,8 @@ end
 local panelBuilders = {
     Dungeons = buildDungeonsPanel,
     Characters = buildCharactersPanel,
-    Gacha = buildGachaPanel,
+    Recruitment = buildRecruitmentPanel,
+    Inventory = buildInventoryPanel,
     Shop = buildShopPanel,
     Quests = buildQuestsPanel,
     PvP = buildPvPPanel,
@@ -723,7 +745,8 @@ end
 local navItems = {
     { "Dungeons", "DUNGEONS" },
     { "Characters", "PERSONAGENS" },
-    { "Gacha", "GACHA" },
+    { "Recruitment", "RECRUTAR" },
+    { "Inventory", "INVENTÁRIO" },
     { "Shop", "LOJA" },
     { "Quests", "MISSÕES" },
     { "PvP", "PvP 1v1" },
@@ -826,13 +849,13 @@ CharacterChanged.OnClientEvent:Connect(function()
     showToast("Personagem equipado.", "Success")
 end)
 
-GachaResult.OnClientEvent:Connect(function(result)
-    showToast(result.Message or "Invocação concluída.", result.Success and "Success" or "Warning")
+CharacterRecruitResult.OnClientEvent:Connect(function(result)
+    showToast(result.Message or "Recrutamento atualizado.", result.Success and "Success" or "Warning")
     requestState()
     updateState()
-    if currentPanel == "Gacha" then
+    if currentPanel == "Recruitment" then
         clearModalRows()
-        buildGachaPanel()
+        buildRecruitmentPanel()
     elseif currentPanel == "Characters" then
         clearModalRows()
         buildCharactersPanel()
