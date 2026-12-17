@@ -85,6 +85,10 @@ function DungeonService:Init(serviceDependencies, remoteTable, worldData)
 
     if world and world.DungeonPrompt then
         world.DungeonPrompt.Triggered:Connect(function(player)
+            local root = getRoot(player)
+            if not root or (root.Position - world.DungeonPortalPosition).Magnitude > 20 then
+                return
+            end
             self:Start(player, "DetentionCenter", "Normal", false)
         end)
     end
