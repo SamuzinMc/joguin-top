@@ -275,7 +275,7 @@ local abilityBar = create("Frame", {
     BackgroundTransparency = 1,
 }, screenGui)
 
-local abilityLayout = create("UIListLayout", {
+create("UIListLayout", {
     FillDirection = Enum.FillDirection.Horizontal,
     HorizontalAlignment = Enum.HorizontalAlignment.Center,
     VerticalAlignment = Enum.VerticalAlignment.Center,
@@ -307,7 +307,7 @@ local navBar = create("ScrollingFrame", {
 addCorner(navBar, 12)
 addStroke(navBar)
 
-local navPadding = create("UIPadding", {
+create("UIPadding", {
     PaddingLeft = UDim.new(0, 7),
     PaddingRight = UDim.new(0, 7),
     PaddingTop = UDim.new(0, 6),
@@ -965,7 +965,7 @@ DuelStatus.OnClientEvent:Connect(function(result)
     end
 end)
 
-QuestUpdated.OnClientEvent:Connect(function(summary, message)
+QuestUpdated.OnClientEvent:Connect(function(_, message)
     if message then
         showToast(message, "Success")
     end
