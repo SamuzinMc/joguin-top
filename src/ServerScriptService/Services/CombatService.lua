@@ -10,10 +10,11 @@ local CharacterConfig = require(ReplicatedStorage.Shared.Config.CharacterConfig)
 local CombatService = {}
 local lastBasicAttack = {}
 local abilityCooldowns = {}
-local spiritEnergy = {} -- [player] = current energy (0..Max)
+local spiritEnergy = {}
 local lastEnergyTick = {}
 local CharacterService
 local PvPService
+local DomainService
 local remotes
 
 local function getRoot(character)
@@ -98,7 +99,6 @@ local function getNearestEnemy(player, maximumRange, preferFront)
 
 	local nearestModel
 	local nearestHumanoid
-	local nearestDistance = maximumRange
 	local bestScore = -math.huge
 
 	for _, model in ipairs(CollectionService:GetTagged("EclipseEnemy")) do
@@ -115,7 +115,6 @@ local function getNearestEnemy(player, maximumRange, preferFront)
 					end
 					if score > bestScore then
 						bestScore = score
-						nearestDistance = distance
 						nearestModel = model
 						nearestHumanoid = humanoid
 					end
@@ -211,10 +210,11 @@ local function dealDamageToTarget(player, targetModel, targetHumanoid, targetRoo
 	return true
 end
 
-function CombatService:Init(remoteTable, characterService, pvpService)
+function CombatService:Init(remoteTable, characterService, pvpService, domainService)
 	remotes = remoteTable
 	CharacterService = characterService
 	PvPService = pvpService
+	DomainService = domainService
 
 	remotes.AttackRequest.OnServerEvent:Connect(function(player)
 		self:HandleBasicAttack(player)
@@ -330,6 +330,12 @@ function CombatService:HandleAbility(player, slot)
 		Energy = getEnergySnapshot(player),
 	})
 
+	-- Domínio de Campo: Ultimate abre zona persistente
+	local domainOpened = false
+	if isUltimate and DomainService and GameConfig.Domain and GameConfig.Domain.OpenOnUltimate then
+		domainOpened = DomainService:OpenDomain(player, equippedId) == true
+	end
+
 	local hits = math.max(1, skill.Hits or 1)
 	local damagePerHit = skill.Damage / hits
 
@@ -343,7 +349,7 @@ function CombatService:HandleAbility(player, slot)
 			for _ = 1, hits do
 				targetHumanoid:TakeDamage(damagePerHit)
 			end
-			createImpact(targetRoot.Position, skill.Color, math.max(5, skill.Radius * 2))
+			createImpact(targetRoot.Position, skill.Color, math.max(5, (skill.Radius or 0) * 2))
 			applyKnockback(targetRoot, root.Position, skill.Knockback or 0)
 			applyStun(targetHumanoid, skill.Stun or 0)
 		end
@@ -353,6 +359,7 @@ function CombatService:HandleAbility(player, slot)
 			Cooldown = skill.Cooldown,
 			Energy = getEnergySnapshot(player),
 			HitCount = 1,
+			DomainOpened = domainOpened,
 		})
 		return
 	end
@@ -360,7 +367,6 @@ function CombatService:HandleAbility(player, slot)
 	local targetModel, targetHumanoid = getNearestEnemy(player, skill.Range, true)
 	local targetRoot = targetModel and getRoot(targetModel)
 	if not targetHumanoid or not targetRoot then
-		-- still consume energy + cooldown so spam is limited, but refund a portion for miss
 		gainEnergy(player, math.floor(energyCost * 0.4))
 		remotes.AbilityResult:FireClient(player, {
 			Slot = slot,
@@ -368,6 +374,7 @@ function CombatService:HandleAbility(player, slot)
 			Cooldown = skill.Cooldown,
 			Energy = getEnergySnapshot(player),
 			HitCount = 0,
+			DomainOpened = domainOpened,
 		})
 		return
 	end
@@ -405,6 +412,7 @@ function CombatService:HandleAbility(player, slot)
 		Cooldown = skill.Cooldown,
 		Energy = getEnergySnapshot(player),
 		HitCount = hitCount,
+		DomainOpened = domainOpened,
 	})
 end
 
