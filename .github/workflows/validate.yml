@@ -20,7 +20,7 @@ jobs:
           echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
 
       - name: Install pinned tools
-        run: rokit install
+        run: rokit install --no-trust-check
 
       - name: Build Rojo project
         run: |
