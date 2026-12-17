@@ -269,7 +269,7 @@ local missionProgress = makeLabel(missionPanel, "0 / 3", UDim2.new(1, -20, 0, 18
 -- Ability bar.
 local abilityBar = create("Frame", {
     Name = "AbilityBar",
-    Size = UDim2.fromOffset(500, 62),
+    Size = UDim2.fromOffset(650, 62),
     Position = UDim2.new(0.5, 0, 1, -139),
     AnchorPoint = Vector2.new(0.5, 0),
     BackgroundTransparency = 1,
@@ -283,8 +283,9 @@ create("UIListLayout", {
 }, abilityBar)
 
 local abilityButtons = {}
-for slot = 1, 4 do
-    local button = makeButton(abilityBar, slot .. ": Habilidade", UDim2.fromOffset(118, 54), function()
+for slot = 1, 5 do
+    local label = slot == 5 and "ULTIMATE" or (slot .. ": Habilidade")
+    local button = makeButton(abilityBar, label, UDim2.fromOffset(118, 54), function()
         AbilityRequest:FireServer(slot)
     end, PALETTE.Panel)
     button.TextSize = 11
@@ -490,6 +491,10 @@ local function updateCharacterHud()
         local skill = state.EquippedCharacter.Skills and state.EquippedCharacter.Skills[slot]
         abilityButtons[slot].Text = skill and (slot .. "  " .. skill.Name) or (slot .. "  Habilidade")
     end
+
+    local ultimate = state.EquippedCharacter.Ultimate
+    abilityButtons[5].Text = ultimate and ("5  " .. ultimate.Name) or "5  ULTIMATE"
+    abilityButtons[5].BackgroundColor3 = Color3.fromRGB(91, 65, 115)
 end
 
 local function updateMissionHud()
@@ -601,6 +606,13 @@ local function buildCharactersPanel()
         addModalLabel("Equipado: " .. equipped.DisplayName .. " (" .. equipped.Rarity .. ")", PALETTE.Gold, 34)
         for _, skill in ipairs(equipped.Skills or {}) do
             addModalLabel(skill.Slot .. ". " .. skill.Name .. "  •  " .. skill.Cooldown .. "s", PALETTE.Muted, 28)
+        end
+        if equipped.Ultimate then
+            addModalLabel(
+                "ULTIMATE • " .. equipped.Ultimate.Name .. "  •  " .. equipped.Ultimate.Cooldown .. "s de recarga",
+                PALETTE.Gold,
+                34
+            )
         end
     end
 
@@ -858,9 +870,10 @@ local abilityKeys = {
     Enum.KeyCode.Two,
     Enum.KeyCode.Three,
     Enum.KeyCode.Four,
+    Enum.KeyCode.Five,
 }
 
-for slot = 1, 4 do
+for slot = 1, 5 do
     ContextActionService:BindAction("EclipseAbility" .. slot, function(_, inputState)
         if inputState == Enum.UserInputState.Begin then
             AbilityRequest:FireServer(slot)
