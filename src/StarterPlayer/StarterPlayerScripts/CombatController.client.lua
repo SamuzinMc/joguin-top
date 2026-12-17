@@ -542,11 +542,23 @@ local function buildDungeonsPanel()
         )
 
         local dropLines = {}
+        local materialNames = {
+            ["FragmentoDeVéu"] = "Fragmento do Véu",
+            NucleoPrismatico = "Núcleo Prismático",
+            SeloAntigo = "Selo Antigo",
+            ReliquiaEclipse = "Relíquia do Eclipse",
+        }
         for _, drop in ipairs(dungeon.Drops or {}) do
-            table.insert(dropLines, ("%s • %d%%"):format(drop.Id, math.floor((drop.Chance or 0) * 100)))
+            local normalAmount = drop.Amounts and drop.Amounts.Normal or 0
+            table.insert(dropLines, ("%s x%d"):format(materialNames[drop.Id] or drop.Id, normalAmount))
         end
         if #dropLines > 0 then
-            addModalLabel("Drops possíveis: " .. table.concat(dropLines, "  |  "), PALETTE.Muted, 34)
+            addModalLabel(
+                "Materiais garantidos por conclusão (quantidade maior nas dificuldades altas): "
+                    .. table.concat(dropLines, "  |  "),
+                PALETTE.Muted,
+                42
+            )
         end
 
         if not dungeon.Unlocked then
