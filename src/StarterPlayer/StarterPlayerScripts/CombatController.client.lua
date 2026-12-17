@@ -103,7 +103,7 @@ local function makeButton(parent, text, size, callback, color)
 end
 
 local screenGui = create("ScreenGui", {
-    Name = "JujutsuRPG_HUD",
+    Name = "EclipseRPG_HUD",
     ResetOnSpawn = false,
     IgnoreGuiInset = false,
     DisplayOrder = 20,
@@ -140,7 +140,7 @@ local statusPanel = create("Frame", {
 addCorner(statusPanel, 14)
 addStroke(statusPanel)
 
-makeLabel(statusPanel, "JUJUTSU RPG", UDim2.new(1, -24, 0, 25), UDim2.fromOffset(12, 8), 17, PALETTE.Purple, true)
+makeLabel(statusPanel, "ECLIPSE RPG", UDim2.new(1, -24, 0, 25), UDim2.fromOffset(12, 8), 17, PALETTE.Purple, true)
 local levelLabel = makeLabel(statusPanel, "NÍVEL 1", UDim2.new(0.5, -12, 0, 22), UDim2.fromOffset(12, 36), 14, PALETTE.Text, true)
 local yenLabel = makeLabel(statusPanel, "¥ 250", UDim2.new(0.5, -12, 0, 22), UDim2.new(0.5, 0, 0, 36), 14, PALETTE.Gold, true)
 yenLabel.TextXAlignment = Enum.TextXAlignment.Right
@@ -784,14 +784,14 @@ local function onBasicAttack(_, inputState)
 end
 
 ContextActionService:BindAction(
-    "JujutsuBasicAttack",
+    "EclipseBasicAttack",
     onBasicAttack,
     true,
     Enum.KeyCode.F,
     Enum.UserInputType.MouseButton1
 )
-ContextActionService:SetTitle("JujutsuBasicAttack", "ATACAR")
-ContextActionService:SetPosition("JujutsuBasicAttack", UDim2.fromScale(0.83, 0.83))
+ContextActionService:SetTitle("EclipseBasicAttack", "ATACAR")
+ContextActionService:SetPosition("EclipseBasicAttack", UDim2.fromScale(0.83, 0.83))
 
 local abilityKeys = {
     Enum.KeyCode.One,
@@ -801,7 +801,7 @@ local abilityKeys = {
 }
 
 for slot = 1, 4 do
-    ContextActionService:BindAction("JujutsuAbility" .. slot, function(_, inputState)
+    ContextActionService:BindAction("EclipseAbility" .. slot, function(_, inputState)
         if inputState == Enum.UserInputState.Begin then
             AbilityRequest:FireServer(slot)
         end
@@ -947,4 +947,4 @@ task.spawn(function()
     end
 end)
 
-print("[JujutsuRPG] HUD, minimap, menus and combat inputs loaded.")
+print("[EclipseRPG] HUD, minimap, menus and combat inputs loaded.")
