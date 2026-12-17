@@ -288,9 +288,9 @@ local function buildMap()
 
     -- The default Baseplate template overlaps the generated map, so remove only these template parts.
     for _, child in ipairs(Workspace:GetChildren()) do
-        if child.Name == "Baseplate" and child:IsA("BasePart") then
-            child:Destroy()
-        elseif child.Name == "SpawnLocation" and child:IsA("SpawnLocation") then
+        local isTemplateBaseplate = child.Name == "Baseplate" and child:IsA("BasePart")
+        local isTemplateSpawn = child.Name == "SpawnLocation" and child:IsA("SpawnLocation")
+        if isTemplateBaseplate or isTemplateSpawn then
             child:Destroy()
         end
     end
@@ -495,7 +495,7 @@ local function buildMap()
 
     addTextSign(folder, "WelcomeBoard", Vector3.new(0, 7, 42), "ECLIPSE RPG\nDerrote maldições • Evolua • Entre nas Dungeons", 26, 9)
 
-    local dungeonModel, dungeonPrompt = makePortal(
+    local _, dungeonPrompt = makePortal(
         folder,
         "DungeonGate",
         DUNGEON_PORTAL_POSITION,
@@ -514,7 +514,7 @@ local function buildMap()
         Color3.fromRGB(218, 190, 255)
     )
 
-    local pvpModel, pvpPrompt = makePortal(
+    local _, pvpPrompt = makePortal(
         folder,
         "PvPArenaGate",
         PVP_QUEUE_POSITION,
