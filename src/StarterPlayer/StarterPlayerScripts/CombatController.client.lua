@@ -24,6 +24,7 @@ local DuelQueueRequest = remotes:WaitForChild("DuelQueueRequest")
 local DuelStatus = remotes:WaitForChild("DuelStatus")
 local QuestUpdated = remotes:WaitForChild("QuestUpdated")
 local UIMessage = remotes:WaitForChild("UIMessage")
+local OpenMenu = remotes:WaitForChild("OpenMenu")
 local GetGameState = remotes:WaitForChild("GetGameState")
 
 local PALETTE = {
@@ -711,11 +712,21 @@ local function buildQuestsPanel()
 end
 
 local function buildPvPPanel()
-    addModalLabel("Duelo 1v1 • Entre na fila pelo portal vermelho da arena. Dois jogadores são necessários.", PALETTE.Muted, 58)
+    local data = state and state.Data or {}
+    addModalLabel("Duelo 1v1 • A fila pareia dois jogadores. A arena só permite combate entre participantes da mesma partida.", PALETTE.Muted, 58)
+    addModalLabel(
+        ("Rating: %d  •  Vitórias: %d  •  Derrotas: %d"):format(
+            data.PvPRating or 1000,
+            data.PvPWins or 0,
+            data.PvPLosses or 0
+        ),
+        PALETTE.Gold,
+        34
+    )
     addModalButton(queuedForDuel and "SAIR DA FILA 1v1" or "ENTRAR NA FILA 1v1", function()
         DuelQueueRequest:FireServer()
     end, PALETTE.PurpleDark)
-    addModalLabel("Duelos são opcionais. Só é possível causar dano a outro jogador durante uma partida pareada.", PALETTE.Green, 48)
+    addModalLabel("Vitórias aumentam o rating; derrotas reduzem um pouco. Duelos são opcionais.", PALETTE.Green, 48)
 end
 
 local panelBuilders = {
@@ -741,6 +752,12 @@ local function openPanel(panelName)
         builder()
     end
 end
+
+OpenMenu.OnClientEvent:Connect(function(panelName)
+    if type(panelName) == "string" and panelBuilders[panelName] then
+        openPanel(panelName)
+    end
+end)
 
 local navItems = {
     { "Dungeons", "DUNGEONS" },
