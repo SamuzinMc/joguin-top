@@ -48,7 +48,7 @@ local function makeArena(folder, baseX, dungeonId)
         SunkenArchive = { Floor = Color3.fromRGB(47, 65, 78), Accent = Color3.fromRGB(115, 181, 218), Wall = Color3.fromRGB(29, 43, 60) },
         EclipseCitadel = { Floor = Color3.fromRGB(53, 43, 69), Accent = Color3.fromRGB(204, 94, 144), Wall = Color3.fromRGB(34, 27, 48) },
     }
-    local theme = themes[dungeonId] or themes.DetentioCenter or themes.DetetentionCenter
+    local theme = themes[dungeonId] or themes.DetentionCenter
 
     makePart(folder, "DungeonFloor", Vector3.new(112, 2, 100), CFrame.new(baseX, -1, 0), theme.Floor, Enum.Material.Basalt)
     makePart(folder, "BackWall", Vector3.new(112, 22, 3), CFrame.new(baseX, 10, -51), theme.Wall, Enum.Material.Slate)
