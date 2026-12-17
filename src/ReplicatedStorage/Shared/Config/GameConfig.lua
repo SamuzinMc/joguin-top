@@ -1,7 +1,7 @@
 local GameConfig = {}
 
 GameConfig.DataStoreName = "JujutsuRPG_PlayerData_v1"
-GameConfig.DataSchemaVersion = 1
+GameConfig.DataSchemaVersion = 2
 
 GameConfig.Economy = {
     StartingYen = 250,
@@ -16,10 +16,18 @@ GameConfig.Progression = {
 }
 
 GameConfig.Combat = {
-    BasicAttackDamage = 10,
-    BasicAttackRange = 10,
-    BasicAttackCooldown = 0.65,
+    BasicAttackDamage = 18,
+    BasicAttackRange = 12,
+    BasicAttackCooldown = 0.55,
     RequestRateLimit = 0.2,
+}
+
+GameConfig.TrainingEnemy = {
+    Name = "Maldição de Treino",
+    MaximumHealth = 100,
+    ExperienceReward = 45,
+    YenReward = 35,
+    RespawnTime = 5,
 }
 
 return GameConfig
