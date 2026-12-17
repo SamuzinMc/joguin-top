@@ -1,45 +1,28 @@
-local QuestConfig = {}
-
-QuestConfig.MainQuests = {
+local Quests = {
     {
-        Id = "FirstPurge",
-        Title = "Primeira Limpeza",
-        Description = "Derrote 3 espectros de treinamento.",
-        Type = "EnemyKills",
-        Target = 3,
-        RewardYen = 180,
-        RewardExperience = 100,
+        Id = "FirstSigns", Title = "Sinais no Perimetro", Chapter = 1,
+        Description = "Elimine a ameaca de treino e investigue a Periferia do Véu.",
+        DungeonId = "VeilOutskirts", RequiredClears = 1, RewardXP = 80, RewardYen = 75,
     },
     {
-        Id = "StationClear",
-        Title = "Ecos da Estação",
-        Description = "Conclua a dungeon Estação Esquecida.",
-        Type = "DungeonClear",
-        Target = 1,
-        DungeonId = "ForgottenStation",
-        RewardYen = 320,
-        RewardExperience = 220,
+        Id = "EchoesBelow", Title = "Ecos Sob a Cidade", Chapter = 2,
+        Description = "Conclua a Estacao dos Ecos.",
+        DungeonId = "EchoStation", RequiredClears = 1, RewardXP = 140, RewardYen = 120,
     },
     {
-        Id = "FestivalClear",
-        Title = "Festival Violeta",
-        Description = "Conclua a dungeon Festival Violeta.",
-        Type = "DungeonClear",
-        Target = 1,
-        DungeonId = "VioletFestival",
-        RewardYen = 620,
-        RewardExperience = 480,
+        Id = "ArchiveSecrets", Title = "Segredos do Arquivo", Chapter = 3,
+        Description = "Conclua o Arquivo Submerso.",
+        DungeonId = "SunkenArchive", RequiredClears = 1, RewardXP = 220, RewardYen = 180,
     },
     {
-        Id = "RiftClear",
-        Title = "Além do Véu",
-        Description = "Conclua a dungeon Fenda do Eclipse.",
-        Type = "DungeonClear",
-        Target = 1,
-        DungeonId = "EclipseRift",
-        RewardYen = 1200,
-        RewardExperience = 900,
+        Id = "LanternVeil", Title = "A Barreira das Lanternas", Chapter = 4,
+        Description = "Conclua o Distrito das Lanternas.",
+        DungeonId = "RedLanternWard", RequiredClears = 1, RewardXP = 350, RewardYen = 280,
+    },
+    {
+        Id = "EclipseEnd", Title = "O Fim do Eclipse", Chapter = 5,
+        Description = "Conclua a Cidadela do Eclipse.",
+        DungeonId = "EclipseCitadel", RequiredClears = 1, RewardXP = 600, RewardYen = 450,
     },
 }
-
-return QuestConfig
+return Quests
