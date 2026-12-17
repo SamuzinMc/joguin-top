@@ -228,6 +228,7 @@ function DungeonService:SpawnNextWave(player, session)
             Color = isBossWave and Color3.fromRGB(118, 42, 88) or Color3.fromRGB(72, 50, 95),
             HeadColor = isBossWave and Color3.fromRGB(255, 90, 125) or Color3.fromRGB(154, 102, 190),
             OnDied = function()
+                dependencies.QuestService:OnEnemyDefeated(player)
                 self:OnEnemyDefeated(player, session.Id)
             end,
         })
@@ -331,6 +332,8 @@ function DungeonService:Cleanup(player, returnToLobby)
         session.CharacterConnection:Disconnect()
         session.CharacterConnection = nil
     end
+
+    dependencies.EnemyService:RemoveDungeonSession(session.Id)
 
     if session.Folder and session.Folder.Parent then
         session.Folder:Destroy()
