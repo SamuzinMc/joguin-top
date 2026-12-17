@@ -267,12 +267,18 @@ local missionTitle = makeLabel(missionPanel, "Carregando missão...", UDim2.new(
 local missionProgress = makeLabel(missionPanel, "0 / 3", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(10, 54), 10, PALETTE.Muted, false)
 
 -- Ability bar.
-local abilityBar = create("Frame", {
+local abilityBar = create("ScrollingFrame", {
     Name = "AbilityBar",
-    Size = UDim2.fromOffset(650, 62),
+    Size = UDim2.new(1, -36, 0, 62),
     Position = UDim2.new(0.5, 0, 1, -139),
     AnchorPoint = Vector2.new(0.5, 0),
     BackgroundTransparency = 1,
+    BorderSizePixel = 0,
+    ScrollBarThickness = 2,
+    ScrollingDirection = Enum.ScrollingDirection.X,
+    CanvasSize = UDim2.fromOffset(0, 0),
+    AutomaticCanvasSize = Enum.AutomaticSize.X,
+    ClipsDescendants = true,
 }, screenGui)
 
 create("UIListLayout", {
