@@ -198,6 +198,17 @@ CharacterConfig.Characters = {
             { Name = "Coroa das Estrelas", Damage = 178, Range = 35, Radius = 15, Cooldown = 31, Color = Color3.fromRGB(190, 225, 255) },
         },
     },
+    Astra = {
+        DisplayName = "Astra, Sentinela do Alvorecer",
+        Rarity = "Especial",
+        Description = "Canaliza luz astral para marcar e atingir diversos pontos.",
+        Skills = {
+            { Name = "Raio Matinal", Damage = 54, Range = 26, Radius = 3, Cooldown = 6, Color = Color3.fromRGB(255, 220, 140) },
+            { Name = "Círculo Radiante", Damage = 68, Range = 24, Radius = 7, Cooldown = 9, Color = Color3.fromRGB(255, 230, 160) },
+            { Name = "Aurora Ascendente", Damage = 92, Range = 30, Radius = 10, Cooldown = 15, Color = Color3.fromRGB(255, 240, 185) },
+            { Name = "Alvorada Infinita", Damage = 170, Range = 34, Radius = 14, Cooldown = 30, Color = Color3.fromRGB(255, 250, 210) },
+        },
+    },
     Emi = {
         DisplayName = "Emi, Curandeira do Véu",
         Rarity = "Raro",
