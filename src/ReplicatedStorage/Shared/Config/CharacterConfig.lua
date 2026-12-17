@@ -9,329 +9,204 @@ CharacterConfig.RarityOrder = {
     "Especial",
 }
 
+-- Original roster created for Eclipse RPG. Add only characters and moves the team owns.
 CharacterConfig.Characters = {
     Starter = {
-        DisplayName = "Aprendiz Jujutsu",
+        DisplayName = "Aprendiz do Véu",
         Rarity = "Comum",
-
-        Description = "Um estudante que está começando a controlar sua energia.",
+        Description = "Um novo guardião que aprendeu a concentrar energia espiritual.",
         Skills = {
-            { Name = "Impacto Amaldiçoado", Damage = 18, Range = 14, Radius = 0, Cooldown = 2.5, Color = Color3.fromRGB(143, 120, 190) },
-            { Name = "Passo Rápido", Damage = 22, Range = 18, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(120, 170, 220) },
-            { Name = "Onda de Energia", Damage = 28, Range = 20, Radius = 5, Cooldown = 8, Color = Color3.fromRGB(170, 120, 220) },
-            { Name = "Explosão de Energia", Damage = 45, Range = 22, Radius = 8, Cooldown = 16, Color = Color3.fromRGB(220, 190, 255) },
+            { Name = "Pulso Inicial", Damage = 18, Range = 14, Radius = 0, Cooldown = 2.5, Color = Color3.fromRGB(143, 120, 190) },
+            { Name = "Passo de Bruma", Damage = 22, Range = 18, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(120, 170, 220) },
+            { Name = "Onda Etérea", Damage = 28, Range = 20, Radius = 5, Cooldown = 8, Color = Color3.fromRGB(170, 120, 220) },
+            { Name = "Ruptura do Véu", Damage = 45, Range = 22, Radius = 8, Cooldown = 16, Color = Color3.fromRGB(220, 190, 255) },
         },
     },
-    Yuji = {
-        DisplayName = "Yuji Itadori",
+    Ren = {
+        DisplayName = "Ren, Punho Ressonante",
         Rarity = "Raro",
-
-        Description = "Combate físico veloz e impactos de energia amaldiçoada.",
+        Description = "Um combatente de curta distância que amplifica o impacto de cada movimento.",
         Skills = {
-            { Name = "Punho Divergente", Damage = 26, Range = 14, Radius = 0, Cooldown = 3, Color = Color3.fromRGB(210, 85, 90) },
-            { Name = "Soco em Sequência", Damage = 34, Range = 16, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(235, 120, 100) },
-            { Name = "Black Flash", Damage = 48, Range = 17, Radius = 4, Cooldown = 9, Color = Color3.fromRGB(35, 30, 50) },
-            { Name = "Impacto Total", Damage = 82, Range = 20, Radius = 8, Cooldown = 18, Color = Color3.fromRGB(245, 95, 90) },
+            { Name = "Eco de Impacto", Damage = 26, Range = 14, Radius = 0, Cooldown = 3, Color = Color3.fromRGB(210, 85, 90) },
+            { Name = "Sequência Sísmica", Damage = 34, Range = 16, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(235, 120, 100) },
+            { Name = "Ressonância Negra", Damage = 48, Range = 17, Radius = 4, Cooldown = 9, Color = Color3.fromRGB(55, 35, 75) },
+            { Name = "Colisão de Núcleo", Damage = 82, Range = 20, Radius = 8, Cooldown = 18, Color = Color3.fromRGB(245, 95, 90) },
         },
     },
-    Megumi = {
-        DisplayName = "Megumi Fushiguro",
-        Rarity = "Épico",
-
-        Description = "Invocações sombrias e ataques de médio alcance.",
-        Skills = {
-            { Name = "Cães Divinos", Damage = 32, Range = 22, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(70, 70, 105) },
-            { Name = "Nue", Damage = 38, Range = 25, Radius = 5, Cooldown = 7, Color = Color3.fromRGB(125, 140, 200) },
-            { Name = "Sapo", Damage = 28, Range = 18, Radius = 6, Cooldown = 8, Color = Color3.fromRGB(105, 155, 120) },
-            { Name = "Jardim das Sombras", Damage = 100, Range = 25, Radius = 11, Cooldown = 22, Color = Color3.fromRGB(55, 45, 90) },
-        },
-    },
-    Nobara = {
-        DisplayName = "Nobara Kugisaki",
+    Mika = {
+        DisplayName = "Mika, Tecelã de Fios",
         Rarity = "Raro",
-
-        Description = "Ataques precisos que alcançam alvos à distância.",
+        Description = "Controla fios de energia que alcançam alvos em diferentes ângulos.",
         Skills = {
-            { Name = "Boneco de Palha", Damage = 28, Range = 26, Radius = 0, Cooldown = 4, Color = Color3.fromRGB(190, 120, 130) },
-            { Name = "Ressonância", Damage = 36, Range = 28, Radius = 4, Cooldown = 7, Color = Color3.fromRGB(220, 145, 155) },
-            { Name = "Grampo", Damage = 44, Range = 24, Radius = 6, Cooldown = 9, Color = Color3.fromRGB(200, 100, 110) },
-            { Name = "Ressonância Máxima", Damage = 88, Range = 30, Radius = 10, Cooldown = 20, Color = Color3.fromRGB(245, 170, 175) },
+            { Name = "Fio Condutor", Damage = 28, Range = 26, Radius = 0, Cooldown = 4, Color = Color3.fromRGB(190, 120, 190) },
+            { Name = "Laço Prismático", Damage = 36, Range = 28, Radius = 4, Cooldown = 7, Color = Color3.fromRGB(220, 145, 195) },
+            { Name = "Trama Cortante", Damage = 44, Range = 24, Radius = 6, Cooldown = 9, Color = Color3.fromRGB(200, 100, 175) },
+            { Name = "Teia de Mil Ecos", Damage = 88, Range = 30, Radius = 10, Cooldown = 20, Color = Color3.fromRGB(245, 170, 220) },
         },
     },
-    Maki = {
-        DisplayName = "Maki Zenin",
-        Rarity = "Épico",
-
-        Description = "Especialista em combate corpo a corpo.",
-        Skills = {
-            { Name = "Investida", Damage = 34, Range = 15, Radius = 2, Cooldown = 4, Color = Color3.fromRGB(80, 160, 115) },
-            { Name = "Combo Marcial", Damage = 42, Range = 14, Radius = 3, Cooldown = 6, Color = Color3.fromRGB(110, 185, 135) },
-            { Name = "Quebra-Guarda", Damage = 54, Range = 13, Radius = 3, Cooldown = 9, Color = Color3.fromRGB(155, 210, 160) },
-            { Name = "Ataque Implacável", Damage = 92, Range = 16, Radius = 6, Cooldown = 19, Color = Color3.fromRGB(185, 230, 180) },
-        },
-    },
-    Inumaki = {
-        DisplayName = "Toge Inumaki",
-        Rarity = "Épico",
-
-        Description = "Comandos de voz que atingem grupos de inimigos.",
-        Skills = {
-            { Name = "Pare", Damage = 30, Range = 22, Radius = 5, Cooldown = 5, Color = Color3.fromRGB(165, 130, 200) },
-            { Name = "Recuar", Damage = 38, Range = 23, Radius = 6, Cooldown = 7, Color = Color3.fromRGB(145, 120, 220) },
-            { Name = "Explosão Vocal", Damage = 50, Range = 25, Radius = 7, Cooldown = 10, Color = Color3.fromRGB(185, 150, 235) },
-            { Name = "Comando Máximo", Damage = 96, Range = 28, Radius = 12, Cooldown = 22, Color = Color3.fromRGB(215, 180, 255) },
-        },
-    },
-    Panda = {
-        DisplayName = "Panda",
+    Nami = {
+        DisplayName = "Nami, Condutora das Marés",
         Rarity = "Raro",
-
-        Description = "Força e resistência para controlar o campo.",
+        Description = "Usa correntes de água espiritual para controlar o espaço.",
         Skills = {
-            { Name = "Soco Pesado", Damage = 32, Range = 13, Radius = 2, Cooldown = 4, Color = Color3.fromRGB(190, 190, 190) },
-            { Name = "Investida Panda", Damage = 40, Range = 16, Radius = 4, Cooldown = 7, Color = Color3.fromRGB(155, 155, 175) },
-            { Name = "Impacto no Solo", Damage = 48, Range = 13, Radius = 7, Cooldown = 10, Color = Color3.fromRGB(210, 210, 220) },
-            { Name = "Modo Núcleo", Damage = 90, Range = 16, Radius = 10, Cooldown = 21, Color = Color3.fromRGB(235, 235, 245) },
+            { Name = "Jato Lunar", Damage = 30, Range = 22, Radius = 5, Cooldown = 5, Color = Color3.fromRGB(90, 155, 220) },
+            { Name = "Correnteza", Damage = 38, Range = 23, Radius = 6, Cooldown = 7, Color = Color3.fromRGB(110, 175, 230) },
+            { Name = "Espiral Azul", Damage = 50, Range = 25, Radius = 7, Cooldown = 10, Color = Color3.fromRGB(130, 195, 245) },
+            { Name = "Maré Ascendente", Damage = 96, Range = 28, Radius = 12, Cooldown = 22, Color = Color3.fromRGB(160, 220, 255) },
         },
     },
-    Nanami = {
-        DisplayName = "Kento Nanami",
-        Rarity = "Lendário",
-
-        Description = "Golpes calculados com grande precisão.",
-        Skills = {
-            { Name = "Proporção", Damage = 45, Range = 16, Radius = 0, Cooldown = 5, Color = Color3.fromRGB(210, 175, 100) },
-            { Name = "Ponto Crítico", Damage = 58, Range = 17, Radius = 2, Cooldown = 8, Color = Color3.fromRGB(230, 195, 120) },
-            { Name = "Hora Extra", Damage = 68, Range = 18, Radius = 4, Cooldown = 12, Color = Color3.fromRGB(245, 210, 145) },
-            { Name = "Colapso", Damage = 115, Range = 20, Radius = 9, Cooldown = 24, Color = Color3.fromRGB(255, 225, 160) },
-        },
-    },
-    Todo = {
-        DisplayName = "Aoi Todo",
+    Kairo = {
+        DisplayName = "Kairo, Pastor das Sombras",
         Rarity = "Épico",
-
-        Description = "Movimentação imprevisível e ataques de impacto.",
+        Description = "Invoca formas sombrias que cercam e pressionam os inimigos.",
         Skills = {
-            { Name = "Boogie Woogie", Damage = 28, Range = 22, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(90, 140, 210) },
-            { Name = "Soco Brutal", Damage = 46, Range = 14, Radius = 3, Cooldown = 7, Color = Color3.fromRGB(115, 160, 225) },
-            { Name = "Sequência de Palmas", Damage = 54, Range = 20, Radius = 6, Cooldown = 10, Color = Color3.fromRGB(145, 185, 240) },
-            { Name = "Combo Impossível", Damage = 98, Range = 22, Radius = 9, Cooldown = 22, Color = Color3.fromRGB(180, 210, 255) },
+            { Name = "Lobo de Sombra", Damage = 32, Range = 22, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(70, 70, 105) },
+            { Name = "Corvo Espectral", Damage = 38, Range = 25, Radius = 5, Cooldown = 7, Color = Color3.fromRGB(125, 140, 200) },
+            { Name = "Manto Sombrio", Damage = 44, Range = 18, Radius = 6, Cooldown = 8, Color = Color3.fromRGB(90, 80, 135) },
+            { Name = "Círculo do Eclipse", Damage = 100, Range = 25, Radius = 11, Cooldown = 22, Color = Color3.fromRGB(55, 45, 90) },
         },
     },
-    Yuta = {
-        DisplayName = "Yuta Okkotsu",
-        Rarity = "Especial",
-
-        Description = "Grande reserva de energia e técnicas versáteis.",
-        Skills = {
-            { Name = "Rajada de Energia", Damage = 48, Range = 25, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(160, 195, 255) },
-            { Name = "Manifestação", Damage = 58, Range = 22, Radius = 6, Cooldown = 8, Color = Color3.fromRGB(180, 205, 255) },
-            { Name = "Cópia", Damage = 72, Range = 24, Radius = 5, Cooldown = 12, Color = Color3.fromRGB(205, 220, 255) },
-            { Name = "Vínculo Completo", Damage = 145, Range = 28, Radius = 12, Cooldown = 26, Color = Color3.fromRGB(225, 235, 255) },
-        },
-    },
-    Gojo = {
-        DisplayName = "Satoru Gojo",
-        Rarity = "Especial",
-
-        Description = "Controle espacial e ataques de energia concentrada.",
-        Skills = {
-            { Name = "Azul", Damage = 54, Range = 26, Radius = 6, Cooldown = 6, Color = Color3.fromRGB(75, 145, 255) },
-            { Name = "Vermelho", Damage = 68, Range = 27, Radius = 7, Cooldown = 9, Color = Color3.fromRGB(255, 90, 100) },
-            { Name = "Infinito", Damage = 42, Range = 12, Radius = 8, Cooldown = 12, Color = Color3.fromRGB(130, 190, 255) },
-            { Name = "Roxo", Damage = 165, Range = 34, Radius = 13, Cooldown = 30, Color = Color3.fromRGB(175, 115, 255) },
-        },
-    },
-    Sukuna = {
-        DisplayName = "Ryomen Sukuna",
-        Rarity = "Especial",
-
-        Description = "Cortes de energia e uma técnica de área devastadora.",
-        Skills = {
-            { Name = "Desmantelar", Damage = 55, Range = 28, Radius = 2, Cooldown = 6, Color = Color3.fromRGB(200, 70, 80) },
-            { Name = "Cleave", Damage = 72, Range = 17, Radius = 4, Cooldown = 9, Color = Color3.fromRGB(220, 85, 95) },
-            { Name = "Chama", Damage = 86, Range = 30, Radius = 8, Cooldown = 14, Color = Color3.fromRGB(255, 135, 65) },
-            { Name = "Santuário Malevolente", Damage = 180, Range = 32, Radius = 15, Cooldown = 32, Color = Color3.fromRGB(180, 40, 65) },
-        },
-    },
-    Mahito = {
-        DisplayName = "Mahito",
-        Rarity = "Lendário",
-
-        Description = "Manipulação de forma e ataques de curto alcance.",
-        Skills = {
-            { Name = "Toque Mutável", Damage = 48, Range = 12, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(100, 160, 190) },
-            { Name = "Distorção", Damage = 56, Range = 18, Radius = 5, Cooldown = 8, Color = Color3.fromRGB(120, 185, 210) },
-            { Name = "Forma Evoluída", Damage = 78, Range = 16, Radius = 7, Cooldown = 13, Color = Color3.fromRGB(145, 210, 225) },
-            { Name = "Autoperfeição", Damage = 138, Range = 22, Radius = 12, Cooldown = 28, Color = Color3.fromRGB(175, 230, 245) },
-        },
-    },
-    Jogo = {
-        DisplayName = "Jogo",
-        Rarity = "Lendário",
-
-        Description = "Técnicas de calor e explosões em área.",
-        Skills = {
-            { Name = "Brasa", Damage = 50, Range = 22, Radius = 4, Cooldown = 5, Color = Color3.fromRGB(255, 120, 50) },
-            { Name = "Erupção", Damage = 65, Range = 24, Radius = 7, Cooldown = 8, Color = Color3.fromRGB(255, 95, 35) },
-            { Name = "Meteoro", Damage = 90, Range = 28, Radius = 9, Cooldown = 14, Color = Color3.fromRGB(255, 155, 55) },
-            { Name = "Caixão da Montanha de Ferro", Damage = 150, Range = 30, Radius = 14, Cooldown = 30, Color = Color3.fromRGB(255, 175, 75) },
-        },
-    },
-    Choso = {
-        DisplayName = "Choso",
+    Sora = {
+        DisplayName = "Sora, Dançarina do Vendaval",
         Rarity = "Épico",
-
-        Description = "Ataques concentrados de médio e longo alcance.",
+        Description = "Movimenta correntes de ar para atingir vários alvos.",
         Skills = {
-            { Name = "Convergência", Damage = 40, Range = 25, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(175, 55, 75) },
-            { Name = "Perfuração", Damage = 52, Range = 30, Radius = 2, Cooldown = 8, Color = Color3.fromRGB(205, 65, 85) },
-            { Name = "Supernova", Damage = 65, Range = 23, Radius = 8, Cooldown = 12, Color = Color3.fromRGB(225, 80, 105) },
-            { Name = "Sangue Explosivo", Damage = 110, Range = 30, Radius = 12, Cooldown = 24, Color = Color3.fromRGB(245, 100, 120) },
+            { Name = "Lâmina de Vento", Damage = 35, Range = 24, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(125, 190, 215) },
+            { Name = "Salto de Corrente", Damage = 44, Range = 20, Radius = 4, Cooldown = 7, Color = Color3.fromRGB(145, 210, 230) },
+            { Name = "Turbilhão", Damage = 56, Range = 25, Radius = 8, Cooldown = 11, Color = Color3.fromRGB(165, 220, 240) },
+            { Name = "Ciclone Celeste", Damage = 104, Range = 30, Radius = 12, Cooldown = 23, Color = Color3.fromRGB(190, 235, 250) },
         },
     },
-    Toji = {
-        DisplayName = "Toji Fushiguro",
-        Rarity = "Especial",
-
-        Description = "Velocidade, precisão e força física extraordinária.",
-        Skills = {
-            { Name = "Passo do Caçador", Damage = 48, Range = 18, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(120, 145, 130) },
-            { Name = "Combo Relâmpago", Damage = 62, Range = 16, Radius = 4, Cooldown = 8, Color = Color3.fromRGB(145, 170, 150) },
-            { Name = "Impacto Pesado", Damage = 80, Range = 18, Radius = 5, Cooldown = 12, Color = Color3.fromRGB(170, 195, 175) },
-            { Name = "Caçador Implacável", Damage = 155, Range = 20, Radius = 10, Cooldown = 28, Color = Color3.fromRGB(195, 220, 200) },
-        },
-    },
-    Geto = {
-        DisplayName = "Suguru Geto",
-        Rarity = "Lendário",
-
-        Description = "Comanda energia e espíritos para pressionar vários alvos.",
-        Skills = {
-            { Name = "Espírito Guardião", Damage = 45, Range = 22, Radius = 4, Cooldown = 5, Color = Color3.fromRGB(90, 110, 150) },
-            { Name = "Rajada de Espíritos", Damage = 58, Range = 25, Radius = 6, Cooldown = 8, Color = Color3.fromRGB(110, 130, 175) },
-            { Name = "Onda Amaldiçoada", Damage = 75, Range = 28, Radius = 8, Cooldown = 13, Color = Color3.fromRGB(135, 155, 200) },
-            { Name = "Uzumaki", Damage = 140, Range = 32, Radius = 12, Cooldown = 28, Color = Color3.fromRGB(165, 185, 225) },
-        },
-    },
-    Hakari = {
-        DisplayName = "Kinji Hakari",
-        Rarity = "Especial",
-
-        Description = "Um lutador de ritmo agressivo que cresce durante o confronto.",
-        Skills = {
-            { Name = "Sequência de Apostas", Damage = 52, Range = 15, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(210, 175, 100) },
-            { Name = "Impacto de Sorte", Damage = 66, Range = 18, Radius = 4, Cooldown = 8, Color = Color3.fromRGB(230, 195, 120) },
-            { Name = "Pressão Contínua", Damage = 80, Range = 16, Radius = 5, Cooldown = 13, Color = Color3.fromRGB(245, 210, 145) },
-            { Name = "Jackpot", Damage = 150, Range = 20, Radius = 12, Cooldown = 29, Color = Color3.fromRGB(255, 220, 150) },
-        },
-    },
-    Yuki = {
-        DisplayName = "Yuki Tsukumo",
-        Rarity = "Especial",
-
-        Description = "Combina mobilidade e golpes de grande impacto.",
-        Skills = {
-            { Name = "Massa Virtual", Damage = 58, Range = 16, Radius = 3, Cooldown = 6, Color = Color3.fromRGB(140, 185, 235) },
-            { Name = "Investida Estelar", Damage = 72, Range = 20, Radius = 5, Cooldown = 9, Color = Color3.fromRGB(160, 200, 245) },
-            { Name = "Impacto Gravitacional", Damage = 94, Range = 18, Radius = 8, Cooldown = 14, Color = Color3.fromRGB(185, 220, 255) },
-            { Name = "Colisão Cósmica", Damage = 170, Range = 24, Radius = 14, Cooldown = 30, Color = Color3.fromRGB(210, 235, 255) },
-        },
-    },
-    Kenjaku = {
-        DisplayName = "Kenjaku",
-        Rarity = "Especial",
-
-        Description = "Controla diferentes formas de energia e pressão de área.",
-        Skills = {
-            { Name = "Rajada Manipulada", Damage = 54, Range = 26, Radius = 4, Cooldown = 6, Color = Color3.fromRGB(115, 100, 160) },
-            { Name = "Barreira Amaldiçoada", Damage = 62, Range = 20, Radius = 7, Cooldown = 10, Color = Color3.fromRGB(135, 120, 185) },
-            { Name = "Espírito Invocado", Damage = 88, Range = 25, Radius = 8, Cooldown = 14, Color = Color3.fromRGB(155, 140, 205) },
-            { Name = "Comando Supremo", Damage = 165, Range = 30, Radius = 14, Cooldown = 30, Color = Color3.fromRGB(185, 170, 230) },
-        },
-    },
-    MeiMei = {
-        DisplayName = "Mei Mei",
-        Rarity = "Lendário",
-
-        Description = "Ataques calculados e pressão de média distância.",
-        Skills = {
-            { Name = "Comando de Corvos", Damage = 44, Range = 25, Radius = 4, Cooldown = 5, Color = Color3.fromRGB(75, 80, 100) },
-            { Name = "Investida Precisa", Damage = 55, Range = 18, Radius = 2, Cooldown = 8, Color = Color3.fromRGB(100, 105, 130) },
-            { Name = "Enxame", Damage = 68, Range = 28, Radius = 8, Cooldown = 12, Color = Color3.fromRGB(125, 130, 155) },
-            { Name = "Ataque do Corvo", Damage = 125, Range = 32, Radius = 12, Cooldown = 25, Color = Color3.fromRGB(155, 160, 185) },
-        },
-    },
-    Kamo = {
-        DisplayName = "Noritoshi Kamo",
+    Daichi = {
+        DisplayName = "Daichi, Guardião de Pedra",
         Rarity = "Épico",
-
-        Description = "Técnicas de sangue com foco em precisão.",
+        Description = "Cria impactos de energia mineral e protege o próprio espaço.",
         Skills = {
-            { Name = "Disparo Concentrado", Damage = 38, Range = 27, Radius = 1, Cooldown = 5, Color = Color3.fromRGB(155, 50, 75) },
-            { Name = "Trajetória Carmesim", Damage = 48, Range = 29, Radius = 2, Cooldown = 7, Color = Color3.fromRGB(185, 60, 85) },
-            { Name = "Rajada Rubra", Damage = 60, Range = 25, Radius = 6, Cooldown = 10, Color = Color3.fromRGB(210, 75, 100) },
-            { Name = "Chuva Carmesim", Damage = 112, Range = 30, Radius = 10, Cooldown = 23, Color = Color3.fromRGB(235, 100, 125) },
+            { Name = "Punho de Granito", Damage = 34, Range = 15, Radius = 2, Cooldown = 4, Color = Color3.fromRGB(120, 130, 145) },
+            { Name = "Muralha Ascendente", Damage = 42, Range = 18, Radius = 4, Cooldown = 7, Color = Color3.fromRGB(145, 150, 165) },
+            { Name = "Abalo de Rocha", Damage = 54, Range = 18, Radius = 7, Cooldown = 10, Color = Color3.fromRGB(165, 165, 180) },
+            { Name = "Colosso Mineral", Damage = 102, Range = 22, Radius = 10, Cooldown = 22, Color = Color3.fromRGB(190, 190, 205) },
         },
     },
-    Miwa = {
-        DisplayName = "Kasumi Miwa",
+    Akari = {
+        DisplayName = "Akari, Chama da Aurora",
+        Rarity = "Épico",
+        Description = "Concentra energia térmica em ataques explosivos.",
+        Skills = {
+            { Name = "Faísca Dourada", Damage = 36, Range = 22, Radius = 4, Cooldown = 5, Color = Color3.fromRGB(255, 145, 65) },
+            { Name = "Arco Flamejante", Damage = 48, Range = 24, Radius = 7, Cooldown = 8, Color = Color3.fromRGB(255, 115, 45) },
+            { Name = "Chuva de Brasas", Damage = 62, Range = 27, Radius = 9, Cooldown = 12, Color = Color3.fromRGB(255, 165, 75) },
+            { Name = "Sol Interior", Damage = 112, Range = 30, Radius = 13, Cooldown = 24, Color = Color3.fromRGB(255, 195, 95) },
+        },
+    },
+    Toma = {
+        DisplayName = "Toma, Arquiteto de Barreiras",
+        Rarity = "Épico",
+        Description = "Constrói campos de energia e ondas de repulsão.",
+        Skills = {
+            { Name = "Parede de Luz", Damage = 34, Range = 20, Radius = 4, Cooldown = 5, Color = Color3.fromRGB(120, 155, 220) },
+            { Name = "Prisma Defletor", Damage = 42, Range = 22, Radius = 6, Cooldown = 8, Color = Color3.fromRGB(145, 175, 235) },
+            { Name = "Cúpula Reativa", Damage = 58, Range = 24, Radius = 8, Cooldown = 12, Color = Color3.fromRGB(165, 195, 245) },
+            { Name = "Labirinto Prismático", Damage = 108, Range = 28, Radius = 12, Cooldown = 24, Color = Color3.fromRGB(195, 220, 255) },
+        },
+    },
+    Yori = {
+        DisplayName = "Yori, Guardião dos Ecos",
+        Rarity = "Épico",
+        Description = "Canaliza vibrações para afastar e interromper inimigos.",
+        Skills = {
+            { Name = "Nota Grave", Damage = 30, Range = 22, Radius = 5, Cooldown = 5, Color = Color3.fromRGB(145, 120, 200) },
+            { Name = "Pulso Harmônico", Damage = 38, Range = 23, Radius = 6, Cooldown = 7, Color = Color3.fromRGB(165, 140, 220) },
+            { Name = "Onda de Frequência", Damage = 52, Range = 25, Radius = 7, Cooldown = 10, Color = Color3.fromRGB(185, 160, 235) },
+            { Name = "Sinfonia do Vazio", Damage = 96, Range = 28, Radius = 12, Cooldown = 22, Color = Color3.fromRGB(210, 190, 255) },
+        },
+    },
+    Rei = {
+        DisplayName = "Rei, Monge do Inverno",
+        Rarity = "Lendário",
+        Description = "Controla a temperatura e restringe grandes áreas.",
+        Skills = {
+            { Name = "Agulha de Geada", Damage = 46, Range = 28, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(135, 215, 245) },
+            { Name = "Nevasca Prateada", Damage = 58, Range = 24, Radius = 7, Cooldown = 9, Color = Color3.fromRGB(160, 225, 250) },
+            { Name = "Prisão de Cristal", Damage = 74, Range = 22, Radius = 8, Cooldown = 13, Color = Color3.fromRGB(185, 235, 255) },
+            { Name = "Trono Glacial", Damage = 136, Range = 30, Radius = 13, Cooldown = 27, Color = Color3.fromRGB(210, 245, 255) },
+        },
+    },
+    Hana = {
+        DisplayName = "Hana, Oráculo das Raízes",
+        Rarity = "Lendário",
+        Description = "Faz brotar estruturas de energia que cercam o campo.",
+        Skills = {
+            { Name = "Raízes Errantes", Damage = 44, Range = 20, Radius = 5, Cooldown = 5, Color = Color3.fromRGB(75, 145, 95) },
+            { Name = "Broto Luminar", Damage = 56, Range = 23, Radius = 6, Cooldown = 8, Color = Color3.fromRGB(95, 165, 110) },
+            { Name = "Onda de Seiva", Damage = 72, Range = 25, Radius = 9, Cooldown = 13, Color = Color3.fromRGB(115, 185, 130) },
+            { Name = "Santuário Verdejante", Damage = 132, Range = 29, Radius = 13, Cooldown = 27, Color = Color3.fromRGB(145, 210, 155) },
+        },
+    },
+    Kuro = {
+        DisplayName = "Kuro, Astrônomo do Breu",
+        Rarity = "Lendário",
+        Description = "Desenha constelações sombrias para atacar vários alvos.",
+        Skills = {
+            { Name = "Estrela Obscura", Damage = 48, Range = 24, Radius = 4, Cooldown = 5, Color = Color3.fromRGB(75, 65, 125) },
+            { Name = "Órbita Sombria", Damage = 60, Range = 22, Radius = 7, Cooldown = 9, Color = Color3.fromRGB(95, 85, 155) },
+            { Name = "Chuva de Fragmentos", Damage = 78, Range = 27, Radius = 9, Cooldown = 14, Color = Color3.fromRGB(115, 105, 185) },
+            { Name = "Noite Sem Estrelas", Damage = 142, Range = 31, Radius = 14, Cooldown = 28, Color = Color3.fromRGB(145, 130, 220) },
+        },
+    },
+    Sena = {
+        DisplayName = "Sena, Cartógrafa Gravitacional",
+        Rarity = "Lendário",
+        Description = "Manipula a atração de objetos e concentra impactos.",
+        Skills = {
+            { Name = "Ponto de Massa", Damage = 48, Range = 18, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(170, 145, 220) },
+            { Name = "Órbita Invertida", Damage = 60, Range = 22, Radius = 5, Cooldown = 8, Color = Color3.fromRGB(185, 160, 235) },
+            { Name = "Campo de Pressão", Damage = 80, Range = 23, Radius = 8, Cooldown = 13, Color = Color3.fromRGB(200, 180, 245) },
+            { Name = "Colapso Celeste", Damage = 150, Range = 28, Radius = 13, Cooldown = 28, Color = Color3.fromRGB(220, 205, 255) },
+        },
+    },
+    Ryo = {
+        DisplayName = "Ryo, Muralha do Trovão",
+        Rarity = "Lendário",
+        Description = "Converte energia em descargas de grande alcance.",
+        Skills = {
+            { Name = "Centelha", Damage = 50, Range = 25, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(225, 210, 95) },
+            { Name = "Arco Elétrico", Damage = 62, Range = 27, Radius = 5, Cooldown = 8, Color = Color3.fromRGB(240, 220, 110) },
+            { Name = "Tempestade Curta", Damage = 84, Range = 26, Radius = 9, Cooldown = 13, Color = Color3.fromRGB(255, 235, 130) },
+            { Name = "Coração da Tempestade", Damage = 148, Range = 32, Radius = 13, Cooldown = 27, Color = Color3.fromRGB(255, 245, 165) },
+        },
+    },
+    Vesper = {
+        DisplayName = "Vesper, Arauto do Eclipse",
+        Rarity = "Especial",
+        Description = "Combina luz e vazio em técnicas de enorme alcance.",
+        Skills = {
+            { Name = "Lança Crepuscular", Damage = 54, Range = 26, Radius = 6, Cooldown = 6, Color = Color3.fromRGB(105, 125, 220) },
+            { Name = "Contraluz", Damage = 68, Range = 27, Radius = 7, Cooldown = 9, Color = Color3.fromRGB(160, 100, 220) },
+            { Name = "Horizonte Partido", Damage = 92, Range = 28, Radius = 9, Cooldown = 14, Color = Color3.fromRGB(185, 125, 245) },
+            { Name = "Eclipse Absoluto", Damage = 172, Range = 34, Radius = 14, Cooldown = 30, Color = Color3.fromRGB(215, 175, 255) },
+        },
+    },
+    Orion = {
+        DisplayName = "Orion, Vigia das Constelações",
+        Rarity = "Especial",
+        Description = "Marca pontos no espaço e os conecta em ataques concentrados.",
+        Skills = {
+            { Name = "Marca Astral", Damage = 55, Range = 26, Radius = 3, Cooldown = 6, Color = Color3.fromRGB(100, 160, 230) },
+            { Name = "Linha de Órion", Damage = 70, Range = 29, Radius = 5, Cooldown = 9, Color = Color3.fromRGB(125, 180, 245) },
+            { Name = "Chuva Celeste", Damage = 95, Range = 30, Radius = 10, Cooldown = 15, Color = Color3.fromRGB(155, 200, 255) },
+            { Name = "Coroa das Estrelas", Damage = 178, Range = 35, Radius = 15, Cooldown = 31, Color = Color3.fromRGB(190, 225, 255) },
+        },
+    },
+    Emi = {
+        DisplayName = "Emi, Curandeira do Véu",
         Rarity = "Raro",
-
-        Description = "Estilo defensivo e contra-ataques rápidos.",
+        Description = "Especialista em suporte e pulsos de proteção.",
         Skills = {
-            { Name = "Corte Rápido", Damage = 27, Range = 13, Radius = 1, Cooldown = 4, Color = Color3.fromRGB(115, 160, 210) },
-            { Name = "Postura Simples", Damage = 33, Range = 12, Radius = 3, Cooldown = 7, Color = Color3.fromRGB(135, 180, 225) },
-            { Name = "Contra-ataque", Damage = 42, Range = 14, Radius = 3, Cooldown = 9, Color = Color3.fromRGB(155, 195, 235) },
-            { Name = "Corte de Alta Velocidade", Damage = 78, Range = 17, Radius = 7, Cooldown = 19, Color = Color3.fromRGB(180, 215, 250) },
-        },
-    },
-    Hanami = {
-        DisplayName = "Hanami",
-        Rarity = "Lendário",
-
-        Description = "Energia natural, raízes e ataques de área.",
-        Skills = {
-            { Name = "Raízes", Damage = 44, Range = 20, Radius = 5, Cooldown = 5, Color = Color3.fromRGB(75, 145, 95) },
-            { Name = "Broto Amaldiçoado", Damage = 56, Range = 23, Radius = 6, Cooldown = 8, Color = Color3.fromRGB(95, 165, 110) },
-            { Name = "Onda da Floresta", Damage = 72, Range = 25, Radius = 9, Cooldown = 13, Color = Color3.fromRGB(115, 185, 130) },
-            { Name = "Jardim Devastador", Damage = 132, Range = 29, Radius = 13, Cooldown = 27, Color = Color3.fromRGB(145, 210, 155) },
-        },
-    },
-    Dagon = {
-        DisplayName = "Dagon",
-        Rarity = "Lendário",
-
-        Description = "Pressão em área com energia de maré.",
-        Skills = {
-            { Name = "Onda Crescente", Damage = 46, Range = 23, Radius = 5, Cooldown = 6, Color = Color3.fromRGB(70, 145, 190) },
-            { Name = "Redemoinho", Damage = 58, Range = 22, Radius = 7, Cooldown = 9, Color = Color3.fromRGB(90, 165, 210) },
-            { Name = "Maré Profunda", Damage = 78, Range = 26, Radius = 9, Cooldown = 14, Color = Color3.fromRGB(110, 185, 230) },
-            { Name = "Domínio Oceânico", Damage = 140, Range = 30, Radius = 14, Cooldown = 28, Color = Color3.fromRGB(135, 205, 245) },
-        },
-    },
-    Uraume = {
-        DisplayName = "Uraume",
-        Rarity = "Lendário",
-
-        Description = "Controle de área e técnicas de gelo.",
-        Skills = {
-            { Name = "Lança de Gelo", Damage = 46, Range = 28, Radius = 2, Cooldown = 5, Color = Color3.fromRGB(135, 215, 245) },
-            { Name = "Nevasca", Damage = 58, Range = 24, Radius = 7, Cooldown = 9, Color = Color3.fromRGB(160, 225, 250) },
-            { Name = "Prisão Congelante", Damage = 74, Range = 22, Radius = 8, Cooldown = 13, Color = Color3.fromRGB(185, 235, 255) },
-            { Name = "Campo Glacial", Damage = 136, Range = 30, Radius = 13, Cooldown = 27, Color = Color3.fromRGB(210, 245, 255) },
-        },
-    },
-    Higuruma = {
-        DisplayName = "Hiromi Higuruma",
-        Rarity = "Especial",
-
-        Description = "Técnicas de julgamento e controle do adversário.",
-        Skills = {
-            { Name = "Martelo", Damage = 52, Range = 16, Radius = 2, Cooldown = 6, Color = Color3.fromRGB(180, 150, 105) },
-            { Name = "Sentença", Damage = 64, Range = 20, Radius = 4, Cooldown = 9, Color = Color3.fromRGB(200, 170, 120) },
-            { Name = "Julgamento", Damage = 82, Range = 22, Radius = 7, Cooldown = 14, Color = Color3.fromRGB(220, 190, 140) },
-            { Name = "Veredito Final", Damage = 150, Range = 25, Radius = 12, Cooldown = 29, Color = Color3.fromRGB(240, 210, 160) },
+            { Name = "Pulso Restaurador", Damage = 24, Range = 14, Radius = 3, Cooldown = 5, Color = Color3.fromRGB(100, 205, 160) },
+            { Name = "Barreira Serena", Damage = 32, Range = 18, Radius = 5, Cooldown = 8, Color = Color3.fromRGB(125, 220, 175) },
+            { Name = "Onda Vital", Damage = 42, Range = 22, Radius = 7, Cooldown = 11, Color = Color3.fromRGB(150, 235, 190) },
+            { Name = "Renovação Radiante", Damage = 82, Range = 25, Radius = 11, Cooldown = 21, Color = Color3.fromRGB(180, 250, 210) },
         },
     },
 }
