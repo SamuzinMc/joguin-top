@@ -21,7 +21,6 @@ local DEFAULT_DATA = {
     Inventory = {},
     CompletedQuests = {},
     QuestProgress = {},
-    GachaPity = 0,
     PvPWins = 0,
     PvPLosses = 0,
     PvPRating = 1000,
@@ -45,7 +44,6 @@ local function normalize(data)
     data.Inventory = type(data.Inventory) == "table" and data.Inventory or {}
     data.CompletedQuests = type(data.CompletedQuests) == "table" and data.CompletedQuests or {}
     data.QuestProgress = type(data.QuestProgress) == "table" and data.QuestProgress or {}
-    data.GachaPity = math.clamp(math.floor(tonumber(data.GachaPity) or 0), 0, 1000)
     data.PvPWins = math.max(0, math.floor(tonumber(data.PvPWins) or 0))
     data.PvPLosses = math.max(0, math.floor(tonumber(data.PvPLosses) or 0))
     data.PvPRating = math.clamp(math.floor(tonumber(data.PvPRating) or 1000), 0, 5000)
