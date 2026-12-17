@@ -1,22 +1,57 @@
-# Jujutsu RPG — Roblox
+# Eclipse RPG — Roblox
 
-A Rojo-managed Roblox action RPG prototype. Alpha 0.1 adds a generated training courtyard, a training curse, server-authoritative basic combat, XP/level progression, Yen rewards, and a player HUD.
+Eclipse RPG is an original supernatural action RPG prototype for Roblox. It uses Luau, Rojo, GitHub, VS Code, and server-authoritative gameplay systems.
 
-> This is a playable foundation, not a finished game. Character-specific abilities, dungeons, PvP, gacha, animation assets, VFX, audio, and production balancing are not included yet. Use original or properly licensed assets and content.
+This project uses original characters, locations, ability names, and story arcs. Do not add unlicensed anime/manga artwork, character models, logos, dialogue, soundtrack, or copied story scenes. Animation and Game Pass asset IDs are intentionally left as placeholders until the team publishes assets it owns or is licensed to use.
 
-## Requirements
+## Current Alpha systems
+
+- Procedurally generated 3D academy hub with dojo, market, archive, torii gate, pond, trees, lanterns, lighting, Dungeon portal, and PvP arena.
+- 19 original selectable characters including the starter, with four configured techniques each.
+- Server-authoritative basic attacks and four character-specific skill slots.
+- Procedural client-side swing animations with configurable animation asset IDs.
+- Training specter with health bar, respawn, XP and Yen rewards.
+- Level and experience progression.
+- Versioned player profile with Yen, owned characters, inventory, quests, pity-free recruitment, and PvP record.
+- Three solo instanced dungeons with waves, bosses, three difficulties, reward multipliers, and material drops.
+- Main campaign quest chain.
+- Fixed-price character recruitment using earned Yen.
+- Daily rotating Yen shop.
+- Permanent fixed-character Game Pass offers (IDs still need to be configured in Creator Dashboard).
+- Opt-in 1v1 PvP queue with wins, losses, and rating.
+- Responsive HUD, health/XP bars, minimap, mission tracker, character menu, recruitment, shop, dungeon, inventory, and PvP panels.
+
+This is an alpha foundation, not a finished commercial game. NPC rigs/AI, custom character models, final animation assets, sound, final art, matchmaking scale, party dungeons, and production balance still need additional work and Studio tests.
+
+## Development requirements
 
 - Roblox Studio
 - Visual Studio Code
-- Rojo 7.8.x
 - Git
+- Rokit
+- Rojo 7.8.0
+- StyLua 2.7.0
+- Selene 0.33.0
 
-## Pull the latest project
+## Clone and update
 
-From the cloned repository folder:
+Clone the repository once:
+
+```powershell
+git clone https://github.com/SamuzinMc/joguin-top.git
+cd joguin-top
+```
+
+To update an existing clone:
 
 ```powershell
 git pull origin main
+```
+
+Install the project-pinned toolchain:
+
+```powershell
+rokit install
 ```
 
 If the global `rojo` command is intercepted by Aftman on Windows, run the Rokit-installed executable directly:
@@ -25,30 +60,67 @@ If the global `rojo` command is intercepted by Aftman on Windows, run the Rokit-
 & "$env:USERPROFILE\.rokit\bin\rojo.exe" serve default.project.json
 ```
 
-Connect the Rojo plugin in Roblox Studio to `localhost:34872`.
+Keep this terminal open. In Roblox Studio, open the Rojo plugin and connect to `localhost:34872`.
 
-## Alpha 0.1 controls
+## Alpha 0.2 controls
 
-- Press **F** or click/tap the on-screen **ATACAR** button to attack.
-- Approach the training curse in the courtyard before attacking.
-- Defeating the training curse awards **45 XP** and **35 Yen**.
-- The curse respawns after a short delay.
-- The HUD displays level, XP progress, Yen, and player health.
+- **F** or mouse click: basic attack.
+- **1, 2, 3, 4**: equipped character techniques.
+- Mobile players receive an on-screen attack button; ability buttons are visible in the HUD.
+- Use the bottom navigation for Dungeons, Characters, Recruitment, Inventory, Shop, Quests, and PvP.
+- The purple portal opens the dungeon entry flow; the red portal is the 1v1 arena queue.
+- Proximity prompts at the Academy, Market, and Character Archive open the relevant menus.
 
 ## DataStore testing
 
-In Studio, if DataStore access is unavailable, the game uses temporary session data so you can test the prototype without being kicked. Temporary Studio data is not saved between sessions.
+In Studio, if DataStore access fails, the profile service creates temporary session data so the prototype can still be tested. Temporary data is not saved between sessions.
 
 For persistent-data testing:
 1. Publish the experience to Roblox.
-2. Use a separate test experience where possible.
-3. Open **Game Settings → Security** and enable **Enable Studio Access to API Services**.
-4. Test with multiple clients before enabling public servers.
+2. Prefer a separate test experience rather than the public game.
+3. Open **File → Game Settings → Security**.
+4. Enable **Enable Studio Access to API Services** in the test experience.
 
-## Security and development notes
+Roblox warns that Studio API access can affect the same DataStores as the live experience, so do not test with production data.
 
-- Damage, cooldowns, XP, and Yen rewards are validated and applied on the server.
-- Never trust currency, damage, cooldown, inventory, or drop values supplied by a client.
-- Do not commit secrets, private keys, or credentials.
-- Changes made in Studio to Rojo-managed instances may be overwritten by the next sync. Make source changes in VS Code.
-- The current training enemy is a simple prototype target; it does not yet have attack AI, pathfinding, custom animations, or advanced rigging.
+## Monetization setup
+
+The permanent character offers are fixed Game Pass items. Their IDs are zero placeholders in `ShopConfig.lua`; create the exact passes in Creator Dashboard and replace those IDs before enabling purchases. Purchase completion is checked server-side.
+
+Randomized character purchases and Robux-funded random rolls are not part of this project. Character recruitment is deterministic: players choose the exact character and see the Yen price before confirming.
+
+## Source layout
+
+```text
+src/
+  ReplicatedStorage/Shared/Config/
+  ServerScriptService/
+    Bootstrap.server.lua
+    Services/
+  StarterPlayer/StarterPlayerScripts/
+```
+
+- Server-owned progression, damage, Yen, inventory, dungeon rewards, recruitment, and PvP state live in server services.
+- Shared configuration lives in ReplicatedStorage.
+- Client code handles HUD, inputs, minimap, and local animation presentation.
+- `default.project.json` is the Rojo source mapping.
+
+## Validation
+
+From the repository root:
+
+```powershell
+rojo build default.project.json --output build/EclipseRPG.rbxlx
+selene src
+stylua --check src
+```
+
+A successful Rojo build and static lint do not replace live Roblox Studio testing. Use **Test → Start** with multiple clients to test PvP, remote validation, dungeon sessions, and saving.
+
+## Safety and security
+
+- Client requests are intents only; the server validates cooldowns, range, character ownership, dungeon level, purchase results, and rewards.
+- Never accept client-provided damage, Yen, XP, drops, inventory, or purchase success.
+- Keep secrets and credentials out of Git.
+- Use only assets your team owns or is licensed to use.
+- Studio changes to Rojo-managed instances may be overwritten by the next sync. Edit source files in VS Code.
