@@ -14,15 +14,13 @@ function EconomyService:GetBalance(player)
 end
 
 function EconomyService:Award(player, amount)
-    if type(amount) ~= "number" or amount <= 0 or amount ~= amount then
-        return false, "Invalid amount"
+    if type(amount) ~= "number" or amount <= 0 or amount ~= amount or amount > 10_000_000 then
+        return false, "Quantidade invalida."
     end
-
     local data = PlayerDataService:Get(player)
     if not data then
-        return false, "Player data is not loaded"
+        return false, "Dados ainda nao carregados."
     end
-
     data.Yen = math.clamp(data.Yen + math.floor(amount), 0, GameConfig.Economy.MaximumYen)
     PlayerDataService:Publish(player)
     return true, data.Yen
@@ -30,20 +28,17 @@ end
 
 function EconomyService:Spend(player, amount)
     if type(amount) ~= "number" or amount <= 0 or amount ~= amount then
-        return false, "Invalid amount"
+        return false, "Quantidade invalida."
     end
-
     local data = PlayerDataService:Get(player)
     if not data then
-        return false, "Player data is not loaded"
+        return false, "Dados ainda nao carregados."
     end
-
-    local safeAmount = math.floor(amount)
-    if data.Yen < safeAmount then
-        return false, "Insufficient Yen"
+    local cost = math.floor(amount)
+    if data.Yen < cost then
+        return false, "Yens insuficientes."
     end
-
-    data.Yen -= safeAmount
+    data.Yen -= cost
     PlayerDataService:Publish(player)
     return true, data.Yen
 end
