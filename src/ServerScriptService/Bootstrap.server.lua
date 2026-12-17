@@ -1,5 +1,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+print("[EclipseRPG][BOOT] Bootstrap iniciado.")
+
 local remotesFolder = ReplicatedStorage:WaitForChild("Remotes")
 
 local function getOrCreateRemote(name, className)
@@ -41,6 +43,7 @@ local remotes = {
 }
 
 local servicesFolder = script.Parent:WaitForChild("Services")
+print("[EclipseRPG][BOOT] Pasta Services encontrada: " .. servicesFolder:GetFullName())
 
 local PlayerDataService = require(servicesFolder:WaitForChild("PlayerDataService"))
 local EconomyService = require(servicesFolder:WaitForChild("EconomyService"))
@@ -55,6 +58,7 @@ local RecruitmentService = require(servicesFolder:WaitForChild("RecruitmentServi
 local ShopService = require(servicesFolder:WaitForChild("ShopService"))
 
 local WorldService = require(servicesFolder:WaitForChild("WorldService"))
+print("[EclipseRPG][BOOT] Todos os módulos de serviço foram carregados.")
 local CharacterConfig = require(ReplicatedStorage.Shared.Config.CharacterConfig)
 
 PlayerDataService:SetDataUpdatedRemote(remotes.PlayerDataUpdated)
@@ -65,12 +69,15 @@ CharacterService:Init(PlayerDataService, remotes)
 QuestService:Init(PlayerDataService, EconomyService, ProgressionService, remotes)
 EnemyService:Init()
 
+print("[EclipseRPG][BOOT] Inicializando mapa e inimigo de treinamento...")
 local worldData = WorldService:Start({
     EnemyService = EnemyService,
     ProgressionService = ProgressionService,
     EconomyService = EconomyService,
     QuestService = QuestService,
 })
+
+print("[EclipseRPG][BOOT] Mundo criado; inicializando sessões, combate e lojas.")
 
 local function connectMenuPrompt(prompt, menuName)
     if not prompt then
@@ -111,8 +118,11 @@ ShopService:Init(PlayerDataService, EconomyService, CharacterService, remotes)
 CombatService:Init(remotes, CharacterService, PvPService)
 
 remotes.GetGameState.OnServerInvoke = function(player)
-    local data = PlayerDataService:Get(player)
+    -- The client can ask for its first state before GetAsync finishes.
+    -- Wait here so the UI never mistakes an in-progress profile load for an empty profile.
+    local data = PlayerDataService:WaitForProfile(player, 20)
     if not data then
+        warn("[EclipseRPG][BOOT] Perfil não ficou pronto para " .. player.Name .. " em 20 segundos.")
         return nil
     end
 
@@ -156,4 +166,5 @@ end
 
 PlayerDataService:Start()
 
+print("[EclipseRPG][BOOT] Todos os serviços inicializados; DataStore e perfil de jogadores ativos.")
 print("[EclipseRPG] Alpha server initialized: profile, progression, original character roster, combat, campaign, dungeons, PvP, recruitment, shop and world.")
