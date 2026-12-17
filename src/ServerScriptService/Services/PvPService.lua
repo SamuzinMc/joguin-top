@@ -9,6 +9,7 @@ local remotes
 local world
 local progressionService
 local economyService
+local playerDataService
 
 local function getRoot(player)
     local character = player.Character
@@ -32,11 +33,12 @@ local function removeFromQueue(player)
     end
 end
 
-function PvPService:Init(remoteTable, worldData, progression, economy)
+function PvPService:Init(remoteTable, worldData, progression, economy, dataService)
     remotes = remoteTable
     world = worldData
     progressionService = progression
     economyService = economy
+    playerDataService = dataService
 
     remotes.DuelQueueRequest.OnServerEvent:Connect(function(player)
         self:QueuePlayer(player)
@@ -198,10 +200,29 @@ function PvPService:Finish(session, winner, message)
     end
 
     if winner and winner.Parent == Players and playerA.Parent == Players and playerB.Parent == Players then
+        local loser = winner == playerA and playerB or playerA
+        local winnerData = playerDataService:Get(winner)
+        local loserData = playerDataService:Get(loser)
+
+        if winnerData then
+            winnerData.PvPWins = (winnerData.PvPWins or 0) + 1
+            winnerData.PvPRating = math.clamp((winnerData.PvPRating or 1000) + 25, 0, 5000)
+        end
+        if loserData then
+            loserData.PvPLosses = (loserData.PvPLosses or 0) + 1
+            loserData.PvPRating = math.clamp((loserData.PvPRating or 1000) - 10, 0, 5000)
+        end
+
+        if winnerData then
+            playerDataService:Publish(winner)
+        end
+        if loserData then
+            playerDataService:Publish(loser)
+        end
+
         progressionService:AwardExperience(winner, 90)
         economyService:Award(winner, 100)
-        notify(winner, "Vitória no PvP! +90 EXP e +100 Yens.", "Success")
-        local loser = winner == playerA and playerB or playerA
+        notify(winner, "Vitória no PvP! +90 EXP, +100 Yens e +25 de rating.", "Success")
         notify(loser, "Você perdeu o duelo. Continue treinando!", "Info")
     end
 
