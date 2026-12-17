@@ -36,6 +36,7 @@ local remotes = {
     DuelStatus = getOrCreateRemote("DuelStatus", "RemoteEvent"),
     QuestUpdated = getOrCreateRemote("QuestUpdated", "RemoteEvent"),
     UIMessage = getOrCreateRemote("UIMessage", "RemoteEvent"),
+    OpenMenu = getOrCreateRemote("OpenMenu", "RemoteEvent"),
     GetGameState = getOrCreateRemote("GetGameState", "RemoteFunction"),
 }
 
@@ -70,6 +71,31 @@ local worldData = WorldService:Start({
     EconomyService = EconomyService,
     QuestService = QuestService,
 })
+
+local function connectMenuPrompt(prompt, menuName)
+    if not prompt then
+        return
+    end
+
+    prompt.Triggered:Connect(function(player)
+        local character = player.Character
+        local root = character and character:FindFirstChild("HumanoidRootPart")
+        local promptPart = prompt.Parent
+        if not root or not promptPart or not promptPart:IsA("BasePart") then
+            return
+        end
+
+        if (root.Position - promptPart.Position).Magnitude > prompt.MaxActivationDistance + 4 then
+            return
+        end
+
+        remotes.OpenMenu:FireClient(player, menuName)
+    end)
+end
+
+connectMenuPrompt(worldData.AcademyPrompt, "Quests")
+connectMenuPrompt(worldData.ShopPrompt, "Shop")
+connectMenuPrompt(worldData.ArchivePrompt, "Characters")
 
 PvPService:Init(remotes, worldData, ProgressionService, EconomyService, PlayerDataService)
 DungeonService:Init({
