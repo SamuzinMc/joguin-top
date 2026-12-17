@@ -20,27 +20,103 @@ end
 
 local remotes = {
     AttackRequest = getOrCreateRemote("AttackRequest", "RemoteEvent"),
+    AbilityRequest = getOrCreateRemote("AbilityRequest", "RemoteEvent"),
+    AbilityResult = getOrCreateRemote("AbilityResult", "RemoteEvent"),
     PlayerDataUpdated = getOrCreateRemote("PlayerDataUpdated", "RemoteEvent"),
-    GetPlayerData = getOrCreateRemote("GetPlayerData", "RemoteFunction"),
+    CharacterChanged = getOrCreateRemote("CharacterChanged", "RemoteEvent"),
+    CharacterEquipRequest = getOrCreateRemote("CharacterEquipRequest", "RemoteEvent"),
+    GachaRequest = getOrCreateRemote("GachaRequest", "RemoteEvent"),
+    GachaResult = getOrCreateRemote("GachaResult", "RemoteEvent"),
+    ShopPurchaseRequest = getOrCreateRemote("ShopPurchaseRequest", "RemoteEvent"),
+    DungeonRequest = getOrCreateRemote("DungeonRequest", "RemoteEvent"),
+    DungeonResult = getOrCreateRemote("DungeonResult", "RemoteEvent"),
+    DungeonStatus = getOrCreateRemote("DungeonStatus", "RemoteEvent"),
+    DuelQueueRequest = getOrCreateRemote("DuelQueueRequest", "RemoteEvent"),
+    DuelStatus = getOrCreateRemote("DuelStatus", "RemoteEvent"),
+    QuestUpdated = getOrCreateRemote("QuestUpdated", "RemoteEvent"),
+    UIMessage = getOrCreateRemote("UIMessage", "RemoteEvent"),
+    GetGameState = getOrCreateRemote("GetGameState", "RemoteFunction"),
 }
 
 local servicesFolder = script.Parent:WaitForChild("Services")
+
 local PlayerDataService = require(servicesFolder:WaitForChild("PlayerDataService"))
 local EconomyService = require(servicesFolder:WaitForChild("EconomyService"))
 local ProgressionService = require(servicesFolder:WaitForChild("ProgressionService"))
+local CharacterService = require(servicesFolder:WaitForChild("CharacterService"))
+local QuestService = require(servicesFolder:WaitForChild("QuestService"))
+local EnemyService = require(servicesFolder:WaitForChild("EnemyService"))
 local CombatService = require(servicesFolder:WaitForChild("CombatService"))
+local DungeonService = require(servicesFolder:WaitForChild("DungeonService"))
+local PvPService = require(servicesFolder:WaitForChild("PvPService"))
+local GachaService = require(servicesFolder:WaitForChild("GachaService"))
+local ShopService = require(servicesFolder:WaitForChild("ShopService"))
+
 local WorldService = require(servicesFolder:WaitForChild("WorldService"))
+local CharacterConfig = require(ReplicatedStorage.Shared.Config.CharacterConfig)
 
 PlayerDataService:SetDataUpdatedRemote(remotes.PlayerDataUpdated)
+
 EconomyService:Init(PlayerDataService)
 ProgressionService:Init(PlayerDataService)
+CharacterService:Init(PlayerDataService, remotes)
+QuestService:Init(PlayerDataService, EconomyService, ProgressionService, remotes)
+EnemyService:Init()
 
-remotes.GetPlayerData.OnServerInvoke = function(player)
-    return PlayerDataService:GetPublicData(player)
+local worldData = WorldService:Start({
+    EnemyService = EnemyService,
+    ProgressionService = ProgressionService,
+    EconomyService = EconomyService,
+    QuestService = QuestService,
+})
+
+PvPService:Init(remotes, worldData, ProgressionService, EconomyService)
+DungeonService:Init({
+    PlayerDataService = PlayerDataService,
+    ProgressionService = ProgressionService,
+    EconomyService = EconomyService,
+    QuestService = QuestService,
+    EnemyService = EnemyService,
+}, remotes, worldData)
+
+GachaService:Init(PlayerDataService, EconomyService, CharacterService, remotes)
+ShopService:Init(PlayerDataService, EconomyService, CharacterService, remotes)
+CombatService:Init(remotes, CharacterService, PvPService)
+
+remotes.GetGameState.OnServerInvoke = function(player)
+    local data = PlayerDataService:Get(player)
+    if not data then
+        return nil
+    end
+
+    local equippedId = CharacterService:GetEquippedId(player)
+    local equippedCharacter = CharacterConfig.Get(equippedId) or CharacterConfig.Get("Starter")
+    local skills = {}
+
+    for index, skill in ipairs(equippedCharacter.Skills) do
+        table.insert(skills, {
+            Slot = index,
+            Name = skill.Name,
+            Cooldown = skill.Cooldown,
+        })
+    end
+
+    return {
+        Data = PlayerDataService:GetPublicData(player),
+        Characters = CharacterService:GetOwnedDetails(player),
+        EquippedCharacter = {
+            Id = equippedId,
+            DisplayName = equippedCharacter.DisplayName,
+            Rarity = equippedCharacter.Rarity,
+            Skills = skills,
+        },
+        Quest = QuestService:GetPublicSummary(player),
+        Dungeons = DungeonService:GetCatalog(),
+        Gacha = GachaService:GetInfo(),
+        Shop = ShopService:GetShopInfo(player),
+    }
 end
 
 PlayerDataService:Start()
-CombatService:Init(remotes)
-WorldService:Start(ProgressionService, EconomyService)
 
-print("[JujutsuRPG] Alpha 0.1 server initialized.")
+print("[JujutsuRPG] Alpha server initialized: profile, progression, character roster, combat, quests, dungeons, PvP, gacha, shop and world.")
