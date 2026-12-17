@@ -135,7 +135,7 @@ function CombatService:HandleBasicAttack(player)
 end
 
 function CombatService:HandleAbility(player, slot)
-    if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > 4 then
+    if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > 5 then
         return
     end
 
@@ -148,7 +148,8 @@ function CombatService:HandleAbility(player, slot)
 
     local equippedId = CharacterService:GetEquippedId(player)
     local characterData = CharacterConfig.Get(equippedId) or CharacterConfig.Get("Starter")
-    local skill = characterData.Skills[slot]
+    local isUltimate = slot == 5
+    local skill = isUltimate and characterData.Ultimate or characterData.Skills[slot]
     if not skill then
         return
     end
@@ -160,7 +161,7 @@ function CombatService:HandleAbility(player, slot)
         return
     end
     abilityCooldowns[player][slot] = now + skill.Cooldown
-    remotes.CombatFeedback:FireClient(player, { Style = "Ability", Slot = slot })
+    remotes.CombatFeedback:FireClient(player, { Style = isUltimate and "Ultimate" or "Ability", Slot = slot })
 
     local opponent = PvPService:GetOpponent(player)
     if opponent and PvPService:CanDamage(player, opponent) then
