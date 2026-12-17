@@ -286,6 +286,15 @@ local function buildMap()
         existing:Destroy()
     end
 
+    -- The default Baseplate template overlaps the generated map, so remove only these template parts.
+    for _, child in ipairs(Workspace:GetChildren()) do
+        if child.Name == "Baseplate" and child:IsA("BasePart") then
+            child:Destroy()
+        elseif child.Name == "SpawnLocation" and child:IsA("SpawnLocation") then
+            child:Destroy()
+        end
+    end
+
     local folder = Instance.new("Folder")
     folder.Name = MAP_FOLDER_NAME
     folder:SetAttribute("MinimapMinX", -250)
