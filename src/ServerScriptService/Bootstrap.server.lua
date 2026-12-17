@@ -147,4 +147,4 @@ end
 
 PlayerDataService:Start()
 
-print("[JujutsuRPG] Alpha server initialized: profile, progression, character roster, combat, quests, dungeons, PvP, gacha, shop and world.")
+print("[EclipseRPG] Alpha server initialized: profile, progression, character roster, combat, quests, dungeons, PvP, gacha, shop and world.")
