@@ -12,7 +12,7 @@ local PRICE_BY_RARITY = {
     Comum = 0,
     Incomum = 500,
     Raro = 1200,
-    Épico = 2600,
+    ["Épico"] = 2600,
     ["Lendário"] = 5200,
     Especial = 10000,
 }
