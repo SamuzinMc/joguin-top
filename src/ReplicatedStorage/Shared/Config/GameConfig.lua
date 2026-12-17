@@ -24,7 +24,13 @@ GameConfig.Combat = {
 	SpiritEnergyMax = 100,
 	SpiritEnergyRegenPerSecond = 9,
 	BasicAttackEnergyGain = 7,
-	FrontConeDot = 0.25, -- prefer enemies roughly in front of the attacker
+	FrontConeDot = 0.25,
+}
+
+GameConfig.Domain = {
+	Enabled = true,
+	-- Ultimate (slot 5) always opens the character domain when DomainConfig has an entry
+	OpenOnUltimate = true,
 }
 
 GameConfig.TrainingEnemy = {
