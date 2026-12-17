@@ -7,7 +7,7 @@ local GameConfig = require(ReplicatedStorage.Shared.Config.GameConfig)
 
 local WorldService = {}
 
-local MAP_FOLDER_NAME = "JujutsuRPG_World"
+local MAP_FOLDER_NAME = "EclipseRPG_World"
 local LOBBY_SPAWN = CFrame.new(0, 5, 18)
 local DUNGEON_PORTAL_POSITION = Vector3.new(155, 3, 105)
 local PVP_QUEUE_POSITION = Vector3.new(-155, 3, 105)
@@ -351,7 +351,7 @@ local function buildMap()
 
     local academy = makeBuilding(
         folder,
-        "JujutsuAcademy",
+        "EclipseAcademy",
         Vector3.new(-112, 0, -103),
         62,
         32,
@@ -413,7 +413,7 @@ local function buildMap()
     local shopPrompt = addMenuPrompt(market, "ShopMenuPrompt", "Abrir", "Mercado de Yens")
     local archivePrompt = addMenuPrompt(archive, "ArchiveMenuPrompt", "Abrir", "Arquivo de Personagens")
 
-    addTextSign(folder, "AcademySign", Vector3.new(-112, 13, -119), "ESCOLA JUJUTSU\nÁREA DE TREINAMENTO", 28, 8)
+    addTextSign(folder, "AcademySign", Vector3.new(-112, 13, -119), "ACADEMIA ECLIPSE\nÁREA DE TREINAMENTO", 28, 8)
     addTextSign(folder, "MarketSign", Vector3.new(112, 11, -111), "MERCADO\nYENS E PERSONAGENS", 20, 6, Color3.fromRGB(255, 215, 150))
     addTextSign(folder, "ArchiveSign", Vector3.new(177, 10, -61), "ARQUIVO\nDE TÉCNICAS", 18, 6, Color3.fromRGB(180, 205, 255))
 
@@ -473,7 +473,7 @@ local function buildMap()
 
     -- SpawnLocation is a real Roblox spawn point; the server also positions late joiners.
     local spawn = Instance.new("SpawnLocation")
-    spawn.Name = "JujutsuRPGSpawn"
+    spawn.Name = "EclipseRPGSpawn"
     spawn.Size = Vector3.new(14, 1, 14)
     spawn.CFrame = CFrame.new(0, 0.6, 18)
     spawn.Anchored = true
@@ -484,7 +484,7 @@ local function buildMap()
     spawn.Transparency = 0.4
     spawn.Parent = folder
 
-    addTextSign(folder, "WelcomeBoard", Vector3.new(0, 7, 42), "JUJUTSU RPG\nDerrote maldições • Evolua • Entre nas Dungeons", 26, 9)
+    addTextSign(folder, "WelcomeBoard", Vector3.new(0, 7, 42), "ECLIPSE RPG\nDerrote maldições • Evolua • Entre nas Dungeons", 26, 9)
 
     local dungeonModel, dungeonPrompt = makePortal(
         folder,
@@ -603,7 +603,7 @@ function WorldService:Start(services)
         local function spawnTrainingCurse()
             services.EnemyService:Spawn({
                 EnemyId = "TrainingCurse",
-                DisplayName = "Maldição de Treinamento",
+                DisplayName = "Espectro de Treinamento",
                 Health = GameConfig.TrainingEnemy.MaximumHealth,
                 Damage = 0,
                 Position = Vector3.new(0, 4, -22),
