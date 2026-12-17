@@ -23,8 +23,8 @@ function EconomyService:Award(player, amount)
         return false, "Player data is not loaded"
     end
 
-    local safeAmount = math.floor(amount)
-    data.Yen = math.clamp(data.Yen + safeAmount, 0, GameConfig.Economy.MaximumYen)
+    data.Yen = math.clamp(data.Yen + math.floor(amount), 0, GameConfig.Economy.MaximumYen)
+    PlayerDataService:Publish(player)
     return true, data.Yen
 end
 
@@ -44,6 +44,7 @@ function EconomyService:Spend(player, amount)
     end
 
     data.Yen -= safeAmount
+    PlayerDataService:Publish(player)
     return true, data.Yen
 end
 
