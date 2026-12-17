@@ -8,7 +8,7 @@ local GameConfig = require(ReplicatedStorage.Shared.Config.GameConfig)
 local WorldService = {}
 
 local MAP_FOLDER_NAME = "JujutsuRPG_World"
-local LOBBY_SPAWN = CFrame.new(0, 5, 72)
+local LOBBY_SPAWN = CFrame.new(0, 5, 18)
 local DUNGEON_PORTAL_POSITION = Vector3.new(155, 3, 105)
 local PVP_QUEUE_POSITION = Vector3.new(-155, 3, 105)
 local PVP_SPAWNS = {
@@ -455,7 +455,7 @@ local function buildMap()
     local spawn = Instance.new("SpawnLocation")
     spawn.Name = "JujutsuRPGSpawn"
     spawn.Size = Vector3.new(14, 1, 14)
-    spawn.CFrame = CFrame.new(0, 0.6, 72)
+    spawn.CFrame = CFrame.new(0, 0.6, 18)
     spawn.Anchored = true
     spawn.Neutral = true
     spawn.Duration = 0
@@ -583,7 +583,7 @@ function WorldService:Start(services)
                 DisplayName = "Maldição de Treinamento",
                 Health = GameConfig.TrainingEnemy.MaximumHealth,
                 Damage = 0,
-                Position = Vector3.new(0, 4, -72),
+                Position = Vector3.new(0, 4, -22),
                 Color = Color3.fromRGB(75, 49, 100),
                 HeadColor = Color3.fromRGB(157, 105, 194),
                 Aggressive = false,
