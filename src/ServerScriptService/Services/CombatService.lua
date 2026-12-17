@@ -110,6 +110,7 @@ function CombatService:HandleBasicAttack(player)
     end
 
     lastBasicAttack[player] = now
+    remotes.CombatFeedback:FireClient(player, { Style = "Basic" })
 
     local opponent = PvPService:GetOpponent(player)
     if opponent and PvPService:CanDamage(player, opponent) then
@@ -159,6 +160,7 @@ function CombatService:HandleAbility(player, slot)
         return
     end
     abilityCooldowns[player][slot] = now + skill.Cooldown
+    remotes.CombatFeedback:FireClient(player, { Style = "Ability", Slot = slot })
 
     local opponent = PvPService:GetOpponent(player)
     if opponent and PvPService:CanDamage(player, opponent) then
