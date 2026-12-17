@@ -7,10 +7,10 @@ DungeonConfig.Difficulties = {
 }
 
 DungeonConfig.Dungeons = {
-    DetentionCenter = {
-        DisplayName = "Centro de Detenção",
-        Arc = "Introdução",
-        Description = "Investigue uma área contaminada e derrote a maldição que controla o local.",
+    ForgottenStation = {
+        DisplayName = "Estação Esquecida",
+        Arc = "Primeiro Sinal",
+        Description = "Investigue uma estação abandonada onde a energia do Véu começou a se romper.",
         RequiredLevel = 1,
         Waves = 2,
         EnemiesPerWave = 2,
@@ -20,14 +20,14 @@ DungeonConfig.Dungeons = {
         ExperienceReward = 160,
         YenReward = 140,
         Drops = {
-            { Id = "FragmentoAmaldicoado", Chance = 0.65, Amount = 2 },
-            { Id = "NucleoSombrio", Chance = 0.12, Amount = 1 },
+            { Id = "FragmentoDeVéu", Chance = 0.65, Amount = 2 },
+            { Id = "NucleoPrismatico", Chance = 0.12, Amount = 1 },
         },
     },
-    ExchangeEvent = {
-        DisplayName = "Evento de Intercâmbio",
-        Arc = "Intercâmbio",
-        Description = "Supere ondas de maldições em uma área de treinamento entre escolas.",
+    VioletFestival = {
+        DisplayName = "Festival Violeta",
+        Arc = "Convergência",
+        Description = "Proteja o festival enquanto grupos de espectros tentam atravessar os selos.",
         RequiredLevel = 5,
         Waves = 3,
         EnemiesPerWave = 3,
@@ -37,14 +37,14 @@ DungeonConfig.Dungeons = {
         ExperienceReward = 330,
         YenReward = 260,
         Drops = {
-            { Id = "FragmentoAmaldicoado", Chance = 0.8, Amount = 3 },
-            { Id = "NucleoSombrio", Chance = 0.28, Amount = 1 },
+            { Id = "FragmentoDeVéu", Chance = 0.8, Amount = 3 },
+            { Id = "NucleoPrismatico", Chance = 0.28, Amount = 1 },
         },
     },
-    ShibuyaIncident = {
-        DisplayName = "Incidente de Shibuya",
-        Arc = "Incidente",
-        Description = "Enfrente uma sequência de inimigos em uma zona urbana tomada por maldições.",
+    EclipseRift = {
+        DisplayName = "Fenda do Eclipse",
+        Arc = "Noite Longa",
+        Description = "Atravesse uma ruptura dimensional e enfrente a entidade que alimenta o eclipse.",
         RequiredLevel = 15,
         Waves = 4,
         EnemiesPerWave = 3,
@@ -54,9 +54,9 @@ DungeonConfig.Dungeons = {
         ExperienceReward = 720,
         YenReward = 520,
         Drops = {
-            { Id = "FragmentoAmaldicoado", Chance = 0.95, Amount = 4 },
-            { Id = "NucleoSombrio", Chance = 0.5, Amount = 2 },
-            { Id = "RelicarioAntigo", Chance = 0.08, Amount = 1 },
+            { Id = "FragmentoDeVéu", Chance = 0.95, Amount = 4 },
+            { Id = "NucleoPrismatico", Chance = 0.5, Amount = 2 },
+            { Id = "SeloAntigo", Chance = 0.08, Amount = 1 },
         },
     },
 }
